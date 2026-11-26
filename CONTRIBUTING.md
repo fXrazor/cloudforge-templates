@@ -1,0 +1,60 @@
+# Contributing a template
+
+Community publishing is not open in v1. Templates are added by the CloudForge maintainers, but the
+rules are written down so they are easy to review.
+
+## Rules
+
+1. **One folder per template**: `templates/<provider>/<name>/`. The `id` in the manifest is
+   `<publisher>.<provider>.<name>`, for example `cloudforge.azure.hub-spoke`.
+2. **Pin provider versions in `terraform/versions.tf`** and copy the same constraint into
+   `compatibility.providers` in the manifest. The check fails if they differ. Only declare a range
+   you have tested; CloudForge's reference version is AzureRM 5.14.0.
+3. **No secrets.** Passwords, keys and tokens are `variable` blocks with `sensitive = true`. Never
+   write them as literal strings.
+4. **Nothing that runs code or reaches out on its own**: no `provisioner` blocks, no
+   `data "external"`, no `data "http"`.
+5. **Modules** come from the Terraform Registry with an exact `version = "1.2.3"`, or from Git
+   pinned to a full 40-character commit (`?ref=<sha>`). Local module folders are not supported yet.
+6. **Files** read with `file()` or `templatefile()` must live inside the template, through
+   `"${path.module}/..."`.
+7. **`layout.json`** keys are Terraform addresses (`azurerm_virtual_network.main`), so the layout
+   follows the HCL. Every key must exist in the Terraform.
+8. **`parameters.schema.json`** property names must be Terraform variables.
+9. **Every template has a `README.md` and a `LICENSE`.** Templates in this repository are MIT.
+10. **Use LF line endings.** Digests are computed over the exact bytes.
+11. **Leave `files` and the computed `contents` fields out of the manifest.** The packer writes
+    `files`, `contents.resourceCount`, `resourceTypes`, `terraformFiles` and `outputs`.
+12. **Versions are immutable.** If any file in a published template changes, raise its `version`
+    (SemVer: patch for fixes, minor for additions, major for breaking changes such as renamed
+    resources or variables).
+13. **Costs** may be mentioned in the README as the author's notes only. CloudForge does not show
+    live prices.
+
+## Adding a template
+
+1. Copy `templates/azure/basic-vnet/` and edit it.
+2. Run `python tools/cftemplate.py check templates/<provider>/<name>`.
+3. Run `terraform -chdir=templates/<provider>/<name>/terraform init -backend=false` and
+   `terraform validate`.
+4. Add the id to `catalogue.json` `order` (and `featured` if it should be on the front page).
+5. Open a pull request. CI runs every check, including Trivy.
+
+## Signing key
+
+The release workflow signs `index.json` with minisign in the legacy format (`-l`), which is the
+format CloudForge verifies.
+
+One-time setup, done by a maintainer on their own computer, never in CI logs or chat:
+
+1. Install minisign (Windows: the official release from
+   <https://github.com/jedisct1/minisign/releases>, or `scoop install minisign`).
+2. Generate a key without a password, because CI cannot type one:
+   `minisign -G -W -p official.pub -s official.key`
+3. Add the whole contents of `official.key` as the repository secret `MINISIGN_SECRET_KEY`
+   (Settings, Secrets and variables, Actions). Keep an offline backup, then delete the local file.
+4. Commit `official.pub` as `keys/official.pub`, and give the same public key to CloudForge so it
+   is compiled into `OFFICIAL_PUBLIC_KEYS`.
+
+To rotate the key, add the new public key to CloudForge first, release CloudForge, then switch
+the secret and `keys/official.pub` here.

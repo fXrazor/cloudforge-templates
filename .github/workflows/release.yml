@@ -1,0 +1,70 @@
+name: Release catalogue
+
+# Push a tag named catalogue-vX.Y.Z to publish. The release holds index.json, index.json.sig
+# and one .cftemplate.zip per template. CloudForge reads releases/latest/download/index.json.
+
+on:
+  push:
+    tags: ["catalogue-v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-catalogue
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the JSON Schema checker and minisign
+        run: |
+          python -m pip install "jsonschema==4.23.0"
+          sudo apt-get update -q
+          sudo apt-get install -y -q minisign
+      - name: Require the public key
+        run: |
+          test -s keys/official.pub || { echo "::error::keys/official.pub is missing. See CONTRIBUTING.md, Signing key."; exit 1; }
+      - name: Fetch the last published index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Empty on the first release; the build then has nothing to compare against.
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern index.json --output previous.json || : > previous.json
+      - name: Test, check and build
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tools
+          python tools/cftemplate.py build --out dist \
+            --base-url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}" \
+            --previous previous.json
+      - name: Sign index.json (minisign legacy format)
+        env:
+          MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$MINISIGN_SECRET_KEY" || { echo "::error::The MINISIGN_SECRET_KEY secret is not set."; exit 1; }
+          umask 077
+          key="$RUNNER_TEMP/official.key"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$MINISIGN_SECRET_KEY" > "$key"
+          minisign -S -l -s "$key" -m dist/index.json -x dist/index.json.sig \
+            -t "cloudforge-templates ${GITHUB_REF_NAME} $(date -u +%Y-%m-%dT%H:%M:%SZ)" < /dev/null
+      - name: Verify the signature the way CloudForge does
+        run: |
+          set -euo pipefail
+          python tools/cftemplate.py verify-signature dist/index.json dist/index.json.sig keys/official.pub
+          minisign -Vm dist/index.json -x dist/index.json.sig -p keys/official.pub
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+            --title "Template catalogue ${GITHUB_REF_NAME#catalogue-v}" --generate-notes

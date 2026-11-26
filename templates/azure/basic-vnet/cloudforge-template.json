@@ -1,0 +1,90 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.azure.basic-vnet",
+  "name": "Basic Virtual Network",
+  "version": "1.0.0",
+  "summary": "One resource group, one virtual network and one workload subnet.",
+  "description": "README.md",
+  "templateType": "component",
+  "providers": [
+    "azure"
+  ],
+  "categories": [
+    "networking"
+  ],
+  "difficulty": "beginner",
+  "environments": [
+    "development",
+    "sandbox"
+  ],
+  "purposes": [
+    "learning"
+  ],
+  "scope": "resource",
+  "certifications": [
+    "az-104"
+  ],
+  "tags": [
+    "vnet",
+    "subnet"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/azure/basic-vnet",
+    "references": [
+      {
+        "title": "Azure Architecture Center",
+        "url": "https://learn.microsoft.com/azure/architecture/",
+        "license": "CC-BY-4.0",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.6.0",
+      "opentofu": ">= 1.6.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/azurerm": ">= 4.0.0, < 6.0.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [
+        {
+          "address": "azurerm_resource_group.main",
+          "role": "resource-group"
+        },
+        {
+          "address": "azurerm_virtual_network.main",
+          "role": "network"
+        }
+      ],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

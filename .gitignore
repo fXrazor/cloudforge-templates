@@ -1,0 +1,9 @@
+dist/
+__pycache__/
+*.pyc
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+# Signing keys never belong in the repository.
+*.key
