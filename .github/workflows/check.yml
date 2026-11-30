@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
         with:
           # Templates use ephemeral resources and write-only arguments, which need Terraform 1.10 or later.
           terraform_version: "1.17.2"
