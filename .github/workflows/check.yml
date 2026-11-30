@@ -13,7 +13,7 @@ jobs:
     name: Packer and template rules
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: actions/setup-python@v5
@@ -32,7 +32,7 @@ jobs:
     name: Terraform fmt and validate
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: hashicorp/setup-terraform@v3
         with:
           # Templates use ephemeral resources and write-only arguments, which need Terraform 1.10 or later.
@@ -57,7 +57,7 @@ jobs:
       # Official image, pinned. Raise it deliberately; Dependabot does not track it.
       TRIVY_IMAGE: aquasec/trivy:0.57.1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Scan Terraform for high and critical findings
         run: |
           docker run --rm -v "$PWD/templates:/src:ro" "$TRIVY_IMAGE" \
