@@ -1,0 +1,90 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.aws.ecr-repository",
+  "name": "AWS ECR Container Registry",
+  "version": "1.0.0",
+  "summary": "A private ECR repository with immutable tags, scan on push, KMS encryption and automatic clean-up.",
+  "description": "README.md",
+  "templateType": "component",
+  "providers": [
+    "aws"
+  ],
+  "categories": [
+    "containers",
+    "security"
+  ],
+  "difficulty": "beginner",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "resource",
+  "certifications": [
+    "dva-c02"
+  ],
+  "tags": [
+    "ecr",
+    "container-registry",
+    "image-scanning"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/aws/ecr-repository",
+    "references": [
+      {
+        "title": "Amazon ECR private repositories",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html",
+        "relationship": "documentation"
+      },
+      {
+        "title": "ECR lifecycle policies",
+        "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/aws": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Image storage per GB-month and a KMS key; scanning on push is included.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

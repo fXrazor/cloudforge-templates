@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "azurerm_resource_group.main": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 408,
+        "height": 200
+      }
+    },
+    "azurerm_log_analytics_workspace.main": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.main"
+    },
+    "azurerm_key_vault.main": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.main"
+    },
+    "azurerm_role_assignment.deployer": {
+      "position": {
+        "x": 456,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_monitor_diagnostic_setting.vault": {
+      "position": {
+        "x": 636,
+        "y": 0
+      },
+      "visualParent": null
+    }
+  },
+  "items": [],
+  "connections": []
+}

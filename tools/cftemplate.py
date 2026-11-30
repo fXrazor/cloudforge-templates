@@ -261,6 +261,9 @@ def sensitive_literal_lines(text: str, is_json: bool) -> list[int]:
         literal = value[1:]
         if literal.startswith('"') or literal.startswith("${"):
             continue
+        # AWS uses this attribute to select the IMDS token policy, not to hold a token (as the service does).
+        if key.lower() == "http_tokens" and literal.startswith(('required"', 'optional"')):
+            continue
         if any(name in key.lower() for name in SENSITIVE_NAMES):
             lines.append(index + 1)
     return lines
@@ -543,6 +546,51 @@ def check_template(template: Template, schema_check=None) -> tuple[dict, Terrafo
     if problems:
         raise CheckError([f"{template.folder.relative_to(ROOT) if template.folder.is_relative_to(ROOT) else template.folder}: {p}" for p in problems])
     return m, summary
+
+
+# The level rubric (docs/cloudforge/TEMPLATE-LEVELS-AND-CATALOGUE.md in the vscode repo). The service
+# shows a mismatch as a warning; this catalogue treats it as an error so every published template
+# sits at the level it claims. Kept in step with LevelMetrics in service/src/templates/package.rs.
+NETWORK_TYPES = {"azurerm_virtual_network", "aws_vpc", "google_compute_network"}
+CROSS_NETWORK_TYPES = {
+    "azurerm_virtual_network_peering", "azurerm_virtual_hub_connection", "aws_vpc_peering_connection",
+    "aws_ec2_transit_gateway_vpc_attachment", "google_compute_network_peering", "google_compute_shared_vpc_service_project",
+    "aws_vpclattice_service_network_vpc_association", "google_network_connectivity_spoke",
+}
+FIREWALL_TYPES = {
+    "azurerm_firewall", "azurerm_web_application_firewall_policy", "azurerm_cdn_frontdoor_firewall_policy",
+    "aws_networkfirewall_firewall", "aws_wafv2_web_acl", "google_compute_firewall", "google_compute_firewall_policy",
+    "google_compute_security_policy", "google_compute_network_firewall_policy",
+}
+POLICY_TYPES = {
+    "aws_organizations_policy", "aws_organizations_policy_attachment", "google_compute_security_policy",
+    "google_compute_firewall_policy", "google_compute_network_firewall_policy",
+    "google_access_context_manager_service_perimeter", "google_org_policy_policy", "google_organization_policy",
+}
+LOGGING_TYPES = {
+    "azurerm_log_analytics_workspace", "azurerm_monitor_diagnostic_setting", "aws_cloudwatch_log_group", "aws_cloudtrail",
+    "aws_flow_log", "google_logging_project_sink", "google_logging_organization_sink", "google_logging_folder_sink",
+    "google_logging_project_bucket_config", "azurerm_sentinel_log_analytics_workspace_onboarding",
+}
+
+
+def level_problem(manifest: dict, summary: TerraformSummary) -> str | None:
+    kinds = [a.split(".")[0] for a in summary.addresses if not a.startswith(("data.", "module."))]
+    networks = sum(k in NETWORK_TYPES for k in kinds)
+    links = sum(k in CROSS_NETWORK_TYPES for k in kinds)
+    firewall = any(k in FIREWALL_TYPES for k in kinds)
+    policy = any(k in POLICY_TYPES or k.startswith("kubernetes_network_policy") or k.endswith("_policy_assignment") for k in kinds)
+    logging = any(k in LOGGING_TYPES for k in kinds)
+    level, scope, n = manifest.get("difficulty"), manifest.get("scope"), summary.managed
+    if level == "beginner" and (not 2 <= n <= 10 or networks > 1 or scope not in (None, "resource")):
+        return f"difficulty: Basic declares 2-10 resources and at most one network in resource scope (has {n} resources, {networks} networks)"
+    if level == "intermediate" and (not 12 <= n <= 40 or scope not in (None, "workload")):
+        return f"difficulty: Intermediate declares 12-40 resources in workload scope (has {n})"
+    if level == "advanced" and (not 40 <= n <= 150 or scope not in (None, "platform", "organisation")
+                                or not (logging and ((networks >= 2 and (firewall or links > 0)) or policy))):
+        return (f"difficulty: Advanced declares 40-150 resources and combines logging with inspection, connectivity or governance "
+                f"(has {n} resources, {networks} networks, {links} links, firewall={firewall}, policy={policy}, logging={logging})")
+    return None
 
 
 def jsonschema_checker():
@@ -903,7 +951,10 @@ def main(argv: list[str] | None = None) -> int:
             for folder in folders:
                 try:
                     manifest, summary = check_template(load_template(folder), schema_check)
-                    print(f"ok   {manifest['id']} {manifest['version']} ({summary.managed} resources)")
+                    level = level_problem(manifest, summary)
+                    if level:
+                        raise CheckError([f"{folder.relative_to(ROOT).as_posix()}: {level}"])
+                    print(f"ok   {manifest['id']} {manifest['version']} {manifest['difficulty']} ({summary.managed} resources)")
                 except CheckError as error:
                     problems += error.problems
             if problems:

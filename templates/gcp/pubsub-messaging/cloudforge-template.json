@@ -1,0 +1,90 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.gcp.pubsub-messaging",
+  "name": "Google Cloud Pub/Sub with Dead-Lettering",
+  "version": "1.0.0",
+  "summary": "A Pub/Sub topic and worker subscription with retry backoff, a dead-letter topic and a dedicated worker identity.",
+  "description": "README.md",
+  "templateType": "pattern",
+  "providers": [
+    "gcp"
+  ],
+  "categories": [
+    "application",
+    "serverless"
+  ],
+  "difficulty": "beginner",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "resource",
+  "certifications": [
+    "pcd"
+  ],
+  "tags": [
+    "pubsub",
+    "dead-letter",
+    "messaging"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/gcp/pubsub-messaging",
+    "references": [
+      {
+        "title": "Dead-letter topics",
+        "url": "https://cloud.google.com/pubsub/docs/handling-failures",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Pub/Sub overview",
+        "url": "https://cloud.google.com/pubsub/docs/overview",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/google": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Per TiB of messages delivered; message retention adds storage.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

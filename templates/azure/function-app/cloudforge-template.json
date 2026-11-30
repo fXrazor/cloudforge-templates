@@ -1,0 +1,90 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.azure.function-app",
+  "name": "Azure Functions Flex Consumption",
+  "version": "1.0.0",
+  "summary": "A Flex Consumption function app that reaches its storage with a managed identity instead of keys.",
+  "description": "README.md",
+  "templateType": "component",
+  "providers": [
+    "azure"
+  ],
+  "categories": [
+    "serverless",
+    "application"
+  ],
+  "difficulty": "beginner",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "resource",
+  "certifications": [
+    "az-204"
+  ],
+  "tags": [
+    "functions",
+    "flex-consumption",
+    "managed-identity"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/azure/function-app",
+    "references": [
+      {
+        "title": "Flex Consumption plan",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Identity-based connections",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-identity-based-connections-tutorial",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/azurerm": "~> 5.14"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Per-execution and memory-time billing; storage and Application Insights by usage.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

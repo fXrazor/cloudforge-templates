@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "azurerm_resource_group.main": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 588,
+        "height": 200
+      }
+    },
+    "azurerm_log_analytics_workspace.main": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.main"
+    },
+    "azurerm_container_app_environment.main": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.main"
+    },
+    "azurerm_container_app.web": {
+      "position": {
+        "x": 384,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.main"
+    }
+  },
+  "items": [],
+  "connections": []
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "aws_kms_key.messages": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_sns_topic.events": {
+      "position": {
+        "x": 180,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_sqs_queue.dead_letter": {
+      "position": {
+        "x": 360,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_sqs_queue.subscriber": {
+      "position": {
+        "x": 540,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_sqs_queue_policy.from_topic": {
+      "position": {
+        "x": 0,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_sns_topic_subscription.queue": {
+      "position": {
+        "x": 180,
+        "y": 120
+      },
+      "visualParent": null
+    }
+  },
+  "items": [],
+  "connections": []
+}

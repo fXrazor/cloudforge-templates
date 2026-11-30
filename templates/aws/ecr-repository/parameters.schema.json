@@ -1,0 +1,68 @@
+{
+  "type": "object",
+  "required": [],
+  "x-cloudforge-groups": [
+    "General",
+    "Registry",
+    "Access"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "AWS Region the provider deploys into. Every resource in this template is created there.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the Region code shown at the top right of the AWS console, for example eu-west-2 for London. CLI: aws ec2 describe-regions --query \"Regions[].RegionName\" --output text",
+      "examples": [
+        "eu-west-2"
+      ]
+    },
+    "repository_name": {
+      "type": "string",
+      "title": "Repository name",
+      "description": "Name of the image repository, created under <prefix>/.",
+      "x-cloudforge-group": "Registry",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "Lowercase letters, digits, hyphens, underscores and slashes. Usually the app or service name.",
+      "examples": [
+        "web"
+      ]
+    },
+    "keep_images": {
+      "type": "number",
+      "title": "Tagged images to keep",
+      "description": "How many tagged images are kept. Older ones are deleted automatically to save storage.",
+      "x-cloudforge-group": "Registry",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "Keep enough to roll back several releases; 30 is a safe default.",
+      "examples": [
+        "30"
+      ]
+    },
+    "pull_account_ids": {
+      "type": "array",
+      "title": "Other accounts allowed to pull",
+      "description": "AWS account IDs (for example staging and production) that may pull images. Leave blank for this account only.",
+      "x-cloudforge-group": "Access",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "12-digit IDs, comma separated. In each account run aws sts get-caller-identity --query Account --output text.",
+      "examples": [
+        "111111111111, 222222222222"
+      ]
+    }
+  }
+}

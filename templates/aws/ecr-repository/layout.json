@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "aws_kms_key.images": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_ecr_repository.main": {
+      "position": {
+        "x": 180,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_ecr_lifecycle_policy.main": {
+      "position": {
+        "x": 360,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_ecr_repository_policy.cross_account_pull": {
+      "position": {
+        "x": 540,
+        "y": 0
+      },
+      "visualParent": null
+    }
+  },
+  "items": [],
+  "connections": []
+}

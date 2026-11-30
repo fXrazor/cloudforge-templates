@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "aws_kms_key.bucket": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_kms_alias.bucket": {
+      "position": {
+        "x": 180,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket.main": {
+      "position": {
+        "x": 360,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_ownership_controls.main": {
+      "position": {
+        "x": 540,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_public_access_block.main": {
+      "position": {
+        "x": 0,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_versioning.main": {
+      "position": {
+        "x": 180,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_server_side_encryption_configuration.main": {
+      "position": {
+        "x": 360,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_lifecycle_configuration.main": {
+      "position": {
+        "x": 540,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_policy.tls_only": {
+      "position": {
+        "x": 0,
+        "y": 240
+      },
+      "visualParent": null
+    }
+  },
+  "items": [],
+  "connections": []
+}

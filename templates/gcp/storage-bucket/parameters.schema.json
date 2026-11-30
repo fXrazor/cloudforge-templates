@@ -1,0 +1,84 @@
+{
+  "type": "object",
+  "required": [
+    "project_id",
+    "bucket_name"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Storage",
+    "Access"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "title": "Google Cloud project ID",
+      "description": "ID of the Google Cloud project the resources are created in.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "x-cloudforge-help": "Console: the project picker at the top shows the ID column (not the name or number). CLI: gcloud projects list, or gcloud config get-value project for the current one. The wizard does not store it: after creating, set project_id in terraform.tfvars (or TF_VAR_project_id) before you plan.",
+      "examples": [
+        "shop-dev-412345"
+      ],
+      "x-cloudforge-why-required": "Every Google Cloud resource belongs to a project, and only you know which one to use."
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "Google Cloud region for the regional resources in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 3,
+      "format": "region",
+      "x-cloudforge-help": "Console: the region picker on any Create page. CLI: gcloud compute regions list --format=\"value(name)\"",
+      "examples": [
+        "europe-west2"
+      ]
+    },
+    "bucket_name": {
+      "type": "string",
+      "title": "Globally unique bucket name",
+      "description": "Name of the bucket this template creates.",
+      "x-cloudforge-group": "Storage",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "Bucket names are global across all of Google Cloud. Use 3-63 lowercase letters, digits, hyphens or underscores. Adding your project ID makes a clash unlikely. Check: gcloud storage buckets describe gs://<name> (a 404 means it is free).",
+      "examples": [
+        "shop-data-412345"
+      ],
+      "x-cloudforge-why-required": "Bucket names are shared by every Google Cloud customer, so CloudForge cannot pick one that is guaranteed to be free."
+    },
+    "reader_member": {
+      "type": "string",
+      "title": "Reader",
+      "description": "One identity given read access to objects. Leave blank to grant nobody extra.",
+      "x-cloudforge-group": "Access",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Include the principal type: user:alice@example.com, group:team@example.com or serviceAccount:<name>@<project>.iam.gserviceaccount.com. Leave blank to skip.",
+      "examples": [
+        "group:analysts@example.com"
+      ]
+    },
+    "noncurrent_days": {
+      "type": "number",
+      "title": "Days to keep old versions",
+      "description": "How long overwritten or deleted object versions are kept.",
+      "x-cloudforge-group": "Storage",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "Your choice. 30 days covers most accidental deletes.",
+      "examples": [
+        "30"
+      ]
+    }
+  }
+}

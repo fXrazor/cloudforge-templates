@@ -108,6 +108,25 @@ class Hcl(unittest.TestCase):
         pinned = 'module "m" {\n  source  = "Azure/naming/azurerm"\n  version = "0.4.2"\n}\n'
         self.assertEqual(c.summarize({"main.tf": pinned}).findings, [])
         self.assertEqual(c.summarize({"main.tf": 'resource "x" "y" {\n  admin_password = var.password\n}\n'}).findings, [])
+        imds = 'resource "aws_instance" "x" {\n  metadata_options {\n    http_tokens = "required"\n  }\n}\n'
+        self.assertEqual(c.summarize({"main.tf": imds}).findings, [], "the IMDS token policy is not a secret")
+
+
+class Levels(unittest.TestCase):
+    def summary(self, text):
+        return c.summarize({"main.tf": text})
+
+    def test_basic_must_stay_small(self):
+        one = 'resource "aws_vpc" "a" {}\nresource "aws_subnet" "b" {}\n'
+        self.assertIsNone(c.level_problem({"difficulty": "beginner", "scope": "resource"}, self.summary(one)))
+        two_networks = one + 'resource "aws_vpc" "c" {}\n'
+        self.assertIn("Basic", c.level_problem({"difficulty": "beginner"}, self.summary(two_networks)))
+
+    def test_advanced_needs_logging_and_connectivity_or_governance(self):
+        many = "".join(f'resource "aws_s3_bucket" "b{i}" {{}}\n' for i in range(40))
+        self.assertIn("Advanced", c.level_problem({"difficulty": "advanced", "scope": "platform"}, self.summary(many)))
+        governed = many + 'resource "aws_cloudtrail" "t" {}\nresource "aws_organizations_policy" "p" {}\n'
+        self.assertIsNone(c.level_problem({"difficulty": "advanced", "scope": "organisation"}, self.summary(governed)))
 
 
 class Checks(unittest.TestCase):

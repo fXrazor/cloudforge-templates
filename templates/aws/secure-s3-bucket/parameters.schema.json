@@ -1,0 +1,59 @@
+{
+  "type": "object",
+  "required": [
+    "bucket_name"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Storage"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "AWS Region the provider deploys into. Every resource in this template is created there.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the Region code shown at the top right of the AWS console, for example eu-west-2 for London. CLI: aws ec2 describe-regions --query \"Regions[].RegionName\" --output text",
+      "examples": [
+        "eu-west-2"
+      ]
+    },
+    "bucket_name": {
+      "type": "string",
+      "title": "Globally unique bucket name",
+      "description": "Name of the bucket this template creates.",
+      "x-cloudforge-group": "Storage",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "Use 3-63 lowercase letters, digits, dots or hyphens. Adding your account ID or a random suffix makes a clash unlikely. Check: aws s3api head-bucket --bucket <name> (a 404 means it is free).",
+      "examples": [
+        "shop-data-123456789012"
+      ],
+      "x-cloudforge-why-required": "S3 bucket names are shared by every AWS account in the world, so CloudForge cannot pick one that is guaranteed to be free."
+    },
+    "noncurrent_days": {
+      "type": "number",
+      "title": "Days to keep old versions",
+      "description": "How long an overwritten or deleted object version is kept before it is removed. Longer means safer recovery but more storage.",
+      "x-cloudforge-group": "Storage",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "Your choice. 30 days covers most accidental deletes.",
+      "examples": [
+        "30"
+      ]
+    }
+  }
+}

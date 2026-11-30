@@ -1,0 +1,90 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.gcp.storage-bucket",
+  "name": "Google Cloud Storage Bucket",
+  "version": "1.0.0",
+  "summary": "A private regional bucket with uniform access, public access prevention, versioning and lifecycle rules.",
+  "description": "README.md",
+  "templateType": "component",
+  "providers": [
+    "gcp"
+  ],
+  "categories": [
+    "storage",
+    "security"
+  ],
+  "difficulty": "beginner",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "resource",
+  "certifications": [
+    "ace"
+  ],
+  "tags": [
+    "cloud-storage",
+    "versioning",
+    "lifecycle"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/gcp/storage-bucket",
+    "references": [
+      {
+        "title": "Cloud Storage best practices",
+        "url": "https://cloud.google.com/storage/docs/best-practices",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Public access prevention",
+        "url": "https://cloud.google.com/storage/docs/public-access-prevention",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/google": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Storage per GB-month and operations; soft delete keeps deleted data for 7 days.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "aws_vpc.main": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 588,
+        "height": 424
+      }
+    },
+    "aws_internet_gateway.main": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.main"
+    },
+    "aws_subnet.public": {
+      "position": {
+        "x": 24,
+        "y": 200
+      },
+      "visualParent": "aws_vpc.main",
+      "containerSize": {
+        "width": 408,
+        "height": 200
+      }
+    },
+    "aws_route_table.public": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.main"
+    },
+    "aws_route_table_association.public": {
+      "position": {
+        "x": 48,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.public"
+    },
+    "aws_security_group.instance": {
+      "position": {
+        "x": 384,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.main"
+    },
+    "aws_iam_role.instance": {
+      "position": {
+        "x": 636,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_iam_role_policy_attachment.ssm": {
+      "position": {
+        "x": 816,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_iam_instance_profile.instance": {
+      "position": {
+        "x": 996,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_instance.main": {
+      "position": {
+        "x": 228,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.public"
+    }
+  },
+  "items": [],
+  "connections": []
+}

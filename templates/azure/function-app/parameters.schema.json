@@ -1,0 +1,78 @@
+{
+  "type": "object",
+  "required": [
+    "storage_account_name"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Storage",
+    "App"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "title": "Azure region",
+      "description": "Azure region every resource is created in. Pick one close to your users that offers the services in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the short name, not the display name. Portal: any Create blade, Region list. CLI: az account list-locations --query \"[].name\" -o tsv",
+      "examples": [
+        "uksouth"
+      ]
+    },
+    "storage_account_name": {
+      "type": "string",
+      "title": "Globally unique storage account name",
+      "description": "Name of the storage account this template creates.",
+      "x-cloudforge-group": "Storage",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "Must be unique across all of Azure because it becomes <name>.blob.core.windows.net. Use 3-24 lowercase letters and digits only (no hyphens). Check: az storage account check-name --name <name>",
+      "examples": [
+        "stshopdev001"
+      ],
+      "x-cloudforge-why-required": "Storage account names are global DNS names, so CloudForge cannot pick one that is guaranteed to be free."
+    },
+    "runtime": {
+      "type": "string",
+      "title": "Runtime",
+      "description": "Language your functions are written in.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 4,
+      "enum": [
+        "python",
+        "node",
+        "dotnet-isolated",
+        "java",
+        "powershell"
+      ],
+      "x-cloudforge-help": "Pick the language of your code. You deploy the code afterwards with func azure functionapp publish <name>.",
+      "examples": [
+        "python"
+      ]
+    },
+    "runtime_version": {
+      "type": "string",
+      "title": "Runtime version",
+      "description": "Version of the language runtime.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Supported versions: Python 3.10-3.12, Node 20/22, .NET 8/9, Java 17/21, PowerShell 7.4. See the Flex Consumption docs for the current list.",
+      "examples": [
+        "3.12"
+      ]
+    }
+  }
+}

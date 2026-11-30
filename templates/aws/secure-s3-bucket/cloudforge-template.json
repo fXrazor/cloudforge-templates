@@ -1,0 +1,91 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.aws.secure-s3-bucket",
+  "name": "AWS Secure S3 Bucket",
+  "version": "1.0.0",
+  "summary": "A private S3 bucket with KMS encryption, versioning, TLS-only access and lifecycle clean-up.",
+  "description": "README.md",
+  "templateType": "component",
+  "providers": [
+    "aws"
+  ],
+  "categories": [
+    "storage",
+    "security"
+  ],
+  "difficulty": "beginner",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "resource",
+  "certifications": [
+    "saa-c03",
+    "scs-c02"
+  ],
+  "tags": [
+    "s3",
+    "kms",
+    "versioning"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/aws/secure-s3-bucket",
+    "references": [
+      {
+        "title": "S3 security best practices",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html",
+        "relationship": "documentation"
+      },
+      {
+        "title": "S3 Bucket Keys",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/aws": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Storage, requests and KMS requests. A KMS key costs about $1 a month.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

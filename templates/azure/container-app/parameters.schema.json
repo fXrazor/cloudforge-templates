@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "required": [],
+  "x-cloudforge-groups": [
+    "General",
+    "App"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "title": "Azure region",
+      "description": "Azure region every resource is created in. Pick one close to your users that offers the services in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the short name, not the display name. Portal: any Create blade, Region list. CLI: az account list-locations --query \"[].name\" -o tsv",
+      "examples": [
+        "uksouth"
+      ]
+    },
+    "image": {
+      "type": "string",
+      "title": "Container image",
+      "description": "Container image the app runs. The default is Microsoft's hello-world sample.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "Use a public image or one in your registry: <registry>.azurecr.io/<repo>:<tag>. List ACR images with az acr repository list -n <registry>.",
+      "examples": [
+        "mcr.microsoft.com/k8se/quickstart:latest"
+      ]
+    },
+    "target_port": {
+      "type": "number",
+      "title": "Container port",
+      "description": "Port your container listens on. Ingress forwards HTTPS traffic to it.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "Check the EXPOSE line in the image's Dockerfile, or the app's documentation. Web servers usually use 80, 8080 or 3000.",
+      "examples": [
+        "80"
+      ]
+    },
+    "max_replicas": {
+      "type": "number",
+      "title": "Maximum replicas",
+      "description": "Most copies of the app that run at once under load. It caps cost during a spike.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Your choice. 3 is plenty for testing; each replica gets 0.25 vCPU and 0.5 GiB.",
+      "examples": [
+        "3"
+      ]
+    }
+  }
+}

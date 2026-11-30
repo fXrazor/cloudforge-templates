@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "required": [
+    "project_id"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Messaging"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "title": "Google Cloud project ID",
+      "description": "ID of the Google Cloud project the resources are created in.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "x-cloudforge-help": "Console: the project picker at the top shows the ID column (not the name or number). CLI: gcloud projects list, or gcloud config get-value project for the current one. The wizard does not store it: after creating, set project_id in terraform.tfvars (or TF_VAR_project_id) before you plan.",
+      "examples": [
+        "shop-dev-412345"
+      ],
+      "x-cloudforge-why-required": "Every Google Cloud resource belongs to a project, and only you know which one to use."
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "Google Cloud region for the regional resources in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 3,
+      "format": "region",
+      "x-cloudforge-help": "Console: the region picker on any Create page. CLI: gcloud compute regions list --format=\"value(name)\"",
+      "examples": [
+        "europe-west2"
+      ]
+    },
+    "ack_deadline_seconds": {
+      "type": "number",
+      "title": "Acknowledge deadline (seconds)",
+      "description": "Time a worker has to finish a message before Pub/Sub sends it again.",
+      "x-cloudforge-group": "Messaging",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "Set it a little above how long your worker takes per message (10-600).",
+      "examples": [
+        "30"
+      ]
+    },
+    "max_delivery_attempts": {
+      "type": "number",
+      "title": "Attempts before dead-letter",
+      "description": "Deliveries before a message moves to the dead-letter topic for review.",
+      "x-cloudforge-group": "Messaging",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Between 5 and 100.",
+      "examples": [
+        "5"
+      ]
+    }
+  }
+}

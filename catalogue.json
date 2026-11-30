@@ -6,9 +6,19 @@
     "trust": "official"
   },
   "featured": [
-    "cloudforge.azure.basic-vnet"
+    "cloudforge.azure.key-vault",
+    "cloudforge.aws.secure-s3-bucket"
   ],
   "order": [
-    "cloudforge.azure.basic-vnet"
+    "cloudforge.azure.key-vault",
+    "cloudforge.azure.container-app",
+    "cloudforge.azure.function-app",
+    "cloudforge.aws.ssm-managed-instance",
+    "cloudforge.aws.secure-s3-bucket",
+    "cloudforge.aws.ecr-repository",
+    "cloudforge.aws.sns-sqs-fanout",
+    "cloudforge.gcp.storage-bucket",
+    "cloudforge.gcp.pubsub-messaging",
+    "cloudforge.kubernetes.scheduled-job"
   ]
 }

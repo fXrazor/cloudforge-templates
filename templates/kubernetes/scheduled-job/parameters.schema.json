@@ -1,0 +1,76 @@
+{
+  "type": "object",
+  "required": [],
+  "x-cloudforge-groups": [
+    "Cluster",
+    "Job"
+  ],
+  "properties": {
+    "kubeconfig": {
+      "type": "string",
+      "title": "Kubeconfig path",
+      "description": "Path to the kubeconfig file Terraform uses to reach your cluster. The current context in that file decides which cluster is changed.",
+      "x-cloudforge-group": "Cluster",
+      "x-cloudforge-order": 1,
+      "x-cloudforge-help": "Default location: ~/.kube/config (Windows: %USERPROFILE%\\.kube\\config). Get one with az aks get-credentials, aws eks update-kubeconfig or gcloud container clusters get-credentials. Check the active cluster with kubectl config current-context.",
+      "examples": [
+        "~/.kube/config"
+      ]
+    },
+    "namespace": {
+      "type": "string",
+      "title": "Existing namespace",
+      "description": "Existing namespace the job runs in.",
+      "x-cloudforge-group": "Cluster",
+      "x-cloudforge-order": 2,
+      "x-cloudforge-help": "List namespaces with kubectl get namespaces.",
+      "examples": [
+        "shop"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "title": "Job name",
+      "description": "Name of the CronJob and its service account.",
+      "x-cloudforge-group": "Job",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "Lowercase letters, digits and hyphens, 52 characters at most.",
+      "examples": [
+        "nightly-report"
+      ]
+    },
+    "schedule": {
+      "type": "string",
+      "title": "Schedule (cron)",
+      "description": "When the job runs: minute, hour, day of month, month, day of week.",
+      "x-cloudforge-group": "Job",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "0 2 * * * is 02:00 every day; */15 * * * * is every 15 minutes. Test expressions at https://crontab.guru.",
+      "examples": [
+        "0 2 * * *"
+      ]
+    },
+    "time_zone": {
+      "type": "string",
+      "title": "Time zone",
+      "description": "Time zone the schedule is read in.",
+      "x-cloudforge-group": "Job",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "An IANA name such as Europe/London or America/New_York. Needs Kubernetes 1.27 or later.",
+      "examples": [
+        "Europe/London"
+      ]
+    },
+    "image": {
+      "type": "string",
+      "title": "Container image",
+      "description": "Image the job runs. The default only prints a line, so replace it with your own.",
+      "x-cloudforge-group": "Job",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "Use an image from your registry, pinned to a tag or digest.",
+      "examples": [
+        "ghcr.io/example/report:1.4.0"
+      ]
+    }
+  }
+}

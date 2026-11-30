@@ -1,0 +1,58 @@
+{
+  "type": "object",
+  "required": [],
+  "x-cloudforge-groups": [
+    "General",
+    "Network",
+    "Compute"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "AWS Region the provider deploys into. Every resource in this template is created there.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the Region code shown at the top right of the AWS console, for example eu-west-2 for London. CLI: aws ec2 describe-regions --query \"Regions[].RegionName\" --output text",
+      "examples": [
+        "eu-west-2"
+      ]
+    },
+    "vpc_cidr": {
+      "type": "string",
+      "title": "VPC IPv4 CIDR",
+      "description": "Private IPv4 range for the VPC. Subnets are carved from it, and it must not overlap networks you will connect to.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 3,
+      "format": "cidr",
+      "x-cloudforge-help": "Pick an unused range from 10.0.0.0/8 or 172.16.0.0/12. /16 leaves room for every subnet this template creates.",
+      "examples": [
+        "10.40.0.0/16"
+      ]
+    },
+    "instance_type": {
+      "type": "string",
+      "title": "Instance type",
+      "description": "EC2 instance type for the application servers (x86-64).",
+      "x-cloudforge-group": "Compute",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "CLI: aws ec2 describe-instance-type-offerings --region <region> --query \"InstanceTypeOfferings[].InstanceType\" --output text",
+      "examples": [
+        "t3.micro"
+      ]
+    }
+  }
+}
