@@ -10,7 +10,7 @@ A KMS key, an ECR repository with immutable tags, scan on push and KMS encryptio
 
 ## Why this level
 
-Basic: one concept (store container images safely) with three resources.
+Basic: one concept (store container images safely) with four resources.
 
 ## Well-Architected considerations
 

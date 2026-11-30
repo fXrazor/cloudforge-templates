@@ -10,7 +10,7 @@ A KMS key whose policy lets SNS encrypt for the queues, an encrypted SNS topic, 
 
 ## Why this level
 
-Basic: one concept (decouple producers from several consumers). It declares seven resources; the per-subscriber blocks repeat with for_each.
+Basic: one concept (decouple producers from several consumers). It declares six resources; the per-subscriber blocks repeat with for_each.
 
 ## Well-Architected considerations
 
