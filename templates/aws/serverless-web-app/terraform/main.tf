@@ -18,6 +18,9 @@ resource "aws_s3_bucket_public_access_block" "site" {
   restrict_public_buckets = true
 }
 
+# Public website files, served only through CloudFront. SSE-S3 keeps origin access control simple;
+# use SSE-KMS with a key policy for CloudFront if the site holds anything confidential.
+# trivy:ignore:AVD-AWS-0132
 resource "aws_s3_bucket_server_side_encryption_configuration" "site" {
   bucket = aws_s3_bucket.site.id
   rule {

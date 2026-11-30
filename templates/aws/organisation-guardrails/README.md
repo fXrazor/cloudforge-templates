@@ -2,15 +2,15 @@
 
 Organisational units, service control, backup and tag policies, an organisation CloudTrail, central and DR backup vaults and security alerts.
 
-**Level:** Advanced · **Resources declared:** 50 · **Provider:** aws
+**Level:** Advanced · **Resources declared:** 52 · **Provider:** aws
 
 ## What it builds
 
-Security, Infrastructure, Workloads and Sandbox OUs; service control policies that stop accounts leaving the organisation or turning off CloudTrail, GuardDuty, Config and Security Hub, block the root user, restrict Regions, protect backups and limit sandboxes; a backup policy that backs up tagged resources daily and copies them to locked central and DR vaults; a tag policy; cross-account backup turned on; an organisation-wide, multi-Region CloudTrail with log file validation into a private, versioned, KMS-encrypted bucket with lifecycle rules and into CloudWatch Logs; an organisation Access Analyzer; and EventBridge rules in us-east-1 that email root sign-ins and organisation changes.
+Security, Infrastructure, Workloads and Sandbox OUs; service control policies that stop accounts leaving the organisation or turning off CloudTrail, GuardDuty, Config and Security Hub, block the root user, restrict Regions, protect backups and limit sandboxes; a backup policy that backs up tagged resources daily and copies them to locked central and DR vaults; a tag policy; cross-account backup turned on; an organisation-wide, multi-Region CloudTrail with log file validation into a private, versioned, KMS-encrypted bucket with lifecycle rules and into CloudWatch Logs; an organisation Access Analyzer; and EventBridge rules in us-east-1 that send root sign-ins and organisation changes.
 
 ## Why this level
 
-Advanced: organisation-wide governance across every account, combining preventive policy, backup, audit and alerting. It declares 50 resources.
+Advanced: organisation-wide governance across every account, combining preventive policy, backup, audit and alerting. It declares 52 resources.
 
 ## Well-Architected considerations
 

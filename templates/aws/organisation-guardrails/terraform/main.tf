@@ -535,10 +535,37 @@ resource "aws_accessanalyzer_analyzer" "organisation" {
 
 # ---------------------------------------------------------------- Alerts
 
+# EventBridge cannot publish to a topic encrypted with the AWS-managed SNS key, so the topic uses its own.
+resource "aws_kms_key" "alerts" {
+  provider            = aws.global
+  description         = "${var.prefix} security alert topic"
+  enable_key_rotation = true
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      { Sid = "AccountAdmin", Effect = "Allow", Principal = { AWS = "arn:aws:iam::${local.account}:root" }, Action = "kms:*", Resource = "*" },
+      {
+        Sid       = "EventBridgePublish"
+        Effect    = "Allow"
+        Principal = { Service = "events.amazonaws.com" }
+        Action    = ["kms:Decrypt", "kms:GenerateDataKey*"]
+        Resource  = "*"
+        Condition = { StringEquals = { "aws:SourceAccount" = local.account } }
+      },
+    ]
+  })
+}
+
+resource "aws_kms_alias" "alerts" {
+  provider      = aws.global
+  name          = "alias/${var.prefix}-security-alerts"
+  target_key_id = aws_kms_key.alerts.key_id
+}
+
 resource "aws_sns_topic" "security" {
   provider          = aws.global
   name              = "${var.prefix}-security-alerts"
-  kms_master_key_id = "alias/aws/sns"
+  kms_master_key_id = aws_kms_key.alerts.arn
 }
 
 resource "aws_sns_topic_policy" "security" {
