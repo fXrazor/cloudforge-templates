@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloudforge.local/schemas/templates/template-layout/1.0.0",
+  "title": "CloudForge template layout (layout.json)",
+  "description": "Canvas overlay keyed by Terraform address. The Terraform is authoritative; every key must be an address declared in terraform/*.tf. Missing addresses are auto-laid out.",
+  "type": "object",
+  "required": ["schemaVersion"],
+  "$defs": {
+    "position": { "type": "object", "required": ["x", "y"], "properties": { "x": { "type": "number" }, "y": { "type": "number" } } },
+    "endpoint": { "type": "string", "description": "A Terraform address, or `item:<id>` for a drawing." }
+  },
+  "properties": {
+    "schemaVersion": { "type": "string", "pattern": "^1\\." },
+    "resources": {
+      "type": "object",
+      "propertyNames": { "pattern": "^(data\\.|module\\.)?[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)?$" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "position": { "$ref": "#/$defs/position" },
+          "technicalPosition": { "$ref": "#/$defs/position" },
+          "containerSize": { "type": "object", "properties": { "width": { "type": "number", "minimum": 0 }, "height": { "type": "number", "minimum": 0 } } },
+          "visualParent": { "type": ["string", "null"] },
+          "label": { "type": "string" },
+          "icon": { "type": "string" }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "description": "Drawings (frames, notes, text, shapes). Same fields as Studio BoardItem, ids local to the package.",
+      "items": { "type": "object", "required": ["id", "kind"], "properties": { "id": { "type": "string" }, "kind": { "enum": ["frame", "note", "text", "shape"] }, "text": { "type": "string" }, "position": { "$ref": "#/$defs/position" }, "width": { "type": "number" }, "height": { "type": "number" } } }
+    },
+    "connections": {
+      "type": "array",
+      "items": { "type": "object", "required": ["source", "target"], "properties": { "source": { "$ref": "#/$defs/endpoint" }, "target": { "$ref": "#/$defs/endpoint" }, "label": { "type": "string" }, "routing": { "type": "string" }, "pattern": { "type": "string" } } }
+    },
+    "groups": { "type": "array", "items": { "type": "object", "required": ["id", "label", "members"], "properties": { "id": { "type": "string" }, "label": { "type": "string" }, "members": { "type": "array", "items": { "type": "string" } } } } },
+    "layerOrder": { "type": "array", "items": { "type": "string" } }
+  }
+}

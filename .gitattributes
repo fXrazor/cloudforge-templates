@@ -1,0 +1,5 @@
+# Package digests are computed over the exact bytes, so text files must be LF everywhere.
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.zip binary

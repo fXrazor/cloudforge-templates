@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloudforge.local/schemas/templates/template-parameters/1.0.0",
+  "title": "CloudForge template parameters (parameters.schema.json)",
+  "description": "A JSON Schema object whose properties are Terraform variable names declared in terraform/variables.tf. It adds wizard hints only; types and defaults stay in the HCL. Meta-schema for that file.",
+  "type": "object",
+  "required": ["type", "properties"],
+  "properties": {
+    "type": { "const": "object" },
+    "required": { "type": "array", "items": { "type": "string" } },
+    "properties": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "type": { "enum": ["string", "number", "integer", "boolean", "array", "object"] },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "default": {},
+          "enum": { "type": "array" },
+          "format": { "enum": ["cidr", "region", "naming-prefix", "tags", "sku"] },
+          "x-cloudforge-group": { "type": "string", "description": "Wizard section, e.g. Network or Advanced." },
+          "x-cloudforge-order": { "type": "integer" },
+          "x-cloudforge-sensitive": { "type": "boolean", "description": "Never written to terraform.tfvars; the user supplies it at run time." },
+          "x-cloudforge-reusable": { "type": "boolean", "description": "On merge, offer to reuse an existing variable of the same type." }
+        }
+      }
+    },
+    "x-cloudforge-groups": { "type": "array", "items": { "type": "string" } }
+  }
+}

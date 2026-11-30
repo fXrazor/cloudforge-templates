@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloudforge.local/schemas/templates/template-manifest/1.0.0",
+  "title": "CloudForge template manifest (cloudforge-template.json)",
+  "description": "Schema 1.x. Unknown properties are allowed so a 1.x reader opens later 1.y packages. Rust reference: service/src/templates/manifest.rs.",
+  "type": "object",
+  "required": ["format", "schemaVersion", "id", "name", "version", "summary", "templateType", "providers", "categories", "difficulty", "lifecycle", "publisher", "license", "compatibility", "files"],
+  "$defs": {
+    "kebab": { "type": "string", "pattern": "^[a-z0-9-]{1,64}$" },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$" },
+    "constraint": { "type": "string", "minLength": 1, "description": "Terraform/OpenTofu version constraint, e.g. \">= 4.0.0, < 6.0.0\"." },
+    "providerAddress": { "type": "string", "pattern": "^[a-z0-9.-]+/[a-z0-9-]+/[a-z0-9-]+$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "httpsUrl": { "type": "string", "pattern": "^https://" }
+  },
+  "properties": {
+    "format": { "const": "cloudforge.template" },
+    "schemaVersion": { "allOf": [{ "$ref": "#/$defs/semver" }, { "pattern": "^1\\." }] },
+    "id": { "type": "string", "maxLength": 128, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "version": { "$ref": "#/$defs/semver" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 400 },
+    "description": { "type": "string", "description": "Package path of the long description, normally README.md." },
+    "templateType": { "enum": ["component", "pattern", "architecture", "environment"] },
+    "providers": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["azure", "aws", "gcp", "kubernetes"] } },
+    "categories": { "type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/kebab" } },
+    "difficulty": { "enum": ["beginner", "intermediate", "advanced"] },
+    "environments": { "type": "array", "uniqueItems": true, "items": { "enum": ["development", "testing", "production", "sandbox"] } },
+    "purposes": { "type": "array", "uniqueItems": true, "items": { "enum": ["learning", "demonstration", "enterprise", "production-baseline"] } },
+    "scope": { "enum": ["resource", "workload", "platform", "organisation"] },
+    "certifications": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/kebab" } },
+    "tags": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/kebab" } },
+    "lifecycle": { "enum": ["experimental", "stable", "deprecated"] },
+    "deprecation": {
+      "type": ["object", "null"],
+      "properties": { "reason": { "type": "string" }, "replacement": { "type": "string" }, "since": { "type": "string" } }
+    },
+    "publisher": {
+      "type": "object", "required": ["name"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "url": { "$ref": "#/$defs/httpsUrl" } }
+    },
+    "license": { "type": "string", "minLength": 1, "description": "SPDX identifier, or LicenseRef-Proprietary for private templates." },
+    "source": {
+      "type": "object",
+      "properties": {
+        "repository": { "$ref": "#/$defs/httpsUrl" },
+        "path": { "type": "string" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "attribution": { "type": "string" },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["title", "url"],
+            "properties": {
+              "title": { "type": "string" }, "url": { "$ref": "#/$defs/httpsUrl" }, "license": { "type": "string" },
+              "relationship": { "enum": ["inspired-by", "adapted-from", "references-module", "documentation"] }
+            }
+          }
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object", "required": ["providers"],
+      "properties": {
+        "cloudForge": { "$ref": "#/$defs/constraint" },
+        "engines": { "type": "object", "propertyNames": { "enum": ["terraform", "opentofu"] }, "additionalProperties": { "$ref": "#/$defs/constraint" } },
+        "providers": { "type": "object", "propertyNames": { "$ref": "#/$defs/providerAddress" }, "additionalProperties": { "$ref": "#/$defs/constraint" }, "description": "Derived from terraform/versions.tf by tooling; must match it." },
+        "testedWith": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["engine", "engineVersion", "providers"],
+            "properties": {
+              "engine": { "enum": ["terraform", "opentofu"] }, "engineVersion": { "type": "string" },
+              "providers": { "type": "object", "propertyNames": { "$ref": "#/$defs/providerAddress" }, "additionalProperties": { "type": "string" } },
+              "checkedAt": { "type": "string", "format": "date" }
+            }
+          }
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": { "create": { "type": "boolean" }, "merge": { "type": "boolean" }, "offline": { "type": "boolean" } }
+    },
+    "contents": {
+      "type": "object",
+      "properties": {
+        "resourceCount": { "type": "integer", "minimum": 0 },
+        "resourceTypes": { "type": "array", "items": { "type": "string" } },
+        "terraformFiles": { "type": "array", "items": { "type": "string" } },
+        "outputs": { "type": "array", "items": { "type": "string" } },
+        "mergeHints": {
+          "type": "object",
+          "properties": {
+            "replaceable": { "type": "array", "items": { "type": "object", "required": ["address", "role"], "properties": { "address": { "type": "string" }, "role": { "enum": ["resource-group", "network", "subnet", "project", "vpc", "provider-config"] } } } },
+            "requires": { "type": "array" }
+          }
+        },
+        "optionalComponents": { "type": "array", "items": { "type": "object", "required": ["id", "variable", "label"], "properties": { "id": { "type": "string" }, "variable": { "type": "string" }, "label": { "type": "string" }, "default": { "type": "boolean" } } } }
+      }
+    },
+    "dependencies": { "type": "array", "items": { "type": "object", "required": ["kind", "source"], "properties": { "kind": { "enum": ["module"] }, "source": { "type": "string" }, "version": { "type": "string" } } } },
+    "learning": {
+      "type": ["object", "null"],
+      "properties": {
+        "objectives": { "type": "array", "items": { "type": "string" } },
+        "scenario": { "type": "string" },
+        "exercises": { "type": "array", "items": { "type": "object", "required": ["id", "title"], "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "detail": { "type": "string" } } } },
+        "costNote": { "type": "object", "required": ["text", "estimatedAt"], "properties": { "text": { "type": "string" }, "estimatedAt": { "type": "string", "format": "date" }, "pricingUrl": { "$ref": "#/$defs/httpsUrl" } } },
+        "cleanup": { "type": "string" }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "parameters": { "const": "parameters.schema.json" }, "layout": { "const": "layout.json" },
+        "preview": { "enum": ["preview.svg", "preview.webp"] }, "readme": { "const": "README.md" },
+        "changelog": { "const": "CHANGELOG.md" }, "license": { "const": "LICENSE" }
+      }
+    },
+    "files": {
+      "type": "array",
+      "description": "Every package file except the manifest, with its size and SHA-256.",
+      "items": { "type": "object", "required": ["path", "bytes", "sha256"], "properties": { "path": { "type": "string" }, "bytes": { "type": "integer", "minimum": 0 }, "sha256": { "$ref": "#/$defs/sha256" } } }
+    },
+    "validation": {
+      "type": "object",
+      "description": "Written by CI.",
+      "properties": {
+        "pipelineRun": { "$ref": "#/$defs/httpsUrl" },
+        "checks": { "type": "object", "additionalProperties": { "enum": ["pass", "fail", "skipped"] } },
+        "suppressions": { "type": "array", "items": { "type": "object", "required": ["check", "reason"], "properties": { "check": { "type": "string" }, "reason": { "type": "string", "minLength": 10 } } } }
+      }
+    }
+  }
+}

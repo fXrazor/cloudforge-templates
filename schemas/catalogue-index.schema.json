@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloudforge.local/schemas/templates/catalogue-index/1.0.0",
+  "title": "CloudForge template catalogue index (index.json)",
+  "description": "Generated in CI from the packages; never hand-edited. Signed as index.json.sig (Ed25519). Carries everything a card and details page need so browsing never downloads packages.",
+  "type": "object",
+  "required": ["format", "schemaVersion", "source", "generatedAt", "templates"],
+  "properties": {
+    "format": { "const": "cloudforge.template-index" },
+    "schemaVersion": { "type": "string", "pattern": "^1\\." },
+    "source": {
+      "type": "object", "required": ["id", "name", "trust"],
+      "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "url": { "type": "string" }, "trust": { "enum": ["official", "verified", "community", "local"] } }
+    },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "templates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "summary", "providers", "categories", "templateType", "difficulty", "lifecycle", "versions"],
+        "properties": {
+          "id": { "type": "string" }, "name": { "type": "string" }, "summary": { "type": "string" },
+          "providers": { "type": "array", "items": { "type": "string" } },
+          "categories": { "type": "array", "items": { "type": "string" } },
+          "templateType": { "type": "string" }, "difficulty": { "type": "string" }, "lifecycle": { "type": "string" },
+          "certifications": { "type": "array", "items": { "type": "string" } },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "publisher": { "type": "string" }, "license": { "type": "string" },
+          "resourceCount": { "type": "integer" },
+          "featured": { "type": "boolean" }, "order": { "type": "integer", "description": "Curated order for the Recommended sort." },
+          "previewUrl": { "type": "string" },
+          "versions": {
+            "type": "array", "minItems": 1,
+            "description": "Newest first.",
+            "items": {
+              "type": "object", "required": ["version", "packageUrl", "sha256", "bytes", "publishedAt"],
+              "properties": {
+                "version": { "type": "string" }, "packageUrl": { "type": "string" },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }, "bytes": { "type": "integer", "minimum": 1 },
+                "publishedAt": { "type": "string", "format": "date-time" },
+                "compatibility": { "type": "object" },
+                "changelog": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

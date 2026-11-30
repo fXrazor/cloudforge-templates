@@ -1,0 +1,14 @@
+{
+  "source": {
+    "id": "cloudforge-official",
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates",
+    "trust": "official"
+  },
+  "featured": [
+    "cloudforge.azure.basic-vnet"
+  ],
+  "order": [
+    "cloudforge.azure.basic-vnet"
+  ]
+}

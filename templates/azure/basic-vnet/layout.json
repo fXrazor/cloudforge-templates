@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "azurerm_resource_group.main": { "position": { "x": 0, "y": 0 }, "containerSize": { "width": 720, "height": 420 } },
+    "azurerm_virtual_network.main": { "position": { "x": 40, "y": 60 }, "visualParent": "azurerm_resource_group.main", "containerSize": { "width": 600, "height": 300 } },
+    "azurerm_subnet.workload": { "position": { "x": 80, "y": 120 }, "visualParent": "azurerm_virtual_network.main" }
+  },
+  "items": [],
+  "connections": []
+}
