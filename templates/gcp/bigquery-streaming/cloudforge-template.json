@@ -1,0 +1,91 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.gcp.bigquery-streaming",
+  "name": "Google Cloud Pub/Sub to BigQuery Streaming",
+  "version": "1.0.0",
+  "summary": "Events published to Pub/Sub stream straight into a partitioned BigQuery table, with dead-lettering and an alert.",
+  "description": "README.md",
+  "templateType": "pattern",
+  "providers": [
+    "gcp"
+  ],
+  "categories": [
+    "analytics",
+    "serverless"
+  ],
+  "difficulty": "intermediate",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "workload",
+  "certifications": [
+    "pde"
+  ],
+  "tags": [
+    "bigquery",
+    "pubsub",
+    "streaming",
+    "dead-letter"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/gcp/bigquery-streaming",
+    "references": [
+      {
+        "title": "BigQuery subscriptions",
+        "url": "https://cloud.google.com/pubsub/docs/bigquery",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Partitioned tables",
+        "url": "https://cloud.google.com/bigquery/docs/partitioned-tables",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/google": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Pub/Sub throughput, BigQuery storage and streaming writes, and query costs by bytes scanned.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

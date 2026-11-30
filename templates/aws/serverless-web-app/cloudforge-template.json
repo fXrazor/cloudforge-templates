@@ -1,0 +1,95 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.aws.serverless-web-app",
+  "name": "AWS Serverless Web App",
+  "version": "1.0.0",
+  "summary": "A static site on CloudFront and S3 with a Cognito-protected HTTP API, Lambda and DynamoDB.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "aws"
+  ],
+  "categories": [
+    "serverless",
+    "application",
+    "security"
+  ],
+  "difficulty": "intermediate",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "workload",
+  "certifications": [
+    "dva-c02",
+    "saa-c03"
+  ],
+  "tags": [
+    "cloudfront",
+    "cognito",
+    "api-gateway",
+    "lambda",
+    "dynamodb"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/aws/serverless-web-app",
+    "references": [
+      {
+        "title": "CloudFront origin access control",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+        "relationship": "documentation"
+      },
+      {
+        "title": "HTTP API JWT authorizers",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/aws": "~> 6.0",
+      "registry.terraform.io/hashicorp/archive": "~> 2.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Pay per request for every service; a small app is usually within the free tiers.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

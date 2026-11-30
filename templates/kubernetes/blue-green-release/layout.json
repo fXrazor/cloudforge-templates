@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "kubernetes_namespace_v1.app": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 768,
+        "height": 440
+      }
+    },
+    "kubernetes_resource_quota_v1.app": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "kubernetes_namespace_v1.app"
+    },
+    "kubernetes_service_account_v1.app": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "kubernetes_namespace_v1.app"
+    },
+    "kubernetes_config_map_v1.app": {
+      "position": {
+        "x": 384,
+        "y": 80
+      },
+      "visualParent": "kubernetes_namespace_v1.app"
+    },
+    "kubernetes_deployment_v1.release": {
+      "position": {
+        "x": 564,
+        "y": 80
+      },
+      "visualParent": "kubernetes_namespace_v1.app"
+    },
+    "kubernetes_service_v1.release": {
+      "position": {
+        "x": 24,
+        "y": 200
+      },
+      "visualParent": "kubernetes_namespace_v1.app"
+    },
+    "kubernetes_service_v1.live": {
+      "position": {
+        "x": 204,
+        "y": 200
+      },
+      "visualParent": "kubernetes_namespace_v1.app"
+    },
+    "kubernetes_ingress_v1.live": {
+      "position": {
+        "x": 384,
+        "y": 200
+      },
+      "visualParent": "kubernetes_namespace_v1.app"
+    },
+    "kubernetes_horizontal_pod_autoscaler_v2.release": {
+      "position": {
+        "x": 564,
+        "y": 200
+      },
+      "visualParent": "kubernetes_namespace_v1.app"
+    },
+    "kubernetes_pod_disruption_budget_v1.release": {
+      "position": {
+        "x": 24,
+        "y": 320
+      },
+      "visualParent": "kubernetes_namespace_v1.app"
+    },
+    "kubernetes_network_policy_v1.default_deny": {
+      "position": {
+        "x": 204,
+        "y": 320
+      },
+      "visualParent": "kubernetes_namespace_v1.app"
+    },
+    "kubernetes_network_policy_v1.from_ingress": {
+      "position": {
+        "x": 384,
+        "y": 320
+      },
+      "visualParent": "kubernetes_namespace_v1.app"
+    }
+  },
+  "items": [],
+  "connections": []
+}

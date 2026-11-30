@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "aws_s3_bucket.site": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_ownership_controls.site": {
+      "position": {
+        "x": 180,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_public_access_block.site": {
+      "position": {
+        "x": 360,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_server_side_encryption_configuration.site": {
+      "position": {
+        "x": 540,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_versioning.site": {
+      "position": {
+        "x": 0,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_cloudfront_origin_access_control.site": {
+      "position": {
+        "x": 180,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_cloudfront_response_headers_policy.security": {
+      "position": {
+        "x": 360,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_cloudfront_distribution.site": {
+      "position": {
+        "x": 540,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_policy.site": {
+      "position": {
+        "x": 0,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_cognito_user_pool.users": {
+      "position": {
+        "x": 180,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_cognito_user_pool_client.web": {
+      "position": {
+        "x": 360,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_dynamodb_table.items": {
+      "position": {
+        "x": 540,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_iam_role.api": {
+      "position": {
+        "x": 0,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_log_group.function": {
+      "position": {
+        "x": 180,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_iam_role_policy.api": {
+      "position": {
+        "x": 360,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_lambda_function.api": {
+      "position": {
+        "x": 540,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_apigatewayv2_api.http": {
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_apigatewayv2_authorizer.cognito": {
+      "position": {
+        "x": 180,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_apigatewayv2_integration.api": {
+      "position": {
+        "x": 360,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_apigatewayv2_route.items": {
+      "position": {
+        "x": 540,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_log_group.api_access": {
+      "position": {
+        "x": 0,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_apigatewayv2_stage.default": {
+      "position": {
+        "x": 180,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_lambda_permission.api": {
+      "position": {
+        "x": 360,
+        "y": 600
+      },
+      "visualParent": null
+    }
+  },
+  "items": [],
+  "connections": []
+}

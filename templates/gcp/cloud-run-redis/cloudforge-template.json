@@ -1,0 +1,93 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.gcp.cloud-run-redis",
+  "name": "Google Cloud Run with Memorystore Redis",
+  "version": "1.0.0",
+  "summary": "A Cloud Run service that reaches a highly available Redis cache over Direct VPC egress, with the auth string in Secret Manager.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "gcp"
+  ],
+  "categories": [
+    "serverless",
+    "database",
+    "networking"
+  ],
+  "difficulty": "intermediate",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "workload",
+  "certifications": [
+    "pcd",
+    "pca"
+  ],
+  "tags": [
+    "cloud-run",
+    "memorystore",
+    "redis",
+    "secret-manager"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/gcp/cloud-run-redis",
+    "references": [
+      {
+        "title": "Direct VPC egress",
+        "url": "https://cloud.google.com/run/docs/configuring/vpc-direct-vpc",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Memorystore for Redis",
+        "url": "https://cloud.google.com/memorystore/docs/redis/memorystore-for-redis-overview",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/google": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Memorystore Standard 1 GB (about $3 a day), Cloud NAT, and Cloud Run per request.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

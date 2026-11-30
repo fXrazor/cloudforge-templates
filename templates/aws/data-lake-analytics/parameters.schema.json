@@ -1,0 +1,83 @@
+{
+  "type": "object",
+  "required": [
+    "bucket_suffix"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Storage",
+    "Catalogue",
+    "Analytics"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "AWS Region the provider deploys into. Every resource in this template is created there.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the Region code shown at the top right of the AWS console, for example eu-west-2 for London. CLI: aws ec2 describe-regions --query \"Regions[].RegionName\" --output text",
+      "examples": [
+        "eu-west-2"
+      ]
+    },
+    "bucket_suffix": {
+      "type": "string",
+      "title": "Bucket name suffix",
+      "description": "Short unique ending added to the three bucket names (<prefix>-raw-<suffix> and so on) so they are free worldwide.",
+      "x-cloudforge-group": "Storage",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "Your AWS account ID works well: aws sts get-caller-identity --query Account --output text. Lowercase letters, digits and hyphens only.",
+      "examples": [
+        "123456789012"
+      ],
+      "x-cloudforge-why-required": "S3 bucket names are shared by every AWS account in the world, so the buckets need an ending only you would use."
+    },
+    "crawler_schedule": {
+      "type": "string",
+      "title": "Crawler schedule",
+      "description": "When the Glue crawler scans the raw bucket for new tables and columns.",
+      "x-cloudforge-group": "Catalogue",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "AWS cron syntax in UTC: cron(minutes hours day-of-month month day-of-week year). cron(0 3 * * ? *) is 03:00 daily.",
+      "examples": [
+        "cron(0 3 * * ? *)"
+      ]
+    },
+    "raw_retention_days": {
+      "type": "number",
+      "title": "Raw data retention days",
+      "description": "Days raw files are kept before they are deleted. Curated data is kept.",
+      "x-cloudforge-group": "Storage",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Match your data retention policy.",
+      "examples": [
+        "365"
+      ]
+    },
+    "query_scan_limit_gb": {
+      "type": "number",
+      "title": "Per-query scan limit (GB)",
+      "description": "Athena cancels any query that would scan more than this, which stops one bad query running up a large bill.",
+      "x-cloudforge-group": "Analytics",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "10 GB costs about $0.05 per query. Raise it for large reports.",
+      "examples": [
+        "10"
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.kubernetes.stateful-postgres",
+  "name": "Kubernetes PostgreSQL StatefulSet",
+  "version": "1.0.0",
+  "summary": "A single-instance PostgreSQL StatefulSet with persistent storage, quotas, probes and network policies that only admit chosen namespaces.",
+  "description": "README.md",
+  "templateType": "pattern",
+  "providers": [
+    "kubernetes"
+  ],
+  "categories": [
+    "containers",
+    "database"
+  ],
+  "difficulty": "intermediate",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "workload",
+  "certifications": [
+    "cka",
+    "ckad"
+  ],
+  "tags": [
+    "statefulset",
+    "postgresql",
+    "network-policy",
+    "persistent-volume"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/kubernetes/stateful-postgres",
+    "references": [
+      {
+        "title": "StatefulSets",
+        "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Network policies",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/kubernetes": "~> 2.35"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Cluster capacity plus one persistent volume of the size you choose.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.aws.ecs-fargate-service",
+  "name": "AWS ECS Fargate Web Service",
+  "version": "1.0.0",
+  "summary": "A containerised web service on Fargate in private subnets behind an HTTPS load balancer, with autoscaling and alarms.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "aws"
+  ],
+  "categories": [
+    "containers",
+    "networking",
+    "application"
+  ],
+  "difficulty": "intermediate",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "workload",
+  "certifications": [
+    "saa-c03",
+    "dva-c02"
+  ],
+  "tags": [
+    "ecs",
+    "fargate",
+    "alb",
+    "autoscaling"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/aws/ecs-fargate-service",
+    "references": [
+      {
+        "title": "Amazon ECS on Fargate",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Service auto scaling",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/aws": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Fargate vCPU and memory per second, one NAT gateway and the load balancer (together about $2 a day), CloudWatch logs.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "type": "object",
+  "required": [
+    "namespace_name",
+    "storage_account_name"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Messaging",
+    "App",
+    "Operations"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "title": "Azure region",
+      "description": "Azure region every resource is created in. Pick one close to your users that offers the services in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the short name, not the display name. Portal: any Create blade, Region list. CLI: az account list-locations --query \"[].name\" -o tsv",
+      "examples": [
+        "uksouth"
+      ]
+    },
+    "namespace_name": {
+      "type": "string",
+      "title": "Globally unique Service Bus namespace name",
+      "description": "Name of the Service Bus namespace this template creates.",
+      "x-cloudforge-group": "Messaging",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "6-50 letters, digits and hyphens, starting with a letter. Must be unique across all of Azure, not only your account, because it becomes part of a public DNS name. Check: az servicebus namespace exists --name <name>.",
+      "examples": [
+        "sb-shop-dev-001"
+      ],
+      "x-cloudforge-why-required": "Namespace names are global DNS names (<name>.servicebus.windows.net), so CloudForge cannot pick one that is guaranteed to be free."
+    },
+    "storage_account_name": {
+      "type": "string",
+      "title": "Globally unique storage account name",
+      "description": "Name of the storage account the function app keeps its code and state in.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "3-24 lowercase letters and digits only (no hyphens). Must be unique across all of Azure, not only your account, because it becomes part of a public DNS name. Check: az storage account check-name --name <name>.",
+      "examples": [
+        "stshopworker001"
+      ],
+      "x-cloudforge-why-required": "Storage account names are global DNS names, so CloudForge cannot pick one that is guaranteed to be free."
+    },
+    "queue_name": {
+      "type": "string",
+      "title": "Queue name",
+      "description": "Name of the queue producers send work to and the function reads from.",
+      "x-cloudforge-group": "Messaging",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Lowercase letters, digits, hyphens and dots. Name it after the work, such as orders.",
+      "examples": [
+        "orders"
+      ]
+    },
+    "max_delivery_count": {
+      "type": "number",
+      "title": "Attempts before dead-letter",
+      "description": "How many times a message is retried before it moves to the dead-letter queue for inspection.",
+      "x-cloudforge-group": "Messaging",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "10 is the Service Bus default. Lower it if failures are usually permanent.",
+      "examples": [
+        "10"
+      ]
+    },
+    "alert_email": {
+      "type": "string",
+      "title": "Alert email",
+      "description": "Email address told when messages are dead-lettered or the backlog grows. Leave blank to create the alerts without anyone notified.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "Use a team mailbox rather than a person.",
+      "examples": [
+        "ops@example.com"
+      ]
+    },
+    "maximum_instances": {
+      "type": "number",
+      "title": "Maximum function instances",
+      "description": "Most function instances that run at once. It caps cost and protects the systems the worker calls.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "Between 40 and 1000. Lower it if a database or API downstream can only take so many connections.",
+      "examples": [
+        "40"
+      ]
+    }
+  }
+}

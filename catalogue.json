@@ -7,7 +7,9 @@
   },
   "featured": [
     "cloudforge.azure.key-vault",
-    "cloudforge.aws.secure-s3-bucket"
+    "cloudforge.aws.secure-s3-bucket",
+    "cloudforge.aws.ecs-fargate-service",
+    "cloudforge.azure.container-apps-private"
   ],
   "order": [
     "cloudforge.azure.key-vault",
@@ -19,6 +21,16 @@
     "cloudforge.aws.sns-sqs-fanout",
     "cloudforge.gcp.storage-bucket",
     "cloudforge.gcp.pubsub-messaging",
-    "cloudforge.kubernetes.scheduled-job"
+    "cloudforge.kubernetes.scheduled-job",
+    "cloudforge.azure.container-apps-private",
+    "cloudforge.azure.service-bus-functions",
+    "cloudforge.azure.cosmos-web-api",
+    "cloudforge.aws.ecs-fargate-service",
+    "cloudforge.aws.serverless-web-app",
+    "cloudforge.aws.data-lake-analytics",
+    "cloudforge.gcp.cloud-run-redis",
+    "cloudforge.gcp.bigquery-streaming",
+    "cloudforge.kubernetes.stateful-postgres",
+    "cloudforge.kubernetes.blue-green-release"
   ]
 }

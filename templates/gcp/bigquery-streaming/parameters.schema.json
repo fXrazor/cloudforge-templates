@@ -1,0 +1,94 @@
+{
+  "type": "object",
+  "required": [
+    "project_id"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Analytics",
+    "Access",
+    "Operations"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "title": "Google Cloud project ID",
+      "description": "ID of the Google Cloud project the resources are created in.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "x-cloudforge-help": "Console: the project picker at the top shows the ID column (not the name or number). CLI: gcloud projects list, or gcloud config get-value project for the current one. The wizard does not store it: after creating, set project_id in terraform.tfvars (or TF_VAR_project_id) before you plan.",
+      "examples": [
+        "shop-dev-412345"
+      ],
+      "x-cloudforge-why-required": "Every Google Cloud resource belongs to a project, and only you know which one to use."
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "Google Cloud region for the regional resources in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 3,
+      "format": "region",
+      "x-cloudforge-help": "Console: the region picker on any Create page. CLI: gcloud compute regions list --format=\"value(name)\"",
+      "examples": [
+        "europe-west2"
+      ]
+    },
+    "dataset_location": {
+      "type": "string",
+      "title": "BigQuery dataset location",
+      "description": "Where the dataset's data is stored. EU and US are multi-region; a region name such as europe-west2 keeps data in one region.",
+      "x-cloudforge-group": "Analytics",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "It cannot be changed later. Match your data residency rules. List locations at https://cloud.google.com/bigquery/docs/locations.",
+      "examples": [
+        "EU"
+      ]
+    },
+    "partition_expiration_days": {
+      "type": "number",
+      "title": "Days to keep each partition",
+      "description": "Daily partitions older than this are deleted automatically.",
+      "x-cloudforge-group": "Analytics",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Match your data retention policy; 400 keeps a little over a year.",
+      "examples": [
+        "400"
+      ]
+    },
+    "analyst_member": {
+      "type": "string",
+      "title": "Analyst",
+      "description": "One identity given read access to the dataset. Leave blank to grant nobody extra.",
+      "x-cloudforge-group": "Access",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "Include the type: user:alice@example.com, group:analysts@example.com or serviceAccount:<name>@<project>.iam.gserviceaccount.com.",
+      "examples": [
+        "group:analysts@example.com"
+      ]
+    },
+    "notification_channels": {
+      "type": "array",
+      "title": "Alert notification channels",
+      "description": "Cloud Monitoring channels told when messages are dead-lettered. Leave empty to create the alert with nobody notified.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "Create a channel in Monitoring, Alerting, Edit notification channels, then copy its ID. CLI: gcloud beta monitoring channels list --format=\"value(name)\". IDs look like projects/<project>/notificationChannels/<number>.",
+      "examples": [
+        "projects/shop-dev-412345/notificationChannels/1234567890"
+      ]
+    }
+  }
+}

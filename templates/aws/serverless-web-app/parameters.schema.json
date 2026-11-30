@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "required": [
+    "site_bucket_name"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Site",
+    "Sign-in",
+    "Operations"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "AWS Region the provider deploys into. Every resource in this template is created there.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the Region code shown at the top right of the AWS console, for example eu-west-2 for London. CLI: aws ec2 describe-regions --query \"Regions[].RegionName\" --output text",
+      "examples": [
+        "eu-west-2"
+      ]
+    },
+    "site_bucket_name": {
+      "type": "string",
+      "title": "Globally unique site bucket name",
+      "description": "Name of the private S3 bucket that holds the website files. CloudFront serves them; the bucket itself is never public.",
+      "x-cloudforge-group": "Site",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "Use 3-63 lowercase letters, digits, dots or hyphens. Adding your account ID or a random suffix makes a clash unlikely. Check: aws s3api head-bucket --bucket <name> (a 404 means it is free).",
+      "examples": [
+        "shop-site-123456789012"
+      ],
+      "x-cloudforge-why-required": "S3 bucket names are shared by every AWS account in the world, so CloudForge cannot pick one that is guaranteed to be free."
+    },
+    "callback_urls": {
+      "type": "array",
+      "title": "Extra sign-in return URLs",
+      "description": "Addresses Cognito may send users back to after they sign in, in addition to the CloudFront address. Include your local development URL.",
+      "x-cloudforge-group": "Sign-in",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "Full URLs ending in /, comma separated. Add your own domain here if you put one in front of CloudFront.",
+      "examples": [
+        "http://localhost:3000/"
+      ]
+    },
+    "price_class": {
+      "type": "string",
+      "title": "CloudFront price class",
+      "description": "Which CloudFront edge locations serve the site. Fewer locations cost less.",
+      "x-cloudforge-group": "Site",
+      "x-cloudforge-order": 5,
+      "enum": [
+        "PriceClass_100",
+        "PriceClass_200",
+        "PriceClass_All"
+      ],
+      "x-cloudforge-help": "PriceClass_100 covers North America and Europe; PriceClass_All adds every region.",
+      "examples": [
+        "PriceClass_100"
+      ]
+    },
+    "log_retention_days": {
+      "type": "number",
+      "title": "Log retention days",
+      "description": "How many days logs are kept before they are deleted. Longer retention costs more storage.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "Your choice. 30 is a common default; check your organisation's retention policy for production.",
+      "examples": [
+        "30"
+      ]
+    }
+  }
+}

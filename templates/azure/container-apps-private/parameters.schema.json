@@ -1,0 +1,121 @@
+{
+  "type": "object",
+  "required": [
+    "registry_name",
+    "vault_name"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Network",
+    "Registry",
+    "Security",
+    "App",
+    "Operations"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "title": "Azure region",
+      "description": "Azure region every resource is created in. Pick one close to your users that offers the services in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the short name, not the display name. Portal: any Create blade, Region list. CLI: az account list-locations --query \"[].name\" -o tsv",
+      "examples": [
+        "uksouth"
+      ]
+    },
+    "address_space": {
+      "type": "string",
+      "title": "Virtual network address range",
+      "description": "Private IPv4 range for the virtual network. The apps subnet (a /23) and the private endpoint subnet are carved from it.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 3,
+      "format": "cidr",
+      "x-cloudforge-help": "Use a /22 or larger that does not overlap any network you will peer or connect by VPN. Ask your network team if unsure.",
+      "examples": [
+        "10.50.0.0/22"
+      ]
+    },
+    "registry_name": {
+      "type": "string",
+      "title": "Globally unique registry name",
+      "description": "Name of the Azure Container Registry this template creates for your container images.",
+      "x-cloudforge-group": "Registry",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "Must be unique across all of Azure, not only your account, because it becomes part of a public DNS name. Use 5-50 letters and digits only (no hyphens). Check it is free with az acr check-name --name <name>.",
+      "examples": [
+        "acrshopdev001"
+      ],
+      "x-cloudforge-why-required": "Registry names are global DNS names (<name>.azurecr.io), so CloudForge cannot pick one that is guaranteed to be free."
+    },
+    "vault_name": {
+      "type": "string",
+      "title": "Globally unique Key Vault name",
+      "description": "Name of the Key Vault this template creates for the workload's secrets and certificates.",
+      "x-cloudforge-group": "Security",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Must be unique across all of Azure, not only your account, because it becomes part of a public DNS name. Use 3-24 letters, digits and hyphens, starting with a letter. Check it is free with az keyvault check-name --name <name> (or try it in the portal).",
+      "examples": [
+        "kv-shop-dev-001"
+      ],
+      "x-cloudforge-why-required": "Key Vault names are global DNS names (<name>.vault.azure.net), so CloudForge cannot pick one that is guaranteed to be free."
+    },
+    "image": {
+      "type": "string",
+      "title": "Container image",
+      "description": "Image the API container runs. The default is Microsoft's hello-world sample; push your own to the new registry and change this.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "After creating, push with az acr build -r <registry> -t api:1.0 . and set this to <registry>.azurecr.io/api:1.0.",
+      "examples": [
+        "mcr.microsoft.com/k8se/quickstart:latest"
+      ]
+    },
+    "min_replicas": {
+      "type": "number",
+      "title": "Minimum replicas",
+      "description": "Copies that always run. Two or more keeps the API up during restarts and zone failures.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "2 for production, 0 to scale to zero in test (the first request is then slower).",
+      "examples": [
+        "2"
+      ]
+    },
+    "max_replicas": {
+      "type": "number",
+      "title": "Maximum replicas",
+      "description": "Most copies that run under load. It caps cost during a spike.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "Your choice; each replica gets 0.5 vCPU and 1 GiB.",
+      "examples": [
+        "10"
+      ]
+    },
+    "log_retention_days": {
+      "type": "number",
+      "title": "Log retention days",
+      "description": "How many days logs are kept before they are deleted. Longer retention costs more storage.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Your choice. 30 is a common default; check your organisation's retention policy for production.",
+      "examples": [
+        "30"
+      ]
+    }
+  }
+}

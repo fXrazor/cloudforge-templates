@@ -1,0 +1,91 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.kubernetes.blue-green-release",
+  "name": "Kubernetes Blue-Green Release",
+  "version": "1.0.0",
+  "summary": "Blue and green deployments behind one live service and ingress, so a release switches traffic in one step and back.",
+  "description": "README.md",
+  "templateType": "pattern",
+  "providers": [
+    "kubernetes"
+  ],
+  "categories": [
+    "containers",
+    "application"
+  ],
+  "difficulty": "intermediate",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "workload",
+  "certifications": [
+    "ckad"
+  ],
+  "tags": [
+    "blue-green",
+    "ingress",
+    "hpa",
+    "pod-disruption-budget"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/kubernetes/blue-green-release",
+    "references": [
+      {
+        "title": "Deployments",
+        "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Ingress",
+        "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/kubernetes": "~> 2.35"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Cluster capacity for two copies of the app during a release.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

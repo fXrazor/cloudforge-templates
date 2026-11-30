@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "google_project_service.apis": {
+      "position": {
+        "x": 456,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_compute_network.main": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 408,
+        "height": 424
+      }
+    },
+    "google_compute_subnetwork.run": {
+      "position": {
+        "x": 24,
+        "y": 200
+      },
+      "visualParent": "google_compute_network.main",
+      "containerSize": {
+        "width": 228,
+        "height": 200
+      }
+    },
+    "google_compute_router.main": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "google_compute_network.main"
+    },
+    "google_compute_router_nat.main": {
+      "position": {
+        "x": 636,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_redis_instance.cache": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "google_compute_network.main"
+    },
+    "google_service_account.app": {
+      "position": {
+        "x": 816,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_secret_manager_secret.redis_auth": {
+      "position": {
+        "x": 996,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_secret_manager_secret_version.redis_auth": {
+      "position": {
+        "x": 456,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_secret_manager_secret_iam_member.app": {
+      "position": {
+        "x": 636,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_artifact_registry_repository.images": {
+      "position": {
+        "x": 816,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_artifact_registry_repository_iam_member.app": {
+      "position": {
+        "x": 996,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_cloud_run_v2_service.app": {
+      "position": {
+        "x": 48,
+        "y": 280
+      },
+      "visualParent": "google_compute_subnetwork.run"
+    },
+    "google_cloud_run_v2_service_iam_member.public": {
+      "position": {
+        "x": 456,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_monitoring_alert_policy.redis_memory": {
+      "position": {
+        "x": 636,
+        "y": 240
+      },
+      "visualParent": null
+    }
+  },
+  "items": [],
+  "connections": []
+}

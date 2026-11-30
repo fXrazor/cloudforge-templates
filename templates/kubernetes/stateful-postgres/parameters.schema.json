@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "required": [],
+  "x-cloudforge-groups": [
+    "Cluster",
+    "Database",
+    "Network"
+  ],
+  "properties": {
+    "kubeconfig": {
+      "type": "string",
+      "title": "Kubeconfig path",
+      "description": "Path to the kubeconfig file Terraform uses to reach your cluster. The current context in that file decides which cluster is changed.",
+      "x-cloudforge-group": "Cluster",
+      "x-cloudforge-order": 1,
+      "x-cloudforge-help": "Default location: ~/.kube/config (Windows: %USERPROFILE%\\.kube\\config). Get one with az aks get-credentials, aws eks update-kubeconfig or gcloud container clusters get-credentials. Check the active cluster with kubectl config current-context.",
+      "examples": [
+        "~/.kube/config"
+      ]
+    },
+    "namespace": {
+      "type": "string",
+      "title": "Namespace to create",
+      "description": "New namespace the database runs in. The template creates it with a quota and limits.",
+      "x-cloudforge-group": "Cluster",
+      "x-cloudforge-order": 2,
+      "x-cloudforge-help": "Lowercase letters, digits and hyphens. List existing ones with kubectl get namespaces.",
+      "examples": [
+        "database"
+      ]
+    },
+    "credentials_secret": {
+      "type": "string",
+      "title": "Credentials secret name",
+      "description": "Name of the Kubernetes secret holding POSTGRES_USER and POSTGRES_PASSWORD. Terraform never sees the password.",
+      "x-cloudforge-group": "Database",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "After creating, run kubectl create secret generic postgres-credentials -n <namespace> --from-literal=POSTGRES_USER=app --from-literal=POSTGRES_PASSWORD=<strong password>. The pod waits until it exists.",
+      "examples": [
+        "postgres-credentials"
+      ]
+    },
+    "storage_class": {
+      "type": "string",
+      "title": "Storage class",
+      "description": "Storage class for the data volume. Leave blank to use the cluster default.",
+      "x-cloudforge-group": "Database",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "List classes with kubectl get storageclass. Pick one with reclaimPolicy Retain for real data.",
+      "examples": [
+        "managed-csi"
+      ]
+    },
+    "storage_size": {
+      "type": "string",
+      "title": "Volume size",
+      "description": "Size of the data volume.",
+      "x-cloudforge-group": "Database",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Kubernetes quantity such as 20Gi. Most storage classes let you grow it later but not shrink it.",
+      "examples": [
+        "20Gi"
+      ]
+    },
+    "image": {
+      "type": "string",
+      "title": "PostgreSQL image",
+      "description": "PostgreSQL image and version.",
+      "x-cloudforge-group": "Database",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "Pin a full version such as postgres:17.2. Major upgrades need a dump and restore.",
+      "examples": [
+        "postgres:17.2"
+      ]
+    },
+    "client_namespaces": {
+      "type": "array",
+      "title": "Namespaces allowed to connect",
+      "description": "Namespaces whose pods may reach the database on port 5432. Everything else is blocked.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "Namespace names, comma separated. List with kubectl get namespaces.",
+      "examples": [
+        "default, web"
+      ]
+    }
+  }
+}

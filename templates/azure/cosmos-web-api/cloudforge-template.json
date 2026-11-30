@@ -1,0 +1,94 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.azure.cosmos-web-api",
+  "name": "Azure Web API with Private Cosmos DB",
+  "version": "1.0.0",
+  "summary": "An App Service API that reaches Cosmos DB through a private endpoint with Entra ID data access and no keys.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "azure"
+  ],
+  "categories": [
+    "application",
+    "database",
+    "networking"
+  ],
+  "difficulty": "intermediate",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "workload",
+  "certifications": [
+    "az-204",
+    "az-305",
+    "dp-420"
+  ],
+  "tags": [
+    "app-service",
+    "cosmos-db",
+    "private-endpoint",
+    "vnet-integration"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/azure/cosmos-web-api",
+    "references": [
+      {
+        "title": "Cosmos DB private endpoints",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-configure-private-endpoints",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Cosmos DB data plane RBAC",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/security/how-to-grant-data-plane-role-based-access",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/azurerm": "~> 5.14"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "App Service P0v3 (about $2 a day), Cosmos DB autoscale throughput and storage, Log Analytics.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

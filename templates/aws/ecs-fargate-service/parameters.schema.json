@@ -1,0 +1,127 @@
+{
+  "type": "object",
+  "required": [
+    "certificate_arn"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Network",
+    "App"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "AWS Region the provider deploys into. Every resource in this template is created there.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the Region code shown at the top right of the AWS console, for example eu-west-2 for London. CLI: aws ec2 describe-regions --query \"Regions[].RegionName\" --output text",
+      "examples": [
+        "eu-west-2"
+      ]
+    },
+    "vpc_cidr": {
+      "type": "string",
+      "title": "VPC IPv4 CIDR",
+      "description": "Private IPv4 range for the VPC. Subnets are carved from it, and it must not overlap networks you will connect to.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 3,
+      "format": "cidr",
+      "x-cloudforge-help": "Pick an unused range from 10.0.0.0/8 or 172.16.0.0/12. /16 leaves room for every subnet this template creates.",
+      "examples": [
+        "10.60.0.0/16"
+      ]
+    },
+    "certificate_arn": {
+      "type": "string",
+      "title": "ACM certificate ARN",
+      "description": "The AWS Certificate Manager certificate the load balancer serves for HTTPS.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "Request or import a certificate in AWS Certificate Manager in the same Region and wait for status Issued. Console: Certificate Manager, open the certificate, copy ARN. CLI: aws acm list-certificates --region <region> --certificate-statuses ISSUED",
+      "examples": [
+        "arn:aws:acm:eu-west-2:123456789012:certificate/1234abcd-12ab-34cd-56ef-1234567890ab"
+      ],
+      "x-cloudforge-why-required": "The HTTPS listener needs a certificate for your domain, and only you can prove you own it."
+    },
+    "image": {
+      "type": "string",
+      "title": "Container image",
+      "description": "Image the service runs. The default is a public NGINX image; replace it with your own.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Use an ECR image such as <account>.dkr.ecr.<region>.amazonaws.com/web:1.0, pinned to a tag.",
+      "examples": [
+        "public.ecr.aws/nginx/nginx:stable"
+      ]
+    },
+    "container_port": {
+      "type": "number",
+      "title": "Container port",
+      "description": "Port your container listens on. The load balancer forwards HTTPS traffic to it.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "Check the EXPOSE line in the image's Dockerfile.",
+      "examples": [
+        "80"
+      ]
+    },
+    "desired_count": {
+      "type": "number",
+      "title": "Starting task count",
+      "description": "Tasks running when the service starts. Two spreads them across two availability zones.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "At least 2 for production.",
+      "examples": [
+        "2"
+      ]
+    },
+    "max_count": {
+      "type": "number",
+      "title": "Maximum task count",
+      "description": "Most tasks autoscaling may run when CPU is high. It caps cost.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "Your choice.",
+      "examples": [
+        "6"
+      ]
+    },
+    "task_cpu": {
+      "type": "number",
+      "title": "Task CPU units",
+      "description": "CPU for each task, in units where 1024 is one vCPU.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Valid values: 256, 512, 1024, 2048, 4096. The memory must suit the CPU (see the Fargate task size table).",
+      "examples": [
+        "512"
+      ]
+    },
+    "task_memory": {
+      "type": "number",
+      "title": "Task memory (MiB)",
+      "description": "Memory for each task in MiB.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 10,
+      "x-cloudforge-help": "512 CPU allows 1024-4096 MiB; 1024 CPU allows 2048-8192 MiB.",
+      "examples": [
+        "1024"
+      ]
+    }
+  }
+}

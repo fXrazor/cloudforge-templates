@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "aws_kms_key.lake": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_kms_alias.lake": {
+      "position": {
+        "x": 180,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket.zone": {
+      "position": {
+        "x": 360,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_public_access_block.zone": {
+      "position": {
+        "x": 540,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_versioning.zone": {
+      "position": {
+        "x": 0,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_server_side_encryption_configuration.zone": {
+      "position": {
+        "x": 180,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_lifecycle_configuration.zone": {
+      "position": {
+        "x": 360,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_policy.zone": {
+      "position": {
+        "x": 540,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_glue_catalog_database.raw": {
+      "position": {
+        "x": 0,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_glue_catalog_database.curated": {
+      "position": {
+        "x": 180,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_glue_security_configuration.lake": {
+      "position": {
+        "x": 360,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_iam_role.crawler": {
+      "position": {
+        "x": 540,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_iam_role_policy_attachment.crawler_service": {
+      "position": {
+        "x": 0,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_iam_role_policy.crawler_data": {
+      "position": {
+        "x": 180,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_glue_crawler.raw": {
+      "position": {
+        "x": 360,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_athena_workgroup.analysts": {
+      "position": {
+        "x": 540,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_log_group.crawler": {
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_kms_key_policy.lake": {
+      "position": {
+        "x": 180,
+        "y": 480
+      },
+      "visualParent": null
+    }
+  },
+  "items": [],
+  "connections": []
+}

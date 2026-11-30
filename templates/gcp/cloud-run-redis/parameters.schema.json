@@ -1,0 +1,121 @@
+{
+  "type": "object",
+  "required": [
+    "project_id"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Network",
+    "App",
+    "Cache"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "title": "Google Cloud project ID",
+      "description": "ID of the Google Cloud project the resources are created in.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "x-cloudforge-help": "Console: the project picker at the top shows the ID column (not the name or number). CLI: gcloud projects list, or gcloud config get-value project for the current one. The wizard does not store it: after creating, set project_id in terraform.tfvars (or TF_VAR_project_id) before you plan.",
+      "examples": [
+        "shop-dev-412345"
+      ],
+      "x-cloudforge-why-required": "Every Google Cloud resource belongs to a project, and only you know which one to use."
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "Google Cloud region for the regional resources in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 3,
+      "format": "region",
+      "x-cloudforge-help": "Console: the region picker on any Create page. CLI: gcloud compute regions list --format=\"value(name)\"",
+      "examples": [
+        "europe-west2"
+      ]
+    },
+    "subnet_cidr": {
+      "type": "string",
+      "title": "Subnet IPv4 range",
+      "description": "Private IPv4 range for the subnet Cloud Run sends traffic through to reach Redis.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 4,
+      "format": "cidr",
+      "x-cloudforge-help": "A /24 gives room for about 250 instances. Pick a range not used elsewhere in the VPC or peered networks.",
+      "examples": [
+        "10.70.0.0/24"
+      ]
+    },
+    "image": {
+      "type": "string",
+      "title": "Container image",
+      "description": "Image the service runs. The default is Google's hello sample.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Push to the new Artifact Registry repository and use <region>-docker.pkg.dev/<project>/<repo>/<image>:<tag>.",
+      "examples": [
+        "us-docker.pkg.dev/cloudrun/container/hello"
+      ]
+    },
+    "redis_memory_gb": {
+      "type": "number",
+      "title": "Redis memory (GB)",
+      "description": "Size of the Redis instance.",
+      "x-cloudforge-group": "Cache",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "1 GB is the minimum. Watch the memory alert and resize later.",
+      "examples": [
+        "1"
+      ]
+    },
+    "redis_tier": {
+      "type": "string",
+      "title": "Redis tier",
+      "description": "STANDARD_HA keeps a replica in another zone and fails over automatically; BASIC is a single node.",
+      "x-cloudforge-group": "Cache",
+      "x-cloudforge-order": 7,
+      "enum": [
+        "BASIC",
+        "STANDARD_HA"
+      ],
+      "x-cloudforge-help": "Use STANDARD_HA for production, BASIC to save cost in test.",
+      "examples": [
+        "STANDARD_HA"
+      ]
+    },
+    "max_instances": {
+      "type": "number",
+      "title": "Maximum Cloud Run instances",
+      "description": "Upper limit the autoscaler can scale out to. It caps cost during a traffic spike.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "Your choice. Make sure your compute quota allows this many instances.",
+      "examples": [
+        "10"
+      ]
+    },
+    "allow_public": {
+      "type": "boolean",
+      "title": "Allow public access",
+      "description": "Lets anyone on the internet call the service. Off means callers need the Cloud Run Invoker role.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Off by default because it adds cost or changes routing. Turn it On when you need it; you can also change it later in terraform.tfvars.",
+      "examples": [
+        "false"
+      ]
+    }
+  }
+}

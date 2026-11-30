@@ -1,0 +1,129 @@
+{
+  "type": "object",
+  "required": [
+    "hostname"
+  ],
+  "x-cloudforge-groups": [
+    "Cluster",
+    "App",
+    "Release",
+    "Ingress"
+  ],
+  "properties": {
+    "kubeconfig": {
+      "type": "string",
+      "title": "Kubeconfig path",
+      "description": "Path to the kubeconfig file Terraform uses to reach your cluster. The current context in that file decides which cluster is changed.",
+      "x-cloudforge-group": "Cluster",
+      "x-cloudforge-order": 1,
+      "x-cloudforge-help": "Default location: ~/.kube/config (Windows: %USERPROFILE%\\.kube\\config). Get one with az aks get-credentials, aws eks update-kubeconfig or gcloud container clusters get-credentials. Check the active cluster with kubectl config current-context.",
+      "examples": [
+        "~/.kube/config"
+      ]
+    },
+    "namespace": {
+      "type": "string",
+      "title": "Namespace to create",
+      "description": "New namespace the app runs in, created with a resource quota.",
+      "x-cloudforge-group": "Cluster",
+      "x-cloudforge-order": 2,
+      "x-cloudforge-help": "Lowercase letters, digits and hyphens. List existing ones with kubectl get namespaces.",
+      "examples": [
+        "web"
+      ]
+    },
+    "app_name": {
+      "type": "string",
+      "title": "App name",
+      "description": "Name used for the deployments, services and labels.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "Lowercase letters, digits and hyphens.",
+      "examples": [
+        "web"
+      ]
+    },
+    "blue_image": {
+      "type": "string",
+      "title": "Blue image",
+      "description": "Image the blue deployment runs.",
+      "x-cloudforge-group": "Release",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "Pin a tag or digest. Put the current release here and the next one in green (or the other way round).",
+      "examples": [
+        "ghcr.io/example/web:1.4.0"
+      ]
+    },
+    "green_image": {
+      "type": "string",
+      "title": "Green image",
+      "description": "Image the green deployment runs.",
+      "x-cloudforge-group": "Release",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Pin a tag or digest. Test it through the <app>-green service before switching.",
+      "examples": [
+        "ghcr.io/example/web:1.5.0"
+      ]
+    },
+    "live_colour": {
+      "type": "string",
+      "title": "Live colour",
+      "description": "Which deployment receives real traffic. Change it and apply to switch, and change it back to roll back.",
+      "x-cloudforge-group": "Release",
+      "x-cloudforge-order": 6,
+      "enum": [
+        "blue",
+        "green"
+      ],
+      "x-cloudforge-help": "Start with blue. Switch only after the other colour passes its checks.",
+      "examples": [
+        "blue"
+      ]
+    },
+    "hostname": {
+      "type": "string",
+      "title": "Host name",
+      "description": "DNS name the ingress answers on.",
+      "x-cloudforge-group": "Ingress",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "A name in a DNS zone you control. After creating, point it at the ingress controller's external address (kubectl get ingress -n <namespace>).",
+      "examples": [
+        "app.example.com"
+      ],
+      "x-cloudforge-why-required": "The ingress needs the host name your users will type, and only you know which domain that is."
+    },
+    "ingress_class": {
+      "type": "string",
+      "title": "Ingress class",
+      "description": "Ingress controller that serves the host.",
+      "x-cloudforge-group": "Ingress",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "List with kubectl get ingressclass.",
+      "examples": [
+        "nginx"
+      ]
+    },
+    "tls_secret_name": {
+      "type": "string",
+      "title": "TLS secret name",
+      "description": "Existing secret holding the certificate for the host. Leave blank to serve HTTP only.",
+      "x-cloudforge-group": "Ingress",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Create with kubectl create secret tls <name> -n <namespace> --cert=cert.pem --key=key.pem, or let cert-manager create it.",
+      "examples": [
+        "web-tls"
+      ]
+    },
+    "replicas": {
+      "type": "number",
+      "title": "Replicas per colour",
+      "description": "Starting pods for each colour. The autoscaler can add more.",
+      "x-cloudforge-group": "App",
+      "x-cloudforge-order": 10,
+      "x-cloudforge-help": "2 or more keeps the app up while a node is drained.",
+      "examples": [
+        "2"
+      ]
+    }
+  }
+}

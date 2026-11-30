@@ -1,0 +1,92 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.azure.service-bus-functions",
+  "name": "Azure Service Bus Queue Worker",
+  "version": "1.0.0",
+  "summary": "A Service Bus queue processed by a Flex Consumption function, with identity-only access, dead-letter alerts and backlog alerts.",
+  "description": "README.md",
+  "templateType": "pattern",
+  "providers": [
+    "azure"
+  ],
+  "categories": [
+    "serverless",
+    "application"
+  ],
+  "difficulty": "intermediate",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "workload",
+  "certifications": [
+    "az-204",
+    "az-305"
+  ],
+  "tags": [
+    "service-bus",
+    "functions",
+    "dead-letter",
+    "managed-identity"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/azure/service-bus-functions",
+    "references": [
+      {
+        "title": "Service Bus queues",
+        "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Service Bus trigger with identity",
+        "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-service-bus-trigger",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/azurerm": "~> 5.14"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Service Bus Standard (about $10 a month), Flex Consumption executions, storage and telemetry.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

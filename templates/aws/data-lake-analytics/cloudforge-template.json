@@ -1,0 +1,93 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.aws.data-lake-analytics",
+  "name": "AWS Data Lake with Athena",
+  "version": "1.0.0",
+  "summary": "Encrypted raw, curated and results buckets with a Glue catalogue and crawler and an Athena workgroup with a scan limit.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "aws"
+  ],
+  "categories": [
+    "analytics",
+    "storage"
+  ],
+  "difficulty": "intermediate",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "workload",
+  "certifications": [
+    "dea-c01",
+    "saa-c03"
+  ],
+  "tags": [
+    "s3",
+    "glue",
+    "athena",
+    "kms",
+    "data-lake"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/aws/data-lake-analytics",
+    "references": [
+      {
+        "title": "Building a data lake on AWS",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/defining-bucket-names-data-lakes/welcome.html",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Athena workgroups",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/aws": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "S3 storage, Glue crawler runtime, Athena per TB scanned (capped per query) and a KMS key.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}
