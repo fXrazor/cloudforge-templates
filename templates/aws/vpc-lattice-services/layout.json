@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "aws_vpclattice_service_network.main": {
+      "position": {
+        "x": 1272,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_auth_policy.network": {
+      "position": {
+        "x": 1452,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_kms_key.logs": {
+      "position": {
+        "x": 1632,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_kms_alias.logs": {
+      "position": {
+        "x": 1812,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_log_group.access": {
+      "position": {
+        "x": 1272,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_access_log_subscription.network": {
+      "position": {
+        "x": 1452,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_iam_role.service": {
+      "position": {
+        "x": 1632,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_iam_role_policy_attachment.service_logs": {
+      "position": {
+        "x": 1812,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_vpc.services": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 408,
+        "height": 424
+      }
+    },
+    "aws_subnet.services": {
+      "position": {
+        "x": 24,
+        "y": 200
+      },
+      "visualParent": "aws_vpc.services",
+      "containerSize": {
+        "width": 228,
+        "height": 200
+      }
+    },
+    "aws_security_group.services": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.services"
+    },
+    "aws_vpc_security_group_egress_rule.services_https": {
+      "position": {
+        "x": 1272,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_log_group.service": {
+      "position": {
+        "x": 1452,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_lambda_function.service": {
+      "position": {
+        "x": 48,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.services"
+    },
+    "aws_lambda_alias.stable": {
+      "position": {
+        "x": 1632,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_lambda_alias.canary": {
+      "position": {
+        "x": 1812,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_lambda_permission.stable": {
+      "position": {
+        "x": 1272,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_lambda_permission.canary": {
+      "position": {
+        "x": 1452,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_target_group.stable": {
+      "position": {
+        "x": 1632,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_target_group.canary": {
+      "position": {
+        "x": 1812,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_target_group_attachment.stable": {
+      "position": {
+        "x": 1272,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_target_group_attachment.canary": {
+      "position": {
+        "x": 1452,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_service.main": {
+      "position": {
+        "x": 1632,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_auth_policy.service": {
+      "position": {
+        "x": 1812,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_listener.https": {
+      "position": {
+        "x": 1272,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_listener_rule.force_canary": {
+      "position": {
+        "x": 1452,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_service_network_service_association.main": {
+      "position": {
+        "x": 1632,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_access_log_subscription.service": {
+      "position": {
+        "x": 1812,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_metric_alarm.service_errors": {
+      "position": {
+        "x": 1272,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_vpc.consumer": {
+      "position": {
+        "x": 456,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 768,
+        "height": 544
+      }
+    },
+    "aws_subnet.consumer": {
+      "position": {
+        "x": 480,
+        "y": 320
+      },
+      "visualParent": "aws_vpc.consumer",
+      "containerSize": {
+        "width": 408,
+        "height": 200
+      }
+    },
+    "aws_security_group.lattice": {
+      "position": {
+        "x": 480,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.consumer"
+    },
+    "aws_vpc_security_group_ingress_rule.lattice_from_vpc": {
+      "position": {
+        "x": 1452,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_vpclattice_service_network_vpc_association.consumer": {
+      "position": {
+        "x": 660,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.consumer"
+    },
+    "aws_security_group.workload": {
+      "position": {
+        "x": 840,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.consumer"
+    },
+    "aws_vpc_security_group_egress_rule.workload_to_lattice": {
+      "position": {
+        "x": 1632,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_vpc_security_group_egress_rule.workload_to_endpoints": {
+      "position": {
+        "x": 1812,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_log_group.flow": {
+      "position": {
+        "x": 1272,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "aws_iam_role.flow_logs": {
+      "position": {
+        "x": 1452,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "aws_iam_role_policy.flow_logs": {
+      "position": {
+        "x": 1632,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "aws_flow_log.services": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.services"
+    },
+    "aws_flow_log.consumer": {
+      "position": {
+        "x": 1020,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.consumer"
+    },
+    "aws_ram_resource_share.network": {
+      "position": {
+        "x": 1812,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "aws_ram_resource_association.network": {
+      "position": {
+        "x": 1272,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "aws_ram_principal_association.network": {
+      "position": {
+        "x": 1452,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "aws_security_group.endpoints": {
+      "position": {
+        "x": 480,
+        "y": 200
+      },
+      "visualParent": "aws_vpc.consumer"
+    },
+    "aws_vpc_security_group_ingress_rule.endpoints": {
+      "position": {
+        "x": 1632,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "aws_vpc_endpoint.ssm": {
+      "position": {
+        "x": 504,
+        "y": 400
+      },
+      "visualParent": "aws_subnet.consumer"
+    },
+    "aws_iam_role.client": {
+      "position": {
+        "x": 1812,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "aws_iam_role_policy_attachment.client_ssm": {
+      "position": {
+        "x": 1272,
+        "y": 1080
+      },
+      "visualParent": null
+    },
+    "aws_iam_role_policy.client_invoke": {
+      "position": {
+        "x": 1452,
+        "y": 1080
+      },
+      "visualParent": null
+    },
+    "aws_iam_instance_profile.client": {
+      "position": {
+        "x": 1632,
+        "y": 1080
+      },
+      "visualParent": null
+    },
+    "aws_instance.client": {
+      "position": {
+        "x": 684,
+        "y": 400
+      },
+      "visualParent": "aws_subnet.consumer"
+    }
+  },
+  "items": [],
+  "connections": [],
+  "groups": [
+    {
+      "id": "network",
+      "label": "Service network",
+      "members": [
+        "aws_vpclattice_service_network.main",
+        "aws_vpclattice_auth_policy.network",
+        "aws_vpclattice_access_log_subscription.network",
+        "aws_vpclattice_service_network_service_association.main",
+        "aws_vpclattice_service_network_vpc_association.consumer",
+        "aws_ram_resource_share.network",
+        "aws_ram_resource_association.network",
+        "aws_ram_principal_association.network"
+      ]
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "members": [
+        "aws_iam_role.service",
+        "aws_iam_role_policy_attachment.service_logs",
+        "aws_cloudwatch_log_group.service",
+        "aws_lambda_function.service",
+        "aws_lambda_alias.stable",
+        "aws_lambda_alias.canary",
+        "aws_lambda_permission.stable",
+        "aws_lambda_permission.canary",
+        "aws_vpclattice_target_group.stable",
+        "aws_vpclattice_target_group.canary",
+        "aws_vpclattice_target_group_attachment.stable",
+        "aws_vpclattice_target_group_attachment.canary",
+        "aws_vpclattice_service.main",
+        "aws_vpclattice_auth_policy.service",
+        "aws_vpclattice_listener.https",
+        "aws_vpclattice_listener_rule.force_canary",
+        "aws_vpclattice_access_log_subscription.service",
+        "aws_cloudwatch_metric_alarm.service_errors"
+      ]
+    },
+    {
+      "id": "servicesvpc",
+      "label": "Services VPC",
+      "members": [
+        "aws_vpc.services",
+        "aws_subnet.services",
+        "aws_security_group.services",
+        "aws_vpc_security_group_egress_rule.services_https",
+        "aws_flow_log.services"
+      ]
+    },
+    {
+      "id": "consumers",
+      "label": "Consumer VPCs",
+      "members": [
+        "aws_vpc.consumer",
+        "aws_subnet.consumer",
+        "aws_security_group.lattice",
+        "aws_vpc_security_group_ingress_rule.lattice_from_vpc",
+        "aws_security_group.workload",
+        "aws_vpc_security_group_egress_rule.workload_to_lattice",
+        "aws_vpc_security_group_egress_rule.workload_to_endpoints",
+        "aws_flow_log.consumer"
+      ]
+    },
+    {
+      "id": "logs",
+      "label": "Logs",
+      "members": [
+        "aws_kms_key.logs",
+        "aws_kms_alias.logs",
+        "aws_cloudwatch_log_group.access",
+        "aws_cloudwatch_log_group.flow",
+        "aws_iam_role.flow_logs",
+        "aws_iam_role_policy.flow_logs"
+      ]
+    },
+    {
+      "id": "client",
+      "label": "Test client",
+      "members": [
+        "aws_security_group.endpoints",
+        "aws_vpc_security_group_ingress_rule.endpoints",
+        "aws_vpc_endpoint.ssm",
+        "aws_iam_role.client",
+        "aws_iam_role_policy_attachment.client_ssm",
+        "aws_iam_role_policy.client_invoke",
+        "aws_iam_instance_profile.client",
+        "aws_instance.client"
+      ]
+    }
+  ]
+}

@@ -9,7 +9,9 @@
     "cloudforge.azure.key-vault",
     "cloudforge.aws.secure-s3-bucket",
     "cloudforge.aws.ecs-fargate-service",
-    "cloudforge.azure.container-apps-private"
+    "cloudforge.azure.container-apps-private",
+    "cloudforge.azure.hub-spoke-private-dns",
+    "cloudforge.gcp.central-logging"
   ],
   "order": [
     "cloudforge.azure.key-vault",
@@ -31,6 +33,16 @@
     "cloudforge.gcp.cloud-run-redis",
     "cloudforge.gcp.bigquery-streaming",
     "cloudforge.kubernetes.stateful-postgres",
-    "cloudforge.kubernetes.blue-green-release"
+    "cloudforge.kubernetes.blue-green-release",
+    "cloudforge.azure.hub-spoke-private-dns",
+    "cloudforge.azure.sentinel-soc",
+    "cloudforge.azure.app-gateway-waf-hub",
+    "cloudforge.azure.landing-zone-hierarchy",
+    "cloudforge.aws.transit-gateway-hub",
+    "cloudforge.aws.vpc-lattice-services",
+    "cloudforge.aws.organisation-guardrails",
+    "cloudforge.gcp.vpc-service-controls",
+    "cloudforge.gcp.ncc-hub-spoke",
+    "cloudforge.gcp.central-logging"
   ]
 }

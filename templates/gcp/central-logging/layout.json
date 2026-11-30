@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "google_project_service.apis": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_kms_key_ring.logs": {
+      "position": {
+        "x": 180,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_kms_crypto_key.logs": {
+      "position": {
+        "x": 360,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_kms_crypto_key_iam_member.logging": {
+      "position": {
+        "x": 540,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_kms_key_ring.archive": {
+      "position": {
+        "x": 0,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_kms_crypto_key.archive": {
+      "position": {
+        "x": 180,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_kms_crypto_key_iam_member.storage": {
+      "position": {
+        "x": 360,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_logging_project_bucket_config.audit": {
+      "position": {
+        "x": 540,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_logging_project_bucket_config.platform": {
+      "position": {
+        "x": 0,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_logging_linked_dataset.audit": {
+      "position": {
+        "x": 180,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_logging_log_view.audit_readers": {
+      "position": {
+        "x": 360,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_logging_log_view_iam_member.auditors": {
+      "position": {
+        "x": 540,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_logging_organization_sink.audit": {
+      "position": {
+        "x": 0,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_logging_organization_sink.platform": {
+      "position": {
+        "x": 180,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_logging_organization_sink.siem": {
+      "position": {
+        "x": 360,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_logging_organization_sink.archive": {
+      "position": {
+        "x": 540,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_project_iam_member.audit_writer": {
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_project_iam_member.platform_writer": {
+      "position": {
+        "x": 180,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_pubsub_topic_iam_member.siem_writer": {
+      "position": {
+        "x": 360,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_storage_bucket_iam_member.archive_writer": {
+      "position": {
+        "x": 540,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_pubsub_topic.siem": {
+      "position": {
+        "x": 0,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_pubsub_subscription.siem": {
+      "position": {
+        "x": 180,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_pubsub_subscription_iam_member.siem_reader": {
+      "position": {
+        "x": 360,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_storage_bucket.archive": {
+      "position": {
+        "x": 540,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_organization_iam_audit_config.all_services": {
+      "position": {
+        "x": 0,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "google_organization_iam_audit_config.secrets": {
+      "position": {
+        "x": 180,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "google_organization_iam_audit_config.kms": {
+      "position": {
+        "x": 360,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.no_audit_exemptions": {
+      "position": {
+        "x": 540,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.detailed_audit": {
+      "position": {
+        "x": 0,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "google_monitoring_monitored_project.scope": {
+      "position": {
+        "x": 180,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "google_monitoring_notification_channel.security": {
+      "position": {
+        "x": 360,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "google_logging_metric.owner_changes": {
+      "position": {
+        "x": 540,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "google_monitoring_alert_policy.owner_changes": {
+      "position": {
+        "x": 0,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "google_logging_metric.audit_config_changes": {
+      "position": {
+        "x": 180,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "google_monitoring_alert_policy.audit_config_changes": {
+      "position": {
+        "x": 360,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "google_logging_metric.custom_role_changes": {
+      "position": {
+        "x": 540,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "google_monitoring_alert_policy.custom_role_changes": {
+      "position": {
+        "x": 0,
+        "y": 1080
+      },
+      "visualParent": null
+    },
+    "google_logging_metric.firewall_changes": {
+      "position": {
+        "x": 180,
+        "y": 1080
+      },
+      "visualParent": null
+    },
+    "google_monitoring_alert_policy.firewall_changes": {
+      "position": {
+        "x": 360,
+        "y": 1080
+      },
+      "visualParent": null
+    },
+    "google_logging_metric.sa_key_created": {
+      "position": {
+        "x": 540,
+        "y": 1080
+      },
+      "visualParent": null
+    },
+    "google_monitoring_alert_policy.sa_key_created": {
+      "position": {
+        "x": 0,
+        "y": 1200
+      },
+      "visualParent": null
+    },
+    "google_logging_metric.sink_changes": {
+      "position": {
+        "x": 180,
+        "y": 1200
+      },
+      "visualParent": null
+    },
+    "google_monitoring_alert_policy.sink_changes": {
+      "position": {
+        "x": 360,
+        "y": 1200
+      },
+      "visualParent": null
+    },
+    "google_logging_metric.org_policy_changes": {
+      "position": {
+        "x": 540,
+        "y": 1200
+      },
+      "visualParent": null
+    },
+    "google_monitoring_alert_policy.org_policy_changes": {
+      "position": {
+        "x": 0,
+        "y": 1320
+      },
+      "visualParent": null
+    },
+    "google_logging_metric.kms_key_destroyed": {
+      "position": {
+        "x": 180,
+        "y": 1320
+      },
+      "visualParent": null
+    },
+    "google_monitoring_alert_policy.kms_key_destroyed": {
+      "position": {
+        "x": 360,
+        "y": 1320
+      },
+      "visualParent": null
+    },
+    "google_monitoring_dashboard.security": {
+      "position": {
+        "x": 540,
+        "y": 1320
+      },
+      "visualParent": null
+    }
+  },
+  "items": [],
+  "connections": [],
+  "groups": [
+    {
+      "id": "buckets",
+      "label": "Log buckets",
+      "members": [
+        "google_kms_key_ring.logs",
+        "google_kms_crypto_key.logs",
+        "google_kms_crypto_key_iam_member.logging",
+        "google_logging_project_bucket_config.audit",
+        "google_logging_project_bucket_config.platform",
+        "google_logging_linked_dataset.audit",
+        "google_logging_log_view.audit_readers",
+        "google_logging_log_view_iam_member.auditors"
+      ]
+    },
+    {
+      "id": "sinks",
+      "label": "Organisation sinks",
+      "members": [
+        "google_logging_organization_sink.audit",
+        "google_logging_organization_sink.platform",
+        "google_logging_organization_sink.siem",
+        "google_logging_organization_sink.archive",
+        "google_project_iam_member.audit_writer",
+        "google_project_iam_member.platform_writer",
+        "google_pubsub_topic_iam_member.siem_writer",
+        "google_storage_bucket_iam_member.archive_writer"
+      ]
+    },
+    {
+      "id": "export",
+      "label": "SIEM and archive",
+      "members": [
+        "google_kms_key_ring.archive",
+        "google_kms_crypto_key.archive",
+        "google_kms_crypto_key_iam_member.storage",
+        "google_pubsub_topic.siem",
+        "google_pubsub_subscription.siem",
+        "google_pubsub_subscription_iam_member.siem_reader",
+        "google_storage_bucket.archive"
+      ]
+    },
+    {
+      "id": "audit",
+      "label": "Audit settings",
+      "members": [
+        "google_organization_iam_audit_config.all_services",
+        "google_organization_iam_audit_config.secrets",
+        "google_organization_iam_audit_config.kms",
+        "google_org_policy_policy.no_audit_exemptions",
+        "google_org_policy_policy.detailed_audit",
+        "google_logging_metric.audit_config_changes",
+        "google_monitoring_alert_policy.audit_config_changes",
+        "google_logging_metric.org_policy_changes",
+        "google_monitoring_alert_policy.org_policy_changes"
+      ]
+    },
+    {
+      "id": "alerts",
+      "label": "Security alerts",
+      "members": [
+        "google_monitoring_monitored_project.scope",
+        "google_monitoring_notification_channel.security",
+        "google_logging_metric.owner_changes",
+        "google_monitoring_alert_policy.owner_changes",
+        "google_logging_metric.custom_role_changes",
+        "google_monitoring_alert_policy.custom_role_changes",
+        "google_logging_metric.firewall_changes",
+        "google_monitoring_alert_policy.firewall_changes",
+        "google_logging_metric.sa_key_created",
+        "google_monitoring_alert_policy.sa_key_created",
+        "google_logging_metric.sink_changes",
+        "google_monitoring_alert_policy.sink_changes",
+        "google_logging_metric.kms_key_destroyed",
+        "google_monitoring_alert_policy.kms_key_destroyed",
+        "google_monitoring_dashboard.security"
+      ]
+    }
+  ]
+}

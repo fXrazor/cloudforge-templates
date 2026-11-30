@@ -1,0 +1,99 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.aws.transit-gateway-hub",
+  "name": "AWS Transit Gateway Hub with Central Endpoints",
+  "version": "1.0.0",
+  "summary": "A transit gateway connecting isolated spoke VPCs to shared VPC endpoints and one egress VPC, with flow logs and RAM sharing.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "aws"
+  ],
+  "categories": [
+    "networking",
+    "security",
+    "monitoring"
+  ],
+  "difficulty": "advanced",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "platform",
+  "certifications": [
+    "ans-c01",
+    "sap-c02"
+  ],
+  "tags": [
+    "transit-gateway",
+    "vpc-endpoints",
+    "egress",
+    "route53",
+    "ram"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/aws/transit-gateway-hub",
+    "references": [
+      {
+        "title": "Centralised VPC endpoints",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/centralized-access-to-vpc-private-endpoints.html",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Centralised egress",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/centralized-egress-to-internet.html",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Transit gateway route tables",
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/tgw-route-tables.html",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/aws": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Transit gateway attachments (about $1.20 a day each), one NAT gateway, interface endpoints (about $0.50 a day per service per AZ) and flow log ingestion.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

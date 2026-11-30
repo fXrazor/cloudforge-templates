@@ -1,0 +1,126 @@
+{
+  "type": "object",
+  "required": [],
+  "x-cloudforge-groups": [
+    "General",
+    "Workspace",
+    "Connectors",
+    "Operations",
+    "Detections",
+    "Governance"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "title": "Azure region",
+      "description": "Azure region every resource is created in. Pick one close to your users that offers the services in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the short name, not the display name. Portal: any Create blade, Region list. CLI: az account list-locations --query \"[].name\" -o tsv",
+      "examples": [
+        "uksouth"
+      ]
+    },
+    "retention_days": {
+      "type": "number",
+      "title": "Retention days",
+      "description": "Days security data is kept. Sentinel includes 90 days of retention at no extra charge.",
+      "x-cloudforge-group": "Workspace",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "90 is free with Sentinel; longer costs per GB-month. Check your audit requirements.",
+      "examples": [
+        "90"
+      ]
+    },
+    "daily_quota_gb": {
+      "type": "number",
+      "title": "Daily ingestion cap (GB)",
+      "description": "Stops ingestion for the day after this many GB, to protect the bill. -1 means no cap.",
+      "x-cloudforge-group": "Workspace",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "Leave -1 for production so you never miss attacks. Set a cap for trials.",
+      "examples": [
+        "-1"
+      ]
+    },
+    "enable_entra_connector": {
+      "type": "boolean",
+      "title": "Connect Microsoft Entra ID logs",
+      "description": "Streams Entra sign-in and audit logs into Sentinel.",
+      "x-cloudforge-group": "Connectors",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Needs an Entra ID P1 or P2 licence and the Security Administrator role in the tenant. Off by default because it adds cost or changes routing. Turn it On when you need it; you can also change it later in terraform.tfvars.",
+      "examples": [
+        "false"
+      ]
+    },
+    "defender_plans": {
+      "type": "array",
+      "title": "Defender for Cloud plans",
+      "description": "Microsoft Defender plans to turn on for the subscription. Leave empty to keep the free tier.",
+      "x-cloudforge-group": "Connectors",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "Plan names: VirtualMachines, StorageAccounts, KeyVaults, Arm, SqlServers, Containers, AppServices. Each bills per protected resource; check pricing first.",
+      "examples": [
+        "KeyVaults, Arm"
+      ]
+    },
+    "security_contact_email": {
+      "type": "string",
+      "title": "Security contact email",
+      "description": "Email Defender for Cloud and the SOC health alerts notify. Leave blank to notify nobody.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "Use the SOC team mailbox.",
+      "examples": [
+        "soc@example.com"
+      ]
+    },
+    "trusted_ip_ranges": {
+      "type": "array",
+      "title": "Trusted IP ranges",
+      "description": "Office or VPN ranges the brute-force rule ignores.",
+      "x-cloudforge-group": "Detections",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "Public IPv4 ranges with /prefix. Find your current one at https://checkip.amazonaws.com and add /32.",
+      "examples": [
+        "203.0.113.0/24"
+      ]
+    },
+    "vip_accounts": {
+      "type": "array",
+      "title": "VIP accounts",
+      "description": "User principal names of high-value accounts. Incidents involving them are raised to High.",
+      "x-cloudforge-group": "Detections",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Executives, global administrators and break-glass accounts, as name@domain.",
+      "examples": [
+        "ceo@example.com"
+      ]
+    },
+    "deploy_agent_policy": {
+      "type": "boolean",
+      "title": "Install the agent everywhere",
+      "description": "Assigns built-in policies that install Azure Monitor Agent on every Windows and Linux machine in the subscription and send security events here, and remediates existing machines.",
+      "x-cloudforge-group": "Governance",
+      "x-cloudforge-order": 10,
+      "x-cloudforge-help": "Leave On unless another team already manages agents. It needs Owner or User Access Administrator to create the role assignments.",
+      "examples": [
+        "true"
+      ]
+    }
+  }
+}

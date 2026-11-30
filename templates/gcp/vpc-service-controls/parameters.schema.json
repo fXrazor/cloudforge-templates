@@ -1,0 +1,200 @@
+{
+  "type": "object",
+  "required": [
+    "org_id",
+    "project_id",
+    "security_email"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Perimeter",
+    "Organisation policy",
+    "Network",
+    "Logging",
+    "Operations"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "org_id": {
+      "type": "string",
+      "title": "Organisation ID",
+      "description": "Numeric ID of your Google Cloud organisation. Policies, sinks and the perimeter attach to it.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "x-cloudforge-help": "CLI: gcloud organizations list (ID column). Console: IAM & Admin, Settings, Organization ID. You need Organization Administrator to apply this template. Like project_id, it is set in terraform.tfvars before you plan.",
+      "examples": [
+        "123456789012"
+      ],
+      "x-cloudforge-why-required": "Organisation-level settings attach to your organisation, and only you can name it."
+    },
+    "project_id": {
+      "type": "string",
+      "title": "Google Cloud project ID",
+      "description": "ID of the security project that holds the log bucket, encryption key and restricted-access network.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "Console: the project picker at the top shows the ID column (not the name or number). CLI: gcloud projects list, or gcloud config get-value project for the current one. The wizard does not store it: after creating, set project_id in terraform.tfvars (or TF_VAR_project_id) before you plan.",
+      "examples": [
+        "shop-dev-412345"
+      ],
+      "x-cloudforge-why-required": "Every Google Cloud resource belongs to a project, and only you know which one to use."
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "Google Cloud region for the regional resources in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 4,
+      "format": "region",
+      "x-cloudforge-help": "Console: the region picker on any Create page. CLI: gcloud compute regions list --format=\"value(name)\"",
+      "examples": [
+        "europe-west2"
+      ]
+    },
+    "access_policy_id": {
+      "type": "string",
+      "title": "Existing access policy ID",
+      "description": "Numeric ID of your organisation's access policy. Leave blank to create one; an organisation can only have one.",
+      "x-cloudforge-group": "Perimeter",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "CLI: gcloud access-context-manager policies list --organization=<org_id> (the NAME column). If it prints nothing, leave this blank.",
+      "examples": [
+        "123456789012"
+      ]
+    },
+    "protected_project_numbers": {
+      "type": "array",
+      "title": "Projects to protect",
+      "description": "Project numbers (not IDs) placed inside the perimeter.",
+      "x-cloudforge-group": "Perimeter",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "CLI: gcloud projects describe <project-id> --format=\"value(projectNumber)\". Comma separate several. Start with one non-production project.",
+      "examples": [
+        "987654321098"
+      ]
+    },
+    "restricted_services": {
+      "type": "array",
+      "title": "Protected APIs",
+      "description": "Google APIs the perimeter protects. Data in these services cannot leave the perimeter.",
+      "x-cloudforge-group": "Perimeter",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "Service names such as storage.googleapis.com. See the supported products list in the VPC Service Controls docs.",
+      "examples": [
+        "storage.googleapis.com, bigquery.googleapis.com"
+      ]
+    },
+    "corporate_ip_ranges": {
+      "type": "array",
+      "title": "Corporate IP ranges",
+      "description": "Public IP ranges of your offices or VPN, allowed to reach protected APIs from outside the perimeter.",
+      "x-cloudforge-group": "Perimeter",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "Ask your network team for your egress IPs, with /prefix.",
+      "examples": [
+        "203.0.113.0/24"
+      ]
+    },
+    "admin_members": {
+      "type": "array",
+      "title": "Break-glass identities",
+      "description": "Identities always allowed through the perimeter.",
+      "x-cloudforge-group": "Perimeter",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Include the type: group:platform-admins@example.com or user:alice@example.com. Leave empty to use the break-glass service account this template creates.",
+      "examples": [
+        "group:platform-admins@example.com"
+      ]
+    },
+    "enforce_perimeter": {
+      "type": "boolean",
+      "title": "Enforce the perimeter",
+      "description": "Blocks requests that break the perimeter. Off keeps it in dry-run, which only logs them.",
+      "x-cloudforge-group": "Perimeter",
+      "x-cloudforge-order": 10,
+      "x-cloudforge-help": "Leave Off for at least a week. Review the perimeter-violations log view, add ingress or egress rules for legitimate traffic, then turn On.",
+      "examples": [
+        "false"
+      ]
+    },
+    "allowed_locations": {
+      "type": "array",
+      "title": "Allowed locations",
+      "description": "Where resources may be created in the whole organisation.",
+      "x-cloudforge-group": "Organisation policy",
+      "x-cloudforge-order": 11,
+      "x-cloudforge-help": "Value groups such as in:europe-locations or in:us-locations, or regions such as europe-west2.",
+      "examples": [
+        "in:europe-locations"
+      ]
+    },
+    "allowed_customer_ids": {
+      "type": "array",
+      "title": "Allowed Cloud Identity customer IDs",
+      "description": "Only identities from these Cloud Identity or Workspace accounts may be granted IAM roles. Leave empty to skip.",
+      "x-cloudforge-group": "Organisation policy",
+      "x-cloudforge-order": 12,
+      "x-cloudforge-help": "CLI: gcloud organizations describe <org_id> --format=\"value(owner.directoryCustomerId)\". Add your own first, or you lock yourself out of granting roles.",
+      "examples": [
+        "C0abc1def"
+      ]
+    },
+    "subnet_cidr": {
+      "type": "string",
+      "title": "Restricted subnet range",
+      "description": "Address range of the subnet whose workloads reach Google APIs only through the restricted VIP.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 13,
+      "format": "cidr",
+      "x-cloudforge-help": "A /24 not used elsewhere.",
+      "examples": [
+        "10.120.0.0/24"
+      ]
+    },
+    "security_team_group": {
+      "type": "string",
+      "title": "Security team group",
+      "description": "Google group that may read the perimeter violation logs and access policy. Leave blank to skip.",
+      "x-cloudforge-group": "Logging",
+      "x-cloudforge-order": 14,
+      "x-cloudforge-help": "The group's email address, without the group: prefix.",
+      "examples": [
+        "security@example.com"
+      ]
+    },
+    "security_email": {
+      "type": "string",
+      "title": "Security email",
+      "description": "Email for Google security notifications and perimeter violation alerts.",
+      "x-cloudforge-group": "Logging",
+      "x-cloudforge-order": 15,
+      "x-cloudforge-help": "Use the security team mailbox.",
+      "examples": [
+        "security@example.com"
+      ],
+      "x-cloudforge-why-required": "Google sends security notifications for the organisation here, and the violation alert needs somewhere to go."
+    },
+    "log_retention_days": {
+      "type": "number",
+      "title": "Log retention days",
+      "description": "Days organisation audit and perimeter logs are kept in the security log bucket.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 16,
+      "x-cloudforge-help": "Your choice. 30 is a common default; check your organisation's retention policy for production.",
+      "examples": [
+        "400"
+      ]
+    }
+  }
+}

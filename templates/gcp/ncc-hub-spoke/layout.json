@@ -1,0 +1,360 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "google_project_service.apis": {
+      "position": {
+        "x": 816,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_compute_network.vpc": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 768,
+        "height": 664
+      }
+    },
+    "google_compute_subnetwork.main": {
+      "position": {
+        "x": 24,
+        "y": 440
+      },
+      "visualParent": "google_compute_network.vpc",
+      "containerSize": {
+        "width": 228,
+        "height": 200
+      }
+    },
+    "google_compute_router.nat": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "google_compute_network.vpc"
+    },
+    "google_compute_router_nat.main": {
+      "position": {
+        "x": 996,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_dns_policy.logging": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "google_compute_network.vpc"
+    },
+    "google_network_connectivity_hub.main": {
+      "position": {
+        "x": 1176,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_network_connectivity_spoke.shared": {
+      "position": {
+        "x": 384,
+        "y": 80
+      },
+      "visualParent": "google_compute_network.vpc"
+    },
+    "google_network_connectivity_spoke.workload": {
+      "position": {
+        "x": 564,
+        "y": 80
+      },
+      "visualParent": "google_compute_network.vpc"
+    },
+    "google_tags_tag_key.tier": {
+      "position": {
+        "x": 24,
+        "y": 200
+      },
+      "visualParent": "google_compute_network.vpc"
+    },
+    "google_tags_tag_value.web": {
+      "position": {
+        "x": 1356,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_tags_tag_value.db": {
+      "position": {
+        "x": 816,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_compute_network_firewall_policy.main": {
+      "position": {
+        "x": 996,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_compute_network_firewall_policy_association.vpc": {
+      "position": {
+        "x": 204,
+        "y": 200
+      },
+      "visualParent": "google_compute_network.vpc"
+    },
+    "google_compute_network_firewall_policy_rule.allow_iap": {
+      "position": {
+        "x": 1176,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_compute_network_firewall_policy_rule.allow_health_checks": {
+      "position": {
+        "x": 1356,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_compute_network_firewall_policy_rule.allow_from_shared": {
+      "position": {
+        "x": 816,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_compute_network_firewall_policy_rule.allow_workloads_to_shared": {
+      "position": {
+        "x": 996,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_compute_network_firewall_policy_rule.web_to_db": {
+      "position": {
+        "x": 1176,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_compute_network_firewall_policy_rule.allow_internal": {
+      "position": {
+        "x": 1356,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_compute_network_firewall_policy_rule.deny_ingress": {
+      "position": {
+        "x": 816,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_compute_network_firewall_policy_rule.deny_malicious_egress": {
+      "position": {
+        "x": 996,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_compute_network_firewall_policy_rule.allow_google_apis_egress": {
+      "position": {
+        "x": 1176,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_dns_managed_zone.internal": {
+      "position": {
+        "x": 384,
+        "y": 200
+      },
+      "visualParent": "google_compute_network.vpc"
+    },
+    "google_dns_managed_zone.internal_peering": {
+      "position": {
+        "x": 564,
+        "y": 200
+      },
+      "visualParent": "google_compute_network.vpc"
+    },
+    "google_compute_global_address.psc_apis": {
+      "position": {
+        "x": 24,
+        "y": 320
+      },
+      "visualParent": "google_compute_network.vpc"
+    },
+    "google_compute_global_forwarding_rule.psc_apis": {
+      "position": {
+        "x": 204,
+        "y": 320
+      },
+      "visualParent": "google_compute_network.vpc"
+    },
+    "google_org_policy_policy.no_external_ip": {
+      "position": {
+        "x": 1356,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_project_iam_member.network_admins": {
+      "position": {
+        "x": 816,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_project_iam_member.security_admins": {
+      "position": {
+        "x": 996,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_logging_project_bucket_config.network": {
+      "position": {
+        "x": 1176,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_logging_project_sink.network": {
+      "position": {
+        "x": 1356,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_project_iam_member.sink_writer": {
+      "position": {
+        "x": 816,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_logging_log_view.firewall": {
+      "position": {
+        "x": 996,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_logging_metric.denied": {
+      "position": {
+        "x": 1176,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_monitoring_notification_channel.network": {
+      "position": {
+        "x": 1356,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_monitoring_alert_policy.denied_spike": {
+      "position": {
+        "x": 816,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "google_monitoring_dashboard.hub": {
+      "position": {
+        "x": 996,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "google_service_account.test_vm": {
+      "position": {
+        "x": 1176,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "google_compute_instance.test": {
+      "position": {
+        "x": 48,
+        "y": 520
+      },
+      "visualParent": "google_compute_subnetwork.main"
+    }
+  },
+  "items": [],
+  "connections": [],
+  "groups": [
+    {
+      "id": "hub",
+      "label": "Hub",
+      "members": [
+        "google_network_connectivity_hub.main",
+        "google_network_connectivity_spoke.shared",
+        "google_network_connectivity_spoke.workload"
+      ]
+    },
+    {
+      "id": "networks",
+      "label": "Networks",
+      "members": [
+        "google_compute_network.vpc",
+        "google_compute_subnetwork.main",
+        "google_compute_router.nat",
+        "google_compute_router_nat.main",
+        "google_dns_policy.logging",
+        "google_dns_managed_zone.internal",
+        "google_dns_managed_zone.internal_peering",
+        "google_compute_global_address.psc_apis",
+        "google_compute_global_forwarding_rule.psc_apis",
+        "google_service_account.test_vm",
+        "google_compute_instance.test"
+      ]
+    },
+    {
+      "id": "firewall",
+      "label": "Firewall policy",
+      "members": [
+        "google_tags_tag_key.tier",
+        "google_tags_tag_value.web",
+        "google_tags_tag_value.db",
+        "google_compute_network_firewall_policy.main",
+        "google_compute_network_firewall_policy_association.vpc",
+        "google_compute_network_firewall_policy_rule.allow_iap",
+        "google_compute_network_firewall_policy_rule.allow_health_checks",
+        "google_compute_network_firewall_policy_rule.allow_from_shared",
+        "google_compute_network_firewall_policy_rule.allow_workloads_to_shared",
+        "google_compute_network_firewall_policy_rule.web_to_db",
+        "google_compute_network_firewall_policy_rule.allow_internal",
+        "google_compute_network_firewall_policy_rule.deny_ingress",
+        "google_compute_network_firewall_policy_rule.deny_malicious_egress",
+        "google_compute_network_firewall_policy_rule.allow_google_apis_egress"
+      ]
+    },
+    {
+      "id": "operations",
+      "label": "Logging and access",
+      "members": [
+        "google_org_policy_policy.no_external_ip",
+        "google_project_iam_member.network_admins",
+        "google_project_iam_member.security_admins",
+        "google_logging_project_bucket_config.network",
+        "google_logging_project_sink.network",
+        "google_project_iam_member.sink_writer",
+        "google_logging_log_view.firewall",
+        "google_logging_metric.denied",
+        "google_monitoring_notification_channel.network",
+        "google_monitoring_alert_policy.denied_spike",
+        "google_monitoring_dashboard.hub"
+      ]
+    }
+  ]
+}

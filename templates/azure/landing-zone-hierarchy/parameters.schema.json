@@ -1,0 +1,181 @@
+{
+  "type": "object",
+  "required": [],
+  "x-cloudforge-groups": [
+    "General",
+    "Governance",
+    "Subscriptions",
+    "Access",
+    "Cost",
+    "Operations"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "title": "Azure region",
+      "description": "Azure region every resource is created in. Pick one close to your users that offers the services in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the short name, not the display name. Portal: any Create blade, Region list. CLI: az account list-locations --query \"[].name\" -o tsv",
+      "examples": [
+        "uksouth"
+      ]
+    },
+    "allowed_locations": {
+      "type": "array",
+      "title": "Allowed regions",
+      "description": "Regions resources may be created in anywhere under the hierarchy.",
+      "x-cloudforge-group": "Governance",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "Short region names. CLI: az account list-locations --query \"[].name\" -o tsv",
+      "examples": [
+        "uksouth, ukwest"
+      ]
+    },
+    "corp_subscriptions": {
+      "type": "object",
+      "title": "Corp subscriptions",
+      "description": "Subscriptions for internal workloads that connect to your network. They move under the Corp management group.",
+      "x-cloudforge-group": "Subscriptions",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "One entry per subscription: a short name and its subscription ID. Portal: Subscriptions. CLI: az account list --query \"[].{name:name, id:id}\" -o table. Leave empty to place them later.",
+      "examples": [
+        "finance = 00000000-0000-0000-0000-000000000000"
+      ]
+    },
+    "online_subscriptions": {
+      "type": "object",
+      "title": "Online subscriptions",
+      "description": "Subscriptions for internet-facing workloads. They move under the Online management group.",
+      "x-cloudforge-group": "Subscriptions",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Same format as Corp subscriptions. Leave empty to place them later.",
+      "examples": [
+        "shop = 00000000-0000-0000-0000-000000000000"
+      ]
+    },
+    "sandbox_subscriptions": {
+      "type": "object",
+      "title": "Sandbox subscriptions",
+      "description": "Subscriptions for experiments, blocked from connecting to your network or buying expensive services.",
+      "x-cloudforge-group": "Subscriptions",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "Same format as Corp subscriptions.",
+      "examples": [
+        "labs = 00000000-0000-0000-0000-000000000000"
+      ]
+    },
+    "place_current_subscription": {
+      "type": "boolean",
+      "title": "Move this subscription under Management",
+      "description": "Moves the subscription Terraform runs in under the Management group, where the central logs live.",
+      "x-cloudforge-group": "Subscriptions",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "Turn On if this is your dedicated management subscription. Off by default because it adds cost or changes routing. Turn it On when you need it; you can also change it later in terraform.tfvars.",
+      "examples": [
+        "false"
+      ]
+    },
+    "platform_admins_group_id": {
+      "type": "string",
+      "title": "Platform admins group object ID",
+      "description": "Entra group given Owner on the whole hierarchy. Leave blank to skip.",
+      "x-cloudforge-group": "Access",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "Portal: Microsoft Entra ID, Groups, open it and copy Object ID. CLI: az ad group show --group \"<name>\" --query id -o tsv",
+      "examples": [
+        "00000000-0000-0000-0000-000000000000"
+      ]
+    },
+    "security_readers_group_id": {
+      "type": "string",
+      "title": "Security readers group object ID",
+      "description": "Entra group given Security Reader on the whole hierarchy. Leave blank to skip.",
+      "x-cloudforge-group": "Access",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Same as above for your security team's group.",
+      "examples": [
+        "00000000-0000-0000-0000-000000000000"
+      ]
+    },
+    "monthly_budget": {
+      "type": "number",
+      "title": "Landing zones monthly budget",
+      "description": "Monthly spend for all landing zones together before an alert is sent, in your billing currency.",
+      "x-cloudforge-group": "Cost",
+      "x-cloudforge-order": 10,
+      "x-cloudforge-help": "Look at Cost Management, Cost analysis for last month's spend and add headroom.",
+      "examples": [
+        "1000"
+      ]
+    },
+    "subscription_budget": {
+      "type": "number",
+      "title": "Per-subscription monthly budget",
+      "description": "Monthly spend for each placed subscription before its owners are alerted.",
+      "x-cloudforge-group": "Cost",
+      "x-cloudforge-order": 11,
+      "x-cloudforge-help": "Your choice; owners and contributors of each subscription are emailed at 80%.",
+      "examples": [
+        "200"
+      ]
+    },
+    "budget_emails": {
+      "type": "array",
+      "title": "Budget and alert emails",
+      "description": "Emails told when budgets reach 80% and 100% forecast, and when locks or policy assignments are removed.",
+      "x-cloudforge-group": "Cost",
+      "x-cloudforge-order": 12,
+      "x-cloudforge-help": "Your finance and platform team mailboxes, comma separated.",
+      "examples": [
+        "finops@example.com"
+      ]
+    },
+    "required_tag": {
+      "type": "string",
+      "title": "Required resource group tag",
+      "description": "Tag key every resource group in a landing zone must carry, for cost charge-back.",
+      "x-cloudforge-group": "Governance",
+      "x-cloudforge-order": 13,
+      "x-cloudforge-help": "Use your organisation's tagging standard, for example costCentre or owner.",
+      "examples": [
+        "costCentre"
+      ]
+    },
+    "enforce_policy": {
+      "type": "boolean",
+      "title": "Enforce policy",
+      "description": "Switches the policy assignments from audit (report only) to deny (block non-compliant changes).",
+      "x-cloudforge-group": "Governance",
+      "x-cloudforge-order": 14,
+      "x-cloudforge-help": "Start Off, review compliance results for a week, then turn On.",
+      "examples": [
+        "false"
+      ]
+    },
+    "log_retention_days": {
+      "type": "number",
+      "title": "Log retention days",
+      "description": "Days activity logs stay searchable in the central workspace. The archive keeps them for seven years.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 15,
+      "x-cloudforge-help": "Your choice. 30 is a common default; check your organisation's retention policy for production.",
+      "examples": [
+        "30"
+      ]
+    }
+  }
+}

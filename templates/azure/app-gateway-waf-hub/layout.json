@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "azurerm_resource_group.hub": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 768,
+        "height": 1008
+      }
+    },
+    "azurerm_resource_group.site": {
+      "position": {
+        "x": 816,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 804,
+        "height": 768
+      }
+    },
+    "azurerm_log_analytics_workspace.ingress": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_application_insights.sites": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_virtual_network.hub": {
+      "position": {
+        "x": 24,
+        "y": 560
+      },
+      "visualParent": "azurerm_resource_group.hub",
+      "containerSize": {
+        "width": 588,
+        "height": 424
+      }
+    },
+    "azurerm_subnet.gateway": {
+      "position": {
+        "x": 48,
+        "y": 760
+      },
+      "visualParent": "azurerm_virtual_network.hub",
+      "containerSize": {
+        "width": 408,
+        "height": 200
+      }
+    },
+    "azurerm_network_security_group.gateway": {
+      "position": {
+        "x": 384,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_network_security_rule.gateway_web": {
+      "position": {
+        "x": 564,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_network_security_rule.gateway_manager": {
+      "position": {
+        "x": 24,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_network_security_rule.gateway_load_balancer": {
+      "position": {
+        "x": 204,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_subnet_network_security_group_association.gateway": {
+      "position": {
+        "x": 72,
+        "y": 840
+      },
+      "visualParent": "azurerm_subnet.gateway"
+    },
+    "azurerm_monitor_diagnostic_setting.hub_vnet": {
+      "position": {
+        "x": 48,
+        "y": 640
+      },
+      "visualParent": "azurerm_virtual_network.hub"
+    },
+    "azurerm_user_assigned_identity.gateway": {
+      "position": {
+        "x": 384,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_key_vault.certs": {
+      "position": {
+        "x": 564,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_role_assignment.deployer_certificates": {
+      "position": {
+        "x": 1668,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_role_assignment.gateway_secrets": {
+      "position": {
+        "x": 1848,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_key_vault_certificate.wildcard": {
+      "position": {
+        "x": 2028,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_monitor_diagnostic_setting.vault": {
+      "position": {
+        "x": 2208,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_web_application_firewall_policy.ingress": {
+      "position": {
+        "x": 24,
+        "y": 320
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_public_ip.gateway": {
+      "position": {
+        "x": 204,
+        "y": 320
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_application_gateway.ingress": {
+      "position": {
+        "x": 252,
+        "y": 840
+      },
+      "visualParent": "azurerm_subnet.gateway"
+    },
+    "azurerm_monitor_diagnostic_setting.gateway": {
+      "position": {
+        "x": 1668,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "azurerm_private_dns_zone.web": {
+      "position": {
+        "x": 384,
+        "y": 320
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_private_dns_zone_virtual_network_link.hub": {
+      "position": {
+        "x": 228,
+        "y": 640
+      },
+      "visualParent": "azurerm_virtual_network.hub"
+    },
+    "azurerm_private_dns_zone_virtual_network_link.site": {
+      "position": {
+        "x": 864,
+        "y": 400
+      },
+      "visualParent": "azurerm_virtual_network.site"
+    },
+    "azurerm_virtual_network.site": {
+      "position": {
+        "x": 840,
+        "y": 320
+      },
+      "visualParent": "azurerm_resource_group.site",
+      "containerSize": {
+        "width": 732,
+        "height": 424
+      }
+    },
+    "azurerm_subnet.integration": {
+      "position": {
+        "x": 864,
+        "y": 520
+      },
+      "visualParent": "azurerm_virtual_network.site",
+      "containerSize": {
+        "width": 228,
+        "height": 200
+      }
+    },
+    "azurerm_subnet.endpoints": {
+      "position": {
+        "x": 1116,
+        "y": 520
+      },
+      "visualParent": "azurerm_virtual_network.site",
+      "containerSize": {
+        "width": 408,
+        "height": 200
+      }
+    },
+    "azurerm_network_security_group.endpoints": {
+      "position": {
+        "x": 840,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.site"
+    },
+    "azurerm_network_security_rule.endpoints_from_gateway": {
+      "position": {
+        "x": 1020,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.site"
+    },
+    "azurerm_network_security_rule.endpoints_deny_rest": {
+      "position": {
+        "x": 1200,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.site"
+    },
+    "azurerm_subnet_network_security_group_association.endpoints": {
+      "position": {
+        "x": 1140,
+        "y": 600
+      },
+      "visualParent": "azurerm_subnet.endpoints"
+    },
+    "azurerm_virtual_network_peering.hub_to_site": {
+      "position": {
+        "x": 408,
+        "y": 640
+      },
+      "visualParent": "azurerm_virtual_network.hub"
+    },
+    "azurerm_virtual_network_peering.site_to_hub": {
+      "position": {
+        "x": 1044,
+        "y": 400
+      },
+      "visualParent": "azurerm_virtual_network.site"
+    },
+    "azurerm_service_plan.site": {
+      "position": {
+        "x": 1380,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.site"
+    },
+    "azurerm_linux_web_app.site": {
+      "position": {
+        "x": 888,
+        "y": 600
+      },
+      "visualParent": "azurerm_subnet.integration"
+    },
+    "azurerm_private_endpoint.site": {
+      "position": {
+        "x": 1320,
+        "y": 600
+      },
+      "visualParent": "azurerm_subnet.endpoints"
+    },
+    "azurerm_monitor_diagnostic_setting.site": {
+      "position": {
+        "x": 1848,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "azurerm_resource_group_policy_assignment.waf_required": {
+      "position": {
+        "x": 564,
+        "y": 320
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_resource_group_policy_assignment.sites_private": {
+      "position": {
+        "x": 840,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.site"
+    },
+    "azurerm_resource_group_policy_assignment.sites_https": {
+      "position": {
+        "x": 1020,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.site"
+    },
+    "azurerm_monitor_action_group.ingress": {
+      "position": {
+        "x": 24,
+        "y": 440
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_monitor_metric_alert.unhealthy_backends": {
+      "position": {
+        "x": 204,
+        "y": 440
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_monitor_metric_alert.failed_requests": {
+      "position": {
+        "x": 384,
+        "y": 440
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    },
+    "azurerm_monitor_activity_log_alert.waf_policy_changed": {
+      "position": {
+        "x": 564,
+        "y": 440
+      },
+      "visualParent": "azurerm_resource_group.hub"
+    }
+  },
+  "items": [],
+  "connections": [],
+  "groups": [
+    {
+      "id": "ingress",
+      "label": "Ingress hub",
+      "members": [
+        "azurerm_resource_group.hub",
+        "azurerm_log_analytics_workspace.ingress",
+        "azurerm_virtual_network.hub",
+        "azurerm_subnet.gateway",
+        "azurerm_network_security_group.gateway",
+        "azurerm_network_security_rule.gateway_web",
+        "azurerm_network_security_rule.gateway_manager",
+        "azurerm_network_security_rule.gateway_load_balancer",
+        "azurerm_subnet_network_security_group_association.gateway",
+        "azurerm_monitor_diagnostic_setting.hub_vnet",
+        "azurerm_user_assigned_identity.gateway",
+        "azurerm_key_vault.certs",
+        "azurerm_role_assignment.deployer_certificates",
+        "azurerm_role_assignment.gateway_secrets",
+        "azurerm_key_vault_certificate.wildcard",
+        "azurerm_monitor_diagnostic_setting.vault",
+        "azurerm_web_application_firewall_policy.ingress",
+        "azurerm_public_ip.gateway",
+        "azurerm_application_gateway.ingress",
+        "azurerm_monitor_diagnostic_setting.gateway",
+        "azurerm_private_dns_zone.web",
+        "azurerm_private_dns_zone_virtual_network_link.hub",
+        "azurerm_private_dns_zone_virtual_network_link.site",
+        "azurerm_network_security_rule.endpoints_from_gateway",
+        "azurerm_virtual_network_peering.hub_to_site",
+        "azurerm_monitor_action_group.ingress"
+      ]
+    },
+    {
+      "id": "sites",
+      "label": "Sites",
+      "members": [
+        "azurerm_resource_group.site",
+        "azurerm_application_insights.sites",
+        "azurerm_virtual_network.site",
+        "azurerm_subnet.integration",
+        "azurerm_subnet.endpoints",
+        "azurerm_network_security_group.endpoints",
+        "azurerm_network_security_rule.endpoints_deny_rest",
+        "azurerm_subnet_network_security_group_association.endpoints",
+        "azurerm_virtual_network_peering.site_to_hub",
+        "azurerm_service_plan.site",
+        "azurerm_linux_web_app.site",
+        "azurerm_private_endpoint.site",
+        "azurerm_monitor_diagnostic_setting.site",
+        "azurerm_resource_group_policy_assignment.sites_private",
+        "azurerm_resource_group_policy_assignment.sites_https"
+      ]
+    },
+    {
+      "id": "operations",
+      "label": "Operations",
+      "members": [
+        "azurerm_resource_group_policy_assignment.waf_required",
+        "azurerm_monitor_metric_alert.unhealthy_backends",
+        "azurerm_monitor_metric_alert.failed_requests",
+        "azurerm_monitor_activity_log_alert.waf_policy_changed"
+      ]
+    }
+  ]
+}

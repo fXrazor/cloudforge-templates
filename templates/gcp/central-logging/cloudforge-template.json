@@ -1,0 +1,99 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.gcp.central-logging",
+  "name": "Google Cloud Central Logging and Security Alerts",
+  "version": "1.0.0",
+  "summary": "Organisation log sinks into CMEK log buckets, a SIEM export, a locked archive, data access audit settings and CIS-style security alerts.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "gcp"
+  ],
+  "categories": [
+    "monitoring",
+    "security",
+    "governance"
+  ],
+  "difficulty": "advanced",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "organisation",
+  "certifications": [
+    "pcse",
+    "pca"
+  ],
+  "tags": [
+    "cloud-logging",
+    "log-buckets",
+    "siem",
+    "cis-benchmark",
+    "org-policy"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/gcp/central-logging",
+    "references": [
+      {
+        "title": "Aggregated sinks",
+        "url": "https://cloud.google.com/logging/docs/export/aggregated_sinks",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Log Analytics",
+        "url": "https://cloud.google.com/logging/docs/log-analytics",
+        "relationship": "documentation"
+      },
+      {
+        "title": "CIS Google Cloud benchmark logging and monitoring",
+        "url": "https://cloud.google.com/security-command-center/docs/how-to-use-security-health-analytics",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/google": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Log storage beyond 30 days, Pub/Sub delivery, archive storage, two KMS keys and data access logs (which can be large).",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

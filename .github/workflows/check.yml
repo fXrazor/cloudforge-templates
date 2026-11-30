@@ -35,7 +35,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: "1.9.8"
+          # Templates use ephemeral resources and write-only arguments, which need Terraform 1.10 or later.
+          terraform_version: "1.17.2"
           terraform_wrapper: false
       - name: Format
         run: terraform fmt -check -recursive -diff templates

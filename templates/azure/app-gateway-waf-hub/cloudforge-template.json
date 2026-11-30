@@ -1,0 +1,100 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.azure.app-gateway-waf-hub",
+  "name": "Azure WAF Ingress Hub for Private Web Apps",
+  "version": "1.0.0",
+  "summary": "One zone-redundant Application Gateway WAF in a hub network publishing private App Service apps in peered spokes over HTTPS.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "azure"
+  ],
+  "categories": [
+    "networking",
+    "security",
+    "application"
+  ],
+  "difficulty": "advanced",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "platform",
+  "certifications": [
+    "az-700",
+    "az-500",
+    "az-305"
+  ],
+  "tags": [
+    "application-gateway",
+    "waf",
+    "private-endpoint",
+    "app-service",
+    "hub-and-spoke"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/azure/app-gateway-waf-hub",
+    "references": [
+      {
+        "title": "Application Gateway WAF",
+        "url": "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview",
+        "relationship": "documentation"
+      },
+      {
+        "title": "App Service private endpoints",
+        "url": "https://learn.microsoft.com/en-us/azure/app-service/overview-private-endpoint",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Key Vault certificates for Application Gateway",
+        "url": "https://learn.microsoft.com/en-us/azure/application-gateway/key-vault-certs",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/azurerm": "~> 5.14"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Application Gateway WAF_v2 (about $10 a day plus capacity units), two P0v3 plans per site set (about $6 a day each) and logs.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

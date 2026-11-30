@@ -1,0 +1,433 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "aws_organizations_organizational_unit.security": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_organizations_organizational_unit.infrastructure": {
+      "position": {
+        "x": 180,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_organizations_organizational_unit.workloads": {
+      "position": {
+        "x": 360,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_organizations_organizational_unit.sandbox": {
+      "position": {
+        "x": 540,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy.protect_organisation": {
+      "position": {
+        "x": 0,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy.deny_root_user": {
+      "position": {
+        "x": 180,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy.allowed_regions": {
+      "position": {
+        "x": 360,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy.protect_backups": {
+      "position": {
+        "x": 540,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy.sandbox_limits": {
+      "position": {
+        "x": 0,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy_attachment.protect_organisation": {
+      "position": {
+        "x": 180,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy_attachment.deny_root_workloads": {
+      "position": {
+        "x": 360,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy_attachment.deny_root_sandbox": {
+      "position": {
+        "x": 540,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy_attachment.allowed_regions": {
+      "position": {
+        "x": 0,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy_attachment.protect_backups": {
+      "position": {
+        "x": 180,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy_attachment.sandbox_limits": {
+      "position": {
+        "x": 360,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy.backup": {
+      "position": {
+        "x": 540,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy_attachment.backup": {
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy.tags": {
+      "position": {
+        "x": 180,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_organizations_policy_attachment.tags": {
+      "position": {
+        "x": 360,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_backup_global_settings.cross_account": {
+      "position": {
+        "x": 540,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_kms_key.backup": {
+      "position": {
+        "x": 0,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_kms_alias.backup": {
+      "position": {
+        "x": 180,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_backup_vault.central": {
+      "position": {
+        "x": 360,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_backup_vault_policy.central": {
+      "position": {
+        "x": 540,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_backup_vault_lock_configuration.central": {
+      "position": {
+        "x": 0,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_kms_key.backup_dr": {
+      "position": {
+        "x": 180,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_backup_vault.dr": {
+      "position": {
+        "x": 360,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_backup_vault_policy.dr": {
+      "position": {
+        "x": 540,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_backup_vault_lock_configuration.dr": {
+      "position": {
+        "x": 0,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "aws_kms_key.trail": {
+      "position": {
+        "x": 180,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "aws_kms_alias.trail": {
+      "position": {
+        "x": 360,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket.trail": {
+      "position": {
+        "x": 540,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_ownership_controls.trail": {
+      "position": {
+        "x": 0,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_public_access_block.trail": {
+      "position": {
+        "x": 180,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_versioning.trail": {
+      "position": {
+        "x": 360,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_server_side_encryption_configuration.trail": {
+      "position": {
+        "x": 540,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_lifecycle_configuration.trail": {
+      "position": {
+        "x": 0,
+        "y": 1080
+      },
+      "visualParent": null
+    },
+    "aws_s3_bucket_policy.trail": {
+      "position": {
+        "x": 180,
+        "y": 1080
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_log_group.trail": {
+      "position": {
+        "x": 360,
+        "y": 1080
+      },
+      "visualParent": null
+    },
+    "aws_iam_role.trail_logs": {
+      "position": {
+        "x": 540,
+        "y": 1080
+      },
+      "visualParent": null
+    },
+    "aws_iam_role_policy.trail_logs": {
+      "position": {
+        "x": 0,
+        "y": 1200
+      },
+      "visualParent": null
+    },
+    "aws_cloudtrail.organisation": {
+      "position": {
+        "x": 180,
+        "y": 1200
+      },
+      "visualParent": null
+    },
+    "aws_accessanalyzer_analyzer.organisation": {
+      "position": {
+        "x": 360,
+        "y": 1200
+      },
+      "visualParent": null
+    },
+    "aws_sns_topic.security": {
+      "position": {
+        "x": 540,
+        "y": 1200
+      },
+      "visualParent": null
+    },
+    "aws_sns_topic_policy.security": {
+      "position": {
+        "x": 0,
+        "y": 1320
+      },
+      "visualParent": null
+    },
+    "aws_sns_topic_subscription.security_email": {
+      "position": {
+        "x": 180,
+        "y": 1320
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_event_rule.root_sign_in": {
+      "position": {
+        "x": 360,
+        "y": 1320
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_event_target.root_sign_in": {
+      "position": {
+        "x": 540,
+        "y": 1320
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_event_rule.organisation_changes": {
+      "position": {
+        "x": 0,
+        "y": 1440
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_event_target.organisation_changes": {
+      "position": {
+        "x": 180,
+        "y": 1440
+      },
+      "visualParent": null
+    }
+  },
+  "items": [],
+  "connections": [],
+  "groups": [
+    {
+      "id": "organisation",
+      "label": "Organisation",
+      "members": [
+        "aws_organizations_organizational_unit.security",
+        "aws_organizations_organizational_unit.infrastructure",
+        "aws_organizations_organizational_unit.workloads",
+        "aws_organizations_organizational_unit.sandbox",
+        "aws_organizations_policy.protect_organisation",
+        "aws_organizations_policy.deny_root_user",
+        "aws_organizations_policy.allowed_regions",
+        "aws_organizations_policy.protect_backups",
+        "aws_organizations_policy.sandbox_limits",
+        "aws_organizations_policy_attachment.protect_organisation",
+        "aws_organizations_policy_attachment.deny_root_workloads",
+        "aws_organizations_policy_attachment.deny_root_sandbox",
+        "aws_organizations_policy_attachment.allowed_regions",
+        "aws_organizations_policy_attachment.protect_backups",
+        "aws_organizations_policy_attachment.sandbox_limits",
+        "aws_organizations_policy.backup",
+        "aws_organizations_policy_attachment.backup",
+        "aws_organizations_policy.tags",
+        "aws_organizations_policy_attachment.tags"
+      ]
+    },
+    {
+      "id": "backup",
+      "label": "Backup",
+      "members": [
+        "aws_backup_global_settings.cross_account",
+        "aws_kms_key.backup",
+        "aws_kms_alias.backup",
+        "aws_backup_vault.central",
+        "aws_backup_vault_policy.central",
+        "aws_backup_vault_lock_configuration.central",
+        "aws_kms_key.backup_dr",
+        "aws_backup_vault.dr",
+        "aws_backup_vault_policy.dr",
+        "aws_backup_vault_lock_configuration.dr"
+      ]
+    },
+    {
+      "id": "audit",
+      "label": "Audit trail",
+      "members": [
+        "aws_kms_key.trail",
+        "aws_kms_alias.trail",
+        "aws_s3_bucket.trail",
+        "aws_s3_bucket_ownership_controls.trail",
+        "aws_s3_bucket_public_access_block.trail",
+        "aws_s3_bucket_versioning.trail",
+        "aws_s3_bucket_server_side_encryption_configuration.trail",
+        "aws_s3_bucket_lifecycle_configuration.trail",
+        "aws_s3_bucket_policy.trail",
+        "aws_cloudwatch_log_group.trail",
+        "aws_iam_role.trail_logs",
+        "aws_iam_role_policy.trail_logs",
+        "aws_cloudtrail.organisation",
+        "aws_accessanalyzer_analyzer.organisation"
+      ]
+    },
+    {
+      "id": "alerts",
+      "label": "Alerts",
+      "members": [
+        "aws_sns_topic.security",
+        "aws_sns_topic_policy.security",
+        "aws_sns_topic_subscription.security_email",
+        "aws_cloudwatch_event_rule.root_sign_in",
+        "aws_cloudwatch_event_target.root_sign_in",
+        "aws_cloudwatch_event_rule.organisation_changes",
+        "aws_cloudwatch_event_target.organisation_changes"
+      ]
+    }
+  ]
+}

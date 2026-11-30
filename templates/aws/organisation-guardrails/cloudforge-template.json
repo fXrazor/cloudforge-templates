@@ -1,0 +1,99 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.aws.organisation-guardrails",
+  "name": "AWS Organisation Guardrails and Backup",
+  "version": "1.0.0",
+  "summary": "Organisational units, service control, backup and tag policies, an organisation CloudTrail, central and DR backup vaults and security alerts.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "aws"
+  ],
+  "categories": [
+    "governance",
+    "security",
+    "monitoring"
+  ],
+  "difficulty": "advanced",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "organisation",
+  "certifications": [
+    "scs-c02",
+    "sap-c02"
+  ],
+  "tags": [
+    "organizations",
+    "scp",
+    "backup-policy",
+    "cloudtrail",
+    "vault-lock"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/aws/organisation-guardrails",
+    "references": [
+      {
+        "title": "Service control policies",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Backup policies",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Organisation trails",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/aws": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Organizations and SCPs are free. CloudTrail S3 delivery, CloudWatch Logs ingestion, KMS keys (about $1 a month each) and backup storage by usage.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

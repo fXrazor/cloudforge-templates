@@ -1,0 +1,178 @@
+{
+  "type": "object",
+  "required": [
+    "domain"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Ingress",
+    "Network",
+    "Sites",
+    "Governance",
+    "Operations"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "title": "Azure region",
+      "description": "Azure region every resource is created in. Pick one close to your users that offers the services in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the short name, not the display name. Portal: any Create blade, Region list. CLI: az account list-locations --query \"[].name\" -o tsv",
+      "examples": [
+        "uksouth"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "title": "Your DNS domain",
+      "description": "Domain you control. Each site answers on <site>.<domain> and the certificate covers *.<domain>.",
+      "x-cloudforge-group": "Ingress",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "A domain where you can create DNS records. After creating, add an A record per site pointing at the gateway_public_ip output (or a CNAME to gateway_fqdn).",
+      "examples": [
+        "example.com"
+      ],
+      "x-cloudforge-why-required": "The gateway needs the host names your users will type and a certificate for them, and only you know which domain that is."
+    },
+    "hub_cidr": {
+      "type": "string",
+      "title": "Hub address range",
+      "description": "Private IPv4 range of the ingress hub. The gateway subnet is a /26 inside it.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 4,
+      "format": "cidr",
+      "x-cloudforge-help": "A /24 that does not overlap the spokes or other networks.",
+      "examples": [
+        "10.90.0.0/24"
+      ]
+    },
+    "sites": {
+      "type": "object",
+      "title": "Sites",
+      "description": "Sites to publish. Each gets a spoke network, a private web app and a host name <site>.<domain>.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "One entry per network: a short lowercase name and an address range that does not overlap any other network here, on-premises or peered. A /24 per site is enough.",
+      "examples": [
+        "app = 10.90.8.0/24"
+      ]
+    },
+    "waf_mode": {
+      "type": "string",
+      "title": "WAF mode",
+      "description": "Prevention blocks attacks; Detection only logs them.",
+      "x-cloudforge-group": "Ingress",
+      "x-cloudforge-order": 6,
+      "enum": [
+        "Prevention",
+        "Detection"
+      ],
+      "x-cloudforge-help": "Run in Detection for a few days with real traffic, check the firewall log for false positives, then switch to Prevention.",
+      "examples": [
+        "Prevention"
+      ]
+    },
+    "blocked_countries": {
+      "type": "array",
+      "title": "Blocked countries",
+      "description": "Countries whose traffic the WAF blocks outright.",
+      "x-cloudforge-group": "Ingress",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "Two-letter ISO codes such as RU or KP. Leave empty to allow every country.",
+      "examples": [
+        "KP"
+      ]
+    },
+    "rate_limit_per_minute": {
+      "type": "number",
+      "title": "Rate limit per client (per minute)",
+      "description": "Requests per minute one IP may send before it is blocked for the rest of the minute.",
+      "x-cloudforge-group": "Ingress",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "Set it well above a busy real user. 600 is ten requests a second.",
+      "examples": [
+        "600"
+      ]
+    },
+    "min_capacity": {
+      "type": "number",
+      "title": "Minimum gateway instances",
+      "description": "Gateway instances that always run. 2 or more keeps traffic flowing during an instance failure.",
+      "x-cloudforge-group": "Ingress",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Use 2 for production, 1 for test.",
+      "examples": [
+        "2"
+      ]
+    },
+    "max_capacity": {
+      "type": "number",
+      "title": "Maximum gateway instances",
+      "description": "Most instances autoscaling may add under load. It caps cost.",
+      "x-cloudforge-group": "Ingress",
+      "x-cloudforge-order": 10,
+      "x-cloudforge-help": "Each instance handles roughly 2,500 connections.",
+      "examples": [
+        "4"
+      ]
+    },
+    "app_sku": {
+      "type": "string",
+      "title": "App Service plan size",
+      "description": "Size of each site's App Service plan. Premium v3 is needed for private endpoints with zone balancing.",
+      "x-cloudforge-group": "Sites",
+      "x-cloudforge-order": 11,
+      "x-cloudforge-help": "P0v3 is the smallest Premium size; each plan runs three instances for zone balancing.",
+      "examples": [
+        "P0v3"
+      ]
+    },
+    "enforce_policy": {
+      "type": "boolean",
+      "title": "Enforce policy",
+      "description": "Switches the policy assignments from audit (report only) to deny (block non-compliant changes).",
+      "x-cloudforge-group": "Governance",
+      "x-cloudforge-order": 12,
+      "x-cloudforge-help": "Start Off, review compliance results for a week, then turn On.",
+      "examples": [
+        "false"
+      ]
+    },
+    "alert_email": {
+      "type": "string",
+      "title": "Alert email",
+      "description": "Email told when a site has no healthy backend or the WAF policy changes. Leave blank to notify nobody.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 13,
+      "x-cloudforge-help": "Use a team mailbox rather than a person.",
+      "examples": [
+        "platform@example.com"
+      ]
+    },
+    "log_retention_days": {
+      "type": "number",
+      "title": "Log retention days",
+      "description": "How many days logs are kept before they are deleted. Longer retention costs more storage.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 14,
+      "x-cloudforge-help": "Your choice. 30 is a common default; check your organisation's retention policy for production.",
+      "examples": [
+        "30"
+      ]
+    }
+  }
+}

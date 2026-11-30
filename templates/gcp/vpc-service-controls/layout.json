@@ -1,0 +1,379 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "google_project_service.apis": {
+      "position": {
+        "x": 816,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_access_context_manager_access_policy.org": {
+      "position": {
+        "x": 996,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_access_context_manager_access_level.corporate_network": {
+      "position": {
+        "x": 1176,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_access_context_manager_access_level.admins": {
+      "position": {
+        "x": 1356,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "google_service_account.perimeter_admin": {
+      "position": {
+        "x": 816,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_access_context_manager_service_perimeter.main": {
+      "position": {
+        "x": 996,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.require_os_login": {
+      "position": {
+        "x": 1176,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.no_serial_port": {
+      "position": {
+        "x": 1356,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.skip_default_network": {
+      "position": {
+        "x": 816,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.no_service_account_keys": {
+      "position": {
+        "x": 996,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.uniform_bucket_access": {
+      "position": {
+        "x": 1176,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.no_public_buckets": {
+      "position": {
+        "x": 1356,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.no_public_sql": {
+      "position": {
+        "x": 816,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.shielded_vms": {
+      "position": {
+        "x": 996,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.no_default_sa_editor": {
+      "position": {
+        "x": 1176,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.resource_locations": {
+      "position": {
+        "x": 1356,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.vm_external_ip": {
+      "position": {
+        "x": 816,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.restrict_vpc_peering": {
+      "position": {
+        "x": 996,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.allowed_domains": {
+      "position": {
+        "x": 1176,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_folder.restricted": {
+      "position": {
+        "x": 1356,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "google_org_policy_policy.folder_require_cmek": {
+      "position": {
+        "x": 816,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_organization_iam_member.security_team_policy_reader": {
+      "position": {
+        "x": 996,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_compute_network.restricted": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 768,
+        "height": 320
+      }
+    },
+    "google_compute_subnetwork.restricted": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "google_compute_network.restricted"
+    },
+    "google_compute_route.restricted_vip": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "google_compute_network.restricted"
+    },
+    "google_compute_firewall.allow_restricted_vip": {
+      "position": {
+        "x": 384,
+        "y": 80
+      },
+      "visualParent": "google_compute_network.restricted"
+    },
+    "google_compute_firewall.deny_egress": {
+      "position": {
+        "x": 564,
+        "y": 80
+      },
+      "visualParent": "google_compute_network.restricted"
+    },
+    "google_dns_managed_zone.googleapis": {
+      "position": {
+        "x": 24,
+        "y": 200
+      },
+      "visualParent": "google_compute_network.restricted"
+    },
+    "google_dns_record_set.restricted": {
+      "position": {
+        "x": 1176,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_dns_record_set.wildcard": {
+      "position": {
+        "x": 1356,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "google_kms_key_ring.logs": {
+      "position": {
+        "x": 816,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "google_kms_crypto_key.logs": {
+      "position": {
+        "x": 996,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "google_kms_crypto_key_iam_member.logging": {
+      "position": {
+        "x": 1176,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "google_logging_project_bucket_config.security": {
+      "position": {
+        "x": 1356,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "google_logging_linked_dataset.security": {
+      "position": {
+        "x": 816,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "google_logging_organization_sink.security": {
+      "position": {
+        "x": 996,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "google_project_iam_member.sink_writer": {
+      "position": {
+        "x": 1176,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "google_logging_log_view.perimeter": {
+      "position": {
+        "x": 1356,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "google_logging_log_view_iam_member.security_team": {
+      "position": {
+        "x": 816,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "google_logging_metric.perimeter_violations": {
+      "position": {
+        "x": 996,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "google_monitoring_notification_channel.security": {
+      "position": {
+        "x": 1176,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "google_monitoring_alert_policy.perimeter_violations": {
+      "position": {
+        "x": 1356,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "google_essential_contacts_contact.security": {
+      "position": {
+        "x": 816,
+        "y": 1080
+      },
+      "visualParent": null
+    }
+  },
+  "items": [],
+  "connections": [],
+  "groups": [
+    {
+      "id": "perimeter",
+      "label": "Perimeter",
+      "members": [
+        "google_access_context_manager_access_policy.org",
+        "google_access_context_manager_access_level.corporate_network",
+        "google_access_context_manager_access_level.admins",
+        "google_service_account.perimeter_admin",
+        "google_access_context_manager_service_perimeter.main"
+      ]
+    },
+    {
+      "id": "orgpolicy",
+      "label": "Organisation policy",
+      "members": [
+        "google_org_policy_policy.require_os_login",
+        "google_org_policy_policy.no_serial_port",
+        "google_org_policy_policy.skip_default_network",
+        "google_org_policy_policy.no_service_account_keys",
+        "google_org_policy_policy.uniform_bucket_access",
+        "google_org_policy_policy.no_public_buckets",
+        "google_org_policy_policy.no_public_sql",
+        "google_org_policy_policy.shielded_vms",
+        "google_org_policy_policy.no_default_sa_editor",
+        "google_org_policy_policy.resource_locations",
+        "google_org_policy_policy.vm_external_ip",
+        "google_org_policy_policy.restrict_vpc_peering",
+        "google_org_policy_policy.allowed_domains",
+        "google_folder.restricted",
+        "google_org_policy_policy.folder_require_cmek",
+        "google_organization_iam_member.security_team_policy_reader"
+      ]
+    },
+    {
+      "id": "network",
+      "label": "Restricted network",
+      "members": [
+        "google_compute_network.restricted",
+        "google_compute_subnetwork.restricted",
+        "google_compute_route.restricted_vip",
+        "google_compute_firewall.allow_restricted_vip",
+        "google_compute_firewall.deny_egress",
+        "google_dns_managed_zone.googleapis",
+        "google_dns_record_set.restricted",
+        "google_dns_record_set.wildcard"
+      ]
+    },
+    {
+      "id": "logging",
+      "label": "Security logging",
+      "members": [
+        "google_kms_key_ring.logs",
+        "google_kms_crypto_key.logs",
+        "google_kms_crypto_key_iam_member.logging",
+        "google_logging_project_bucket_config.security",
+        "google_logging_linked_dataset.security",
+        "google_logging_organization_sink.security",
+        "google_logging_log_view.perimeter",
+        "google_logging_log_view_iam_member.security_team",
+        "google_logging_metric.perimeter_violations",
+        "google_monitoring_notification_channel.security",
+        "google_monitoring_alert_policy.perimeter_violations",
+        "google_essential_contacts_contact.security"
+      ]
+    }
+  ]
+}

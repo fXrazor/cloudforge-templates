@@ -1,0 +1,515 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "aws_ec2_transit_gateway.hub": {
+      "position": {
+        "x": 2340,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_ec2_transit_gateway_route_table.spokes": {
+      "position": {
+        "x": 2520,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_ec2_transit_gateway_route_table.platform": {
+      "position": {
+        "x": 2700,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_vpc.shared": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 732,
+        "height": 424
+      }
+    },
+    "aws_subnet.shared": {
+      "position": {
+        "x": 24,
+        "y": 200
+      },
+      "visualParent": "aws_vpc.shared",
+      "containerSize": {
+        "width": 408,
+        "height": 200
+      }
+    },
+    "aws_subnet.shared_tgw": {
+      "position": {
+        "x": 456,
+        "y": 200
+      },
+      "visualParent": "aws_vpc.shared",
+      "containerSize": {
+        "width": 228,
+        "height": 200
+      }
+    },
+    "aws_route_table.shared": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.shared"
+    },
+    "aws_route.shared_default": {
+      "position": {
+        "x": 2880,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "aws_route_table_association.shared": {
+      "position": {
+        "x": 48,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.shared"
+    },
+    "aws_ec2_transit_gateway_vpc_attachment.shared": {
+      "position": {
+        "x": 480,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.shared_tgw"
+    },
+    "aws_ec2_transit_gateway_route_table_association.shared": {
+      "position": {
+        "x": 2340,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_ec2_transit_gateway_route_table_propagation.shared_to_spokes": {
+      "position": {
+        "x": 2520,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_security_group.endpoints": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.shared"
+    },
+    "aws_vpc_security_group_ingress_rule.endpoints_from_spokes": {
+      "position": {
+        "x": 2700,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_vpc_security_group_ingress_rule.endpoints_from_shared": {
+      "position": {
+        "x": 2880,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "aws_vpc_endpoint.service": {
+      "position": {
+        "x": 228,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.shared"
+    },
+    "aws_route53_zone.service": {
+      "position": {
+        "x": 384,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.shared"
+    },
+    "aws_route53_record.service": {
+      "position": {
+        "x": 2340,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_vpc.egress": {
+      "position": {
+        "x": 780,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 912,
+        "height": 424
+      }
+    },
+    "aws_internet_gateway.egress": {
+      "position": {
+        "x": 804,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.egress"
+    },
+    "aws_subnet.egress_public": {
+      "position": {
+        "x": 804,
+        "y": 200
+      },
+      "visualParent": "aws_vpc.egress",
+      "containerSize": {
+        "width": 408,
+        "height": 200
+      }
+    },
+    "aws_subnet.egress_tgw": {
+      "position": {
+        "x": 1236,
+        "y": 200
+      },
+      "visualParent": "aws_vpc.egress",
+      "containerSize": {
+        "width": 408,
+        "height": 200
+      }
+    },
+    "aws_eip.nat": {
+      "position": {
+        "x": 2520,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_nat_gateway.egress": {
+      "position": {
+        "x": 828,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.egress_public"
+    },
+    "aws_route_table.egress_public": {
+      "position": {
+        "x": 984,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.egress"
+    },
+    "aws_route.egress_public_internet": {
+      "position": {
+        "x": 2700,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_route.egress_public_return": {
+      "position": {
+        "x": 2880,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "aws_route_table_association.egress_public": {
+      "position": {
+        "x": 1008,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.egress_public"
+    },
+    "aws_route_table.egress_tgw": {
+      "position": {
+        "x": 1164,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.egress"
+    },
+    "aws_route.egress_tgw_nat": {
+      "position": {
+        "x": 2340,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_route_table_association.egress_tgw": {
+      "position": {
+        "x": 1260,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.egress_tgw"
+    },
+    "aws_ec2_transit_gateway_vpc_attachment.egress": {
+      "position": {
+        "x": 1440,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.egress_tgw"
+    },
+    "aws_ec2_transit_gateway_route_table_association.egress": {
+      "position": {
+        "x": 2520,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_ec2_transit_gateway_route.spokes_default": {
+      "position": {
+        "x": 2700,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_ec2_transit_gateway_route.platform_default": {
+      "position": {
+        "x": 2880,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "aws_vpc.spoke": {
+      "position": {
+        "x": 1740,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 552,
+        "height": 424
+      }
+    },
+    "aws_subnet.spoke": {
+      "position": {
+        "x": 1764,
+        "y": 200
+      },
+      "visualParent": "aws_vpc.spoke",
+      "containerSize": {
+        "width": 228,
+        "height": 200
+      }
+    },
+    "aws_subnet.spoke_tgw": {
+      "position": {
+        "x": 2016,
+        "y": 200
+      },
+      "visualParent": "aws_vpc.spoke",
+      "containerSize": {
+        "width": 228,
+        "height": 200
+      }
+    },
+    "aws_route_table.spoke": {
+      "position": {
+        "x": 1764,
+        "y": 80
+      },
+      "visualParent": "aws_vpc.spoke"
+    },
+    "aws_route.spoke_default": {
+      "position": {
+        "x": 2340,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_route_table_association.spoke": {
+      "position": {
+        "x": 1788,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.spoke"
+    },
+    "aws_ec2_transit_gateway_vpc_attachment.spoke": {
+      "position": {
+        "x": 2040,
+        "y": 280
+      },
+      "visualParent": "aws_subnet.spoke_tgw"
+    },
+    "aws_ec2_transit_gateway_route_table_association.spoke": {
+      "position": {
+        "x": 2520,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_ec2_transit_gateway_route_table_propagation.spoke_to_platform": {
+      "position": {
+        "x": 2700,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_ram_resource_share.hub": {
+      "position": {
+        "x": 2880,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "aws_ram_resource_association.hub": {
+      "position": {
+        "x": 2340,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_ram_principal_association.hub": {
+      "position": {
+        "x": 2520,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_kms_key.logs": {
+      "position": {
+        "x": 2700,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_kms_alias.logs": {
+      "position": {
+        "x": 2880,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_log_group.flow": {
+      "position": {
+        "x": 2340,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_iam_role.flow_logs": {
+      "position": {
+        "x": 2520,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_iam_role_policy.flow_logs": {
+      "position": {
+        "x": 2700,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_flow_log.vpc": {
+      "position": {
+        "x": 2880,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "aws_flow_log.transit_gateway": {
+      "position": {
+        "x": 2340,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_metric_alarm.tgw_drops": {
+      "position": {
+        "x": 2520,
+        "y": 840
+      },
+      "visualParent": null
+    }
+  },
+  "items": [],
+  "connections": [],
+  "groups": [
+    {
+      "id": "tgw",
+      "label": "Transit gateway",
+      "members": [
+        "aws_ec2_transit_gateway.hub",
+        "aws_ec2_transit_gateway_route_table.spokes",
+        "aws_ec2_transit_gateway_route_table.platform",
+        "aws_ec2_transit_gateway_vpc_attachment.shared",
+        "aws_ec2_transit_gateway_route_table_association.shared",
+        "aws_ec2_transit_gateway_route_table_propagation.shared_to_spokes",
+        "aws_ec2_transit_gateway_vpc_attachment.egress",
+        "aws_ec2_transit_gateway_route_table_association.egress",
+        "aws_ec2_transit_gateway_route.spokes_default",
+        "aws_ec2_transit_gateway_route.platform_default",
+        "aws_ec2_transit_gateway_vpc_attachment.spoke",
+        "aws_ec2_transit_gateway_route_table_association.spoke",
+        "aws_ec2_transit_gateway_route_table_propagation.spoke_to_platform",
+        "aws_ram_resource_share.hub",
+        "aws_ram_resource_association.hub",
+        "aws_ram_principal_association.hub",
+        "aws_flow_log.transit_gateway"
+      ]
+    },
+    {
+      "id": "shared",
+      "label": "Shared services",
+      "members": [
+        "aws_vpc.shared",
+        "aws_subnet.shared",
+        "aws_subnet.shared_tgw",
+        "aws_route_table.shared",
+        "aws_route.shared_default",
+        "aws_route_table_association.shared",
+        "aws_security_group.endpoints",
+        "aws_vpc_security_group_ingress_rule.endpoints_from_spokes",
+        "aws_vpc_security_group_ingress_rule.endpoints_from_shared",
+        "aws_vpc_endpoint.service",
+        "aws_route53_zone.service",
+        "aws_route53_record.service"
+      ]
+    },
+    {
+      "id": "egress",
+      "label": "Egress",
+      "members": [
+        "aws_vpc.egress",
+        "aws_internet_gateway.egress",
+        "aws_subnet.egress_public",
+        "aws_subnet.egress_tgw",
+        "aws_eip.nat",
+        "aws_nat_gateway.egress",
+        "aws_route_table.egress_public",
+        "aws_route.egress_public_internet",
+        "aws_route.egress_public_return",
+        "aws_route_table_association.egress_public",
+        "aws_route_table.egress_tgw",
+        "aws_route.egress_tgw_nat",
+        "aws_route_table_association.egress_tgw"
+      ]
+    },
+    {
+      "id": "spokes",
+      "label": "Spokes",
+      "members": [
+        "aws_vpc.spoke",
+        "aws_subnet.spoke",
+        "aws_subnet.spoke_tgw",
+        "aws_route_table.spoke",
+        "aws_route.spoke_default",
+        "aws_route_table_association.spoke"
+      ]
+    },
+    {
+      "id": "logs",
+      "label": "Flow logs",
+      "members": [
+        "aws_kms_key.logs",
+        "aws_kms_alias.logs",
+        "aws_cloudwatch_log_group.flow",
+        "aws_iam_role.flow_logs",
+        "aws_iam_role_policy.flow_logs",
+        "aws_flow_log.vpc",
+        "aws_cloudwatch_metric_alarm.tgw_drops"
+      ]
+    }
+  ]
+}

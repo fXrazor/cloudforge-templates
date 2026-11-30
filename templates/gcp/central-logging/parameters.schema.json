@@ -1,0 +1,166 @@
+{
+  "type": "object",
+  "required": [
+    "org_id",
+    "project_id",
+    "archive_bucket_name",
+    "alert_email"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Logging",
+    "Archive",
+    "Monitoring"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "org_id": {
+      "type": "string",
+      "title": "Organisation ID",
+      "description": "Numeric ID of your Google Cloud organisation. Policies, sinks and the perimeter attach to it.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "x-cloudforge-help": "CLI: gcloud organizations list (ID column). Console: IAM & Admin, Settings, Organization ID. You need Organization Administrator to apply this template. Like project_id, it is set in terraform.tfvars before you plan.",
+      "examples": [
+        "123456789012"
+      ],
+      "x-cloudforge-why-required": "Organisation-level settings attach to your organisation, and only you can name it."
+    },
+    "project_id": {
+      "type": "string",
+      "title": "Google Cloud project ID",
+      "description": "ID of the central logging project that holds the buckets, topic, archive and alerts.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 3,
+      "x-cloudforge-help": "Console: the project picker at the top shows the ID column (not the name or number). CLI: gcloud projects list, or gcloud config get-value project for the current one. The wizard does not store it: after creating, set project_id in terraform.tfvars (or TF_VAR_project_id) before you plan.",
+      "examples": [
+        "shop-dev-412345"
+      ],
+      "x-cloudforge-why-required": "Every Google Cloud resource belongs to a project, and only you know which one to use."
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "Google Cloud region for the regional resources in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 4,
+      "format": "region",
+      "x-cloudforge-help": "Console: the region picker on any Create page. CLI: gcloud compute regions list --format=\"value(name)\"",
+      "examples": [
+        "europe-west2"
+      ]
+    },
+    "log_location": {
+      "type": "string",
+      "title": "Log bucket location",
+      "description": "Where the log buckets store data: global, or a region for data residency.",
+      "x-cloudforge-group": "Logging",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Use a region such as europe-west2 if logs must stay in a country or region. It cannot be changed later.",
+      "examples": [
+        "global"
+      ]
+    },
+    "archive_bucket_name": {
+      "type": "string",
+      "title": "Globally unique archive bucket name",
+      "description": "Name of the Cloud Storage bucket that keeps a long-term copy of audit logs.",
+      "x-cloudforge-group": "Archive",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "3-63 lowercase letters, digits, hyphens or underscores, unique across all of Google Cloud. Adding your project ID makes a clash unlikely.",
+      "examples": [
+        "org-audit-archive-412345"
+      ],
+      "x-cloudforge-why-required": "Bucket names are shared by every Google Cloud customer, so CloudForge cannot pick one that is guaranteed to be free."
+    },
+    "audit_retention_days": {
+      "type": "number",
+      "title": "Audit log retention days",
+      "description": "Days audit logs stay searchable in Log Analytics.",
+      "x-cloudforge-group": "Logging",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "400 covers a full year plus a quarter for audits.",
+      "examples": [
+        "400"
+      ]
+    },
+    "platform_retention_days": {
+      "type": "number",
+      "title": "Platform log retention days",
+      "description": "Days application and infrastructure logs stay searchable.",
+      "x-cloudforge-group": "Logging",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "30 is included at no extra storage charge.",
+      "examples": [
+        "30"
+      ]
+    },
+    "archive_retention_years": {
+      "type": "number",
+      "title": "Archive retention years",
+      "description": "Years the archive keeps audit logs. A retention policy stops anyone deleting them sooner.",
+      "x-cloudforge-group": "Archive",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Match your regulatory requirement; 7 years is common.",
+      "examples": [
+        "7"
+      ]
+    },
+    "monitored_projects": {
+      "type": "array",
+      "title": "Monitored projects",
+      "description": "Projects whose metrics appear in this project's Cloud Monitoring.",
+      "x-cloudforge-group": "Monitoring",
+      "x-cloudforge-order": 10,
+      "x-cloudforge-help": "Project IDs, comma separated. List with gcloud projects list.",
+      "examples": [
+        "shop-prod-412345"
+      ]
+    },
+    "alert_email": {
+      "type": "string",
+      "title": "Security alert email",
+      "description": "Email for the security alerts (owner changes, keys created, sinks changed and so on).",
+      "x-cloudforge-group": "Monitoring",
+      "x-cloudforge-order": 11,
+      "x-cloudforge-help": "Use the security team mailbox.",
+      "examples": [
+        "security@example.com"
+      ],
+      "x-cloudforge-why-required": "The security alerts need somewhere to go, and only you know which mailbox your security team watches."
+    },
+    "siem_subscriber": {
+      "type": "string",
+      "title": "SIEM subscriber",
+      "description": "Service account of your SIEM, allowed to pull logs from the export subscription. Leave blank to skip.",
+      "x-cloudforge-group": "Archive",
+      "x-cloudforge-order": 12,
+      "x-cloudforge-help": "Include the prefix: serviceAccount:<name>@<project>.iam.gserviceaccount.com. Your SIEM's Google Cloud integration guide names it.",
+      "examples": [
+        "serviceAccount:siem@security-412345.iam.gserviceaccount.com"
+      ]
+    },
+    "auditors_group": {
+      "type": "string",
+      "title": "Auditors group",
+      "description": "Google group that may read the auditors log view (admin activity and policy logs only). Leave blank to skip.",
+      "x-cloudforge-group": "Logging",
+      "x-cloudforge-order": 13,
+      "x-cloudforge-help": "The group's email address.",
+      "examples": [
+        "auditors@example.com"
+      ]
+    }
+  }
+}

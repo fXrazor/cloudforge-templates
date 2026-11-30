@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "azurerm_resource_group.soc": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 768,
+        "height": 440
+      }
+    },
+    "azurerm_log_analytics_workspace.soc": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.soc"
+    },
+    "azurerm_sentinel_log_analytics_workspace_onboarding.soc": {
+      "position": {
+        "x": 816,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_monitor_diagnostic_setting.workspace_audit": {
+      "position": {
+        "x": 996,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_monitor_diagnostic_setting.activity": {
+      "position": {
+        "x": 1176,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_data_connector_microsoft_threat_intelligence.ti": {
+      "position": {
+        "x": 1356,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_data_connector_azure_security_center.defender": {
+      "position": {
+        "x": 816,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_data_connector_azure_active_directory.entra": {
+      "position": {
+        "x": 996,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "azurerm_monitor_data_collection_endpoint.soc": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.soc"
+    },
+    "azurerm_monitor_data_collection_rule.windows_security": {
+      "position": {
+        "x": 384,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.soc"
+    },
+    "azurerm_monitor_data_collection_rule.linux_syslog": {
+      "position": {
+        "x": 564,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.soc"
+    },
+    "azurerm_subscription_policy_assignment.windows_agent": {
+      "position": {
+        "x": 1176,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "azurerm_subscription_policy_assignment.linux_agent": {
+      "position": {
+        "x": 1356,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "azurerm_role_assignment.windows_agent": {
+      "position": {
+        "x": 816,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "azurerm_role_assignment.linux_agent": {
+      "position": {
+        "x": 996,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "azurerm_subscription_policy_remediation.windows_agent": {
+      "position": {
+        "x": 1176,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "azurerm_subscription_policy_remediation.linux_agent": {
+      "position": {
+        "x": 1356,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "azurerm_security_center_subscription_pricing.plans": {
+      "position": {
+        "x": 816,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "azurerm_security_center_contact.soc": {
+      "position": {
+        "x": 996,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_watchlist.trusted_ips": {
+      "position": {
+        "x": 1176,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_watchlist_item.trusted_ips": {
+      "position": {
+        "x": 1356,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_watchlist.vip_accounts": {
+      "position": {
+        "x": 816,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_watchlist_item.vip_accounts": {
+      "position": {
+        "x": 996,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_alert_rule_fusion.multistage": {
+      "position": {
+        "x": 1176,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_alert_rule_ms_security_incident.defender": {
+      "position": {
+        "x": 1356,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_alert_rule_scheduled.owner_role_assigned": {
+      "position": {
+        "x": 816,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_alert_rule_scheduled.mass_delete": {
+      "position": {
+        "x": 996,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_alert_rule_scheduled.diagnostics_removed": {
+      "position": {
+        "x": 1176,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_alert_rule_scheduled.policy_exemption": {
+      "position": {
+        "x": 1356,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_alert_rule_scheduled.key_vault_purge": {
+      "position": {
+        "x": 816,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_alert_rule_scheduled.nsg_open_to_internet": {
+      "position": {
+        "x": 996,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_alert_rule_scheduled.windows_log_cleared": {
+      "position": {
+        "x": 1176,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_alert_rule_scheduled.windows_brute_force": {
+      "position": {
+        "x": 1356,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_alert_rule_scheduled.linux_sudo_failures": {
+      "position": {
+        "x": 816,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "azurerm_log_analytics_saved_search.new_callers": {
+      "position": {
+        "x": 996,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "azurerm_log_analytics_saved_search.rare_operations": {
+      "position": {
+        "x": 1176,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "azurerm_log_analytics_saved_search.vip_activity": {
+      "position": {
+        "x": 1356,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_automation_rule.triage_high": {
+      "position": {
+        "x": 816,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "azurerm_sentinel_automation_rule.raise_vip": {
+      "position": {
+        "x": 996,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "azurerm_application_insights_workbook.soc_overview": {
+      "position": {
+        "x": 24,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.soc"
+    },
+    "azurerm_monitor_action_group.soc": {
+      "position": {
+        "x": 204,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.soc"
+    },
+    "azurerm_monitor_scheduled_query_rules_alert_v2.ingestion_stopped": {
+      "position": {
+        "x": 384,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.soc"
+    },
+    "azurerm_monitor_scheduled_query_rules_alert_v2.ingestion_spike": {
+      "position": {
+        "x": 564,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.soc"
+    },
+    "azurerm_resource_group_policy_assignment.workspace_no_local_auth": {
+      "position": {
+        "x": 24,
+        "y": 320
+      },
+      "visualParent": "azurerm_resource_group.soc"
+    }
+  },
+  "items": [],
+  "connections": [],
+  "groups": [
+    {
+      "id": "workspace",
+      "label": "Workspace",
+      "members": [
+        "azurerm_log_analytics_workspace.soc",
+        "azurerm_sentinel_log_analytics_workspace_onboarding.soc",
+        "azurerm_monitor_diagnostic_setting.workspace_audit",
+        "azurerm_monitor_diagnostic_setting.activity",
+        "azurerm_monitor_data_collection_endpoint.soc",
+        "azurerm_monitor_data_collection_rule.windows_security",
+        "azurerm_monitor_data_collection_rule.linux_syslog"
+      ]
+    },
+    {
+      "id": "detections",
+      "label": "Detections",
+      "members": [
+        "azurerm_sentinel_watchlist.trusted_ips",
+        "azurerm_sentinel_watchlist_item.trusted_ips",
+        "azurerm_sentinel_watchlist.vip_accounts",
+        "azurerm_sentinel_watchlist_item.vip_accounts",
+        "azurerm_sentinel_alert_rule_fusion.multistage",
+        "azurerm_sentinel_alert_rule_ms_security_incident.defender",
+        "azurerm_sentinel_alert_rule_scheduled.owner_role_assigned",
+        "azurerm_sentinel_alert_rule_scheduled.mass_delete",
+        "azurerm_sentinel_alert_rule_scheduled.diagnostics_removed",
+        "azurerm_sentinel_alert_rule_scheduled.policy_exemption",
+        "azurerm_sentinel_alert_rule_scheduled.key_vault_purge",
+        "azurerm_sentinel_alert_rule_scheduled.nsg_open_to_internet",
+        "azurerm_sentinel_alert_rule_scheduled.windows_log_cleared",
+        "azurerm_sentinel_alert_rule_scheduled.windows_brute_force",
+        "azurerm_sentinel_alert_rule_scheduled.linux_sudo_failures",
+        "azurerm_log_analytics_saved_search.new_callers",
+        "azurerm_log_analytics_saved_search.rare_operations",
+        "azurerm_log_analytics_saved_search.vip_activity",
+        "azurerm_sentinel_automation_rule.triage_high",
+        "azurerm_sentinel_automation_rule.raise_vip",
+        "azurerm_application_insights_workbook.soc_overview"
+      ]
+    },
+    {
+      "id": "governance",
+      "label": "Governance",
+      "members": [
+        "azurerm_sentinel_data_connector_azure_security_center.defender",
+        "azurerm_subscription_policy_assignment.windows_agent",
+        "azurerm_subscription_policy_assignment.linux_agent",
+        "azurerm_role_assignment.windows_agent",
+        "azurerm_role_assignment.linux_agent",
+        "azurerm_subscription_policy_remediation.windows_agent",
+        "azurerm_subscription_policy_remediation.linux_agent",
+        "azurerm_security_center_subscription_pricing.plans",
+        "azurerm_security_center_contact.soc",
+        "azurerm_resource_group_policy_assignment.workspace_no_local_auth"
+      ]
+    },
+    {
+      "id": "health",
+      "label": "SOC health",
+      "members": [
+        "azurerm_monitor_action_group.soc",
+        "azurerm_monitor_scheduled_query_rules_alert_v2.ingestion_stopped",
+        "azurerm_monitor_scheduled_query_rules_alert_v2.ingestion_spike"
+      ]
+    }
+  ]
+}

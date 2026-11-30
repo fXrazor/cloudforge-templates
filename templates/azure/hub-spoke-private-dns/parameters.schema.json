@@ -1,0 +1,159 @@
+{
+  "type": "object",
+  "required": [],
+  "x-cloudforge-groups": [
+    "General",
+    "Network",
+    "DNS",
+    "Governance",
+    "Operations"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "title": "Azure region",
+      "description": "Azure region every resource is created in. Pick one close to your users that offers the services in this template.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the short name, not the display name. Portal: any Create blade, Region list. CLI: az account list-locations --query \"[].name\" -o tsv",
+      "examples": [
+        "uksouth"
+      ]
+    },
+    "hub_cidr": {
+      "type": "string",
+      "title": "Hub address range",
+      "description": "Private IPv4 range of the hub network. Firewall, Bastion, resolver and shared subnets are carved from it.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 3,
+      "format": "cidr",
+      "x-cloudforge-help": "A /22 from a range your network team has reserved for Azure. It must not overlap the spokes or on-premises.",
+      "examples": [
+        "10.80.0.0/22"
+      ]
+    },
+    "spokes": {
+      "type": "object",
+      "title": "Spoke networks",
+      "description": "Workload networks peered to the hub. Each gets its own resource group, subnets, NSG and policy.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "One entry per network: a short lowercase name and an address range that does not overlap any other network here, on-premises or peered. A /22 per spoke leaves room to grow.",
+      "examples": [
+        "app = 10.80.8.0/22"
+      ]
+    },
+    "onprem_dns_servers": {
+      "type": "array",
+      "title": "On-premises DNS servers",
+      "description": "DNS servers in your data centre that on-premises names are forwarded to. Leave empty if you have none.",
+      "x-cloudforge-group": "DNS",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Ask your network or Active Directory team for the IPs of the domain controllers or DNS servers reachable over VPN or ExpressRoute.",
+      "examples": [
+        "192.168.10.10"
+      ]
+    },
+    "onprem_domains": {
+      "type": "array",
+      "title": "On-premises domains",
+      "description": "Domains the resolver sends to the on-premises DNS servers, each ending with a dot.",
+      "x-cloudforge-group": "DNS",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "Usually your Active Directory domain, such as corp.example.com. (with the final dot).",
+      "examples": [
+        "corp.example.com."
+      ]
+    },
+    "onprem_cidrs": {
+      "type": "array",
+      "title": "On-premises ranges",
+      "description": "Address ranges in your data centre the firewall lets spokes reach.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "Ask your network team. Leave empty if there is no VPN or ExpressRoute yet.",
+      "examples": [
+        "192.168.0.0/16"
+      ]
+    },
+    "allowed_locations": {
+      "type": "array",
+      "title": "Allowed regions",
+      "description": "Regions resources in the spokes may be created in.",
+      "x-cloudforge-group": "Governance",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "Short region names. CLI: az account list-locations --query \"[].name\" -o tsv",
+      "examples": [
+        "uksouth, ukwest"
+      ]
+    },
+    "enable_firewall": {
+      "type": "boolean",
+      "title": "Deploy Azure Firewall",
+      "description": "Deploys Azure Firewall in the hub and sends spoke internet traffic through it for inspection.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Azure Firewall bills hourly even when idle. Off by default because it adds cost or changes routing. Turn it On when you need it; you can also change it later in terraform.tfvars.",
+      "examples": [
+        "false"
+      ]
+    },
+    "enable_bastion": {
+      "type": "boolean",
+      "title": "Deploy Azure Bastion",
+      "description": "Deploys a shared Azure Bastion (Standard) so you can reach private VMs from the portal without public IPs.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 10,
+      "x-cloudforge-help": "Bastion Standard bills hourly. Off by default because it adds cost or changes routing. Turn it On when you need it; you can also change it later in terraform.tfvars.",
+      "examples": [
+        "false"
+      ]
+    },
+    "enforce_policy": {
+      "type": "boolean",
+      "title": "Enforce policy",
+      "description": "Switches the policy assignments from audit (report only) to deny (block non-compliant changes).",
+      "x-cloudforge-group": "Governance",
+      "x-cloudforge-order": 11,
+      "x-cloudforge-help": "Start Off, review compliance results for a week, then turn On.",
+      "examples": [
+        "false"
+      ]
+    },
+    "alert_email": {
+      "type": "string",
+      "title": "Alert email",
+      "description": "Email told when a route table or peering is changed. Leave blank to notify nobody.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 12,
+      "x-cloudforge-help": "Use a team mailbox rather than a person.",
+      "examples": [
+        "platform@example.com"
+      ]
+    },
+    "log_retention_days": {
+      "type": "number",
+      "title": "Log retention days",
+      "description": "How many days logs are kept before they are deleted. Longer retention costs more storage.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 13,
+      "x-cloudforge-help": "Your choice. 30 is a common default; check your organisation's retention policy for production.",
+      "examples": [
+        "30"
+      ]
+    }
+  }
+}

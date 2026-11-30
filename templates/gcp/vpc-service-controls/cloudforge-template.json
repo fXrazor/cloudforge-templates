@@ -1,0 +1,99 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.gcp.vpc-service-controls",
+  "name": "Google Cloud VPC Service Controls Perimeter",
+  "version": "1.0.0",
+  "summary": "A service perimeter around sensitive projects with access levels, restricted-VIP networking, organisation policies and CMEK security logs.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "gcp"
+  ],
+  "categories": [
+    "security",
+    "governance",
+    "networking"
+  ],
+  "difficulty": "advanced",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "organisation",
+  "certifications": [
+    "pcse",
+    "pca"
+  ],
+  "tags": [
+    "vpc-service-controls",
+    "perimeter",
+    "org-policy",
+    "restricted-vip",
+    "cmek"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/gcp/vpc-service-controls",
+    "references": [
+      {
+        "title": "VPC Service Controls overview",
+        "url": "https://cloud.google.com/vpc-service-controls/docs/overview",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Dry-run mode",
+        "url": "https://cloud.google.com/vpc-service-controls/docs/dry-run-mode",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Private Google Access with VPC Service Controls",
+        "url": "https://cloud.google.com/vpc-service-controls/docs/set-up-private-connectivity",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/google": "~> 6.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "VPC Service Controls and organisation policies are free. Log storage, the KMS key and flow logs bill by usage.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

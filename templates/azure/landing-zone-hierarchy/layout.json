@@ -1,0 +1,389 @@
+{
+  "schemaVersion": "1.0.0",
+  "resources": {
+    "azurerm_management_group.root": {
+      "position": {
+        "x": 816,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group.platform": {
+      "position": {
+        "x": 996,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group.management": {
+      "position": {
+        "x": 1176,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group.connectivity": {
+      "position": {
+        "x": 1356,
+        "y": 0
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group.identity": {
+      "position": {
+        "x": 816,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group.landing_zones": {
+      "position": {
+        "x": 996,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group.corp": {
+      "position": {
+        "x": 1176,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group.online": {
+      "position": {
+        "x": 1356,
+        "y": 120
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group.sandbox": {
+      "position": {
+        "x": 816,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group.decommissioned": {
+      "position": {
+        "x": 996,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_subscription_association.corp": {
+      "position": {
+        "x": 1176,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_subscription_association.online": {
+      "position": {
+        "x": 1356,
+        "y": 240
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_subscription_association.sandbox": {
+      "position": {
+        "x": 816,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_subscription_association.management": {
+      "position": {
+        "x": 996,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "azurerm_resource_group.management": {
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "visualParent": null,
+      "containerSize": {
+        "width": 768,
+        "height": 320
+      }
+    },
+    "azurerm_management_lock.management": {
+      "position": {
+        "x": 24,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.management"
+    },
+    "azurerm_log_analytics_workspace.central": {
+      "position": {
+        "x": 204,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.management"
+    },
+    "azurerm_monitor_diagnostic_setting.workspace_audit": {
+      "position": {
+        "x": 1176,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "azurerm_storage_account.archive": {
+      "position": {
+        "x": 384,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.management"
+    },
+    "azurerm_storage_management_policy.archive": {
+      "position": {
+        "x": 1356,
+        "y": 360
+      },
+      "visualParent": null
+    },
+    "azurerm_log_analytics_data_export_rule.archive": {
+      "position": {
+        "x": 564,
+        "y": 80
+      },
+      "visualParent": "azurerm_resource_group.management"
+    },
+    "azurerm_monitor_diagnostic_setting.activity": {
+      "position": {
+        "x": 816,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "azurerm_policy_definition.deny_management_ports": {
+      "position": {
+        "x": 996,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "azurerm_policy_definition.require_rg_tag": {
+      "position": {
+        "x": 1176,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_policy_set_definition.baseline": {
+      "position": {
+        "x": 1356,
+        "y": 480
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_policy_assignment.baseline": {
+      "position": {
+        "x": 816,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_policy_assignment.allowed_locations": {
+      "position": {
+        "x": 996,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_policy_assignment.rg_tag": {
+      "position": {
+        "x": 1176,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_policy_assignment.activity_logs": {
+      "position": {
+        "x": 1356,
+        "y": 600
+      },
+      "visualParent": null
+    },
+    "azurerm_role_assignment.activity_logs": {
+      "position": {
+        "x": 816,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_policy_remediation.activity_logs": {
+      "position": {
+        "x": 996,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_policy_assignment.corp_no_public_ip": {
+      "position": {
+        "x": 1176,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_policy_assignment.identity_no_public_ip": {
+      "position": {
+        "x": 1356,
+        "y": 720
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_policy_assignment.online_waf": {
+      "position": {
+        "x": 816,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_policy_assignment.sandbox_no_peering": {
+      "position": {
+        "x": 996,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "azurerm_management_group_policy_assignment.decommissioned_freeze": {
+      "position": {
+        "x": 1176,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "azurerm_role_definition.app_owner": {
+      "position": {
+        "x": 1356,
+        "y": 840
+      },
+      "visualParent": null
+    },
+    "azurerm_role_assignment.platform_admins": {
+      "position": {
+        "x": 816,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "azurerm_role_assignment.security_readers": {
+      "position": {
+        "x": 996,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "azurerm_consumption_budget_management_group.landing_zones": {
+      "position": {
+        "x": 1176,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "azurerm_consumption_budget_subscription.placed": {
+      "position": {
+        "x": 1356,
+        "y": 960
+      },
+      "visualParent": null
+    },
+    "azurerm_monitor_action_group.platform": {
+      "position": {
+        "x": 24,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.management"
+    },
+    "azurerm_monitor_activity_log_alert.policy_assignment_deleted": {
+      "position": {
+        "x": 204,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.management"
+    },
+    "azurerm_monitor_activity_log_alert.lock_deleted": {
+      "position": {
+        "x": 384,
+        "y": 200
+      },
+      "visualParent": "azurerm_resource_group.management"
+    }
+  },
+  "items": [],
+  "connections": [],
+  "groups": [
+    {
+      "id": "hierarchy",
+      "label": "Management groups",
+      "members": [
+        "azurerm_management_group.root",
+        "azurerm_management_group.platform",
+        "azurerm_management_group.management",
+        "azurerm_management_group.connectivity",
+        "azurerm_management_group.identity",
+        "azurerm_management_group.landing_zones",
+        "azurerm_management_group.corp",
+        "azurerm_management_group.online",
+        "azurerm_management_group.sandbox",
+        "azurerm_management_group.decommissioned",
+        "azurerm_management_group_subscription_association.corp",
+        "azurerm_management_group_subscription_association.online",
+        "azurerm_management_group_subscription_association.sandbox",
+        "azurerm_management_group_subscription_association.management",
+        "azurerm_consumption_budget_management_group.landing_zones"
+      ]
+    },
+    {
+      "id": "governance",
+      "label": "Policy",
+      "members": [
+        "azurerm_storage_management_policy.archive",
+        "azurerm_policy_definition.deny_management_ports",
+        "azurerm_policy_definition.require_rg_tag",
+        "azurerm_management_group_policy_set_definition.baseline",
+        "azurerm_management_group_policy_assignment.baseline",
+        "azurerm_management_group_policy_assignment.allowed_locations",
+        "azurerm_management_group_policy_assignment.rg_tag",
+        "azurerm_management_group_policy_assignment.activity_logs",
+        "azurerm_role_assignment.activity_logs",
+        "azurerm_management_group_policy_remediation.activity_logs",
+        "azurerm_management_group_policy_assignment.corp_no_public_ip",
+        "azurerm_management_group_policy_assignment.identity_no_public_ip",
+        "azurerm_management_group_policy_assignment.online_waf",
+        "azurerm_management_group_policy_assignment.sandbox_no_peering",
+        "azurerm_management_group_policy_assignment.decommissioned_freeze",
+        "azurerm_role_definition.app_owner",
+        "azurerm_role_assignment.platform_admins",
+        "azurerm_role_assignment.security_readers",
+        "azurerm_monitor_activity_log_alert.policy_assignment_deleted"
+      ]
+    },
+    {
+      "id": "logging",
+      "label": "Central logging",
+      "members": [
+        "azurerm_resource_group.management",
+        "azurerm_management_lock.management",
+        "azurerm_log_analytics_workspace.central",
+        "azurerm_monitor_diagnostic_setting.workspace_audit",
+        "azurerm_storage_account.archive",
+        "azurerm_log_analytics_data_export_rule.archive",
+        "azurerm_monitor_diagnostic_setting.activity"
+      ]
+    },
+    {
+      "id": "cost",
+      "label": "Budgets and alerts",
+      "members": [
+        "azurerm_consumption_budget_subscription.placed",
+        "azurerm_monitor_action_group.platform",
+        "azurerm_monitor_activity_log_alert.lock_deleted"
+      ]
+    }
+  ]
+}

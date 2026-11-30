@@ -30,10 +30,27 @@ rules are written down so they are easy to review.
     resources or variables).
 13. **Costs** may be mentioned in the README as the author's notes only. CloudForge does not show
     live prices.
+14. **The difficulty must match the rubric**, which the check enforces (counting `resource` blocks,
+    so a `for_each` block counts once):
+
+    | Level | `difficulty` | Resources | `scope` | Also needs |
+    |---|---|---|---|---|
+    | Basic | `beginner` | 2-10 | `resource` | at most one network |
+    | Intermediate | `intermediate` | 12-40 | `workload` | |
+    | Advanced | `advanced` | 40-150 | `platform` or `organisation` | logging, and either two or more networks with a firewall or cross-network link, or a policy resource |
+
+15. **Every parameter explains itself.** In `parameters.schema.json` each property has a
+    `description` (what it is for), `x-cloudforge-help` (where to find the value or how to choose
+    one) and an `examples` entry. A property with no default also has
+    `x-cloudforge-why-required`. The wizard shows all of them next to the field, and the README's
+    "Values you need" section repeats the required ones.
+16. **Terraform 1.10 or later.** Set `required_version = ">= 1.10.0"` so templates can use ephemeral
+    resources and write-only arguments for secrets.
 
 ## Adding a template
 
-1. Copy `templates/azure/basic-vnet/` and edit it.
+1. Copy a template of the same level and provider (for example `templates/azure/key-vault/` for
+   Basic) and edit it.
 2. Run `python tools/cftemplate.py check templates/<provider>/<name>`.
 3. Run `terraform -chdir=templates/<provider>/<name>/terraform init -backend=false` and
    `terraform validate`.

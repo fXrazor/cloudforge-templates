@@ -1,0 +1,99 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.azure.landing-zone-hierarchy",
+  "name": "Azure Landing Zone Management Groups",
+  "version": "1.0.0",
+  "summary": "A Cloud Adoption Framework style management group hierarchy with policy, a custom role, central activity logs, an archive and budgets.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "azure"
+  ],
+  "categories": [
+    "governance",
+    "security",
+    "monitoring"
+  ],
+  "difficulty": "advanced",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "organisation",
+  "certifications": [
+    "az-305",
+    "az-104"
+  ],
+  "tags": [
+    "management-groups",
+    "landing-zone",
+    "policy",
+    "budgets",
+    "caf"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/azure/landing-zone-hierarchy",
+    "references": [
+      {
+        "title": "Azure landing zone design areas",
+        "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-areas",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Management group hierarchy",
+        "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Azure Policy built-in definitions",
+        "url": "https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/azurerm": "~> 5.14"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "Mostly free: management groups, policy and budgets have no charge. Log Analytics and the archive storage account bill by usage.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

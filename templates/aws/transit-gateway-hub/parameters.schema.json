@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "required": [],
+  "x-cloudforge-groups": [
+    "General",
+    "Network",
+    "Endpoints",
+    "Sharing",
+    "Operations"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "AWS Region the provider deploys into. Every resource in this template is created there.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the Region code shown at the top right of the AWS console, for example eu-west-2 for London. CLI: aws ec2 describe-regions --query \"Regions[].RegionName\" --output text",
+      "examples": [
+        "eu-west-2"
+      ]
+    },
+    "shared_cidr": {
+      "type": "string",
+      "title": "Shared services VPC range",
+      "description": "Private IPv4 range of the shared services VPC that hosts the central endpoints.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 3,
+      "format": "cidr",
+      "x-cloudforge-help": "A /20 from your AWS address plan, not overlapping the spokes or on-premises.",
+      "examples": [
+        "10.100.0.0/20"
+      ]
+    },
+    "egress_cidr": {
+      "type": "string",
+      "title": "Egress VPC range",
+      "description": "Private IPv4 range of the egress VPC that holds the NAT gateway.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 4,
+      "format": "cidr",
+      "x-cloudforge-help": "A /22 is enough.",
+      "examples": [
+        "10.100.16.0/22"
+      ]
+    },
+    "spokes": {
+      "type": "object",
+      "title": "Spoke VPCs",
+      "description": "Workload VPCs to create and attach. Spokes reach shared services and the internet but not each other.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "One entry per network: a short lowercase name and an address range that does not overlap any other network here, on-premises or peered. A /16 per spoke.",
+      "examples": [
+        "app = 10.101.0.0/16"
+      ]
+    },
+    "endpoint_services": {
+      "type": "array",
+      "title": "Central endpoint services",
+      "description": "AWS services every VPC reaches privately through the shared VPC, by endpoint name.",
+      "x-cloudforge-group": "Endpoints",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "Names as in com.amazonaws.<region>.<name>. List them with aws ec2 describe-vpc-endpoint-services --query \"ServiceNames\" --output text. Each costs about $15 a month per AZ.",
+      "examples": [
+        "ssm, logs, kms"
+      ]
+    },
+    "share_principals": {
+      "type": "array",
+      "title": "Share with",
+      "description": "Organisation, OUs or accounts the transit gateway is shared with, so their VPCs can attach.",
+      "x-cloudforge-group": "Sharing",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "Use your organisation ARN (arn:aws:organizations::<management-account>:organization/o-xxxx), an OU ARN, or 12-digit account IDs. Find them with aws organizations describe-organization. Leave empty to share with nobody yet.",
+      "examples": [
+        "arn:aws:organizations::111111111111:organization/o-abc123"
+      ]
+    },
+    "flow_log_retention_days": {
+      "type": "number",
+      "title": "Flow log retention days",
+      "description": "How many days logs are kept before they are deleted. Longer retention costs more storage.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "Your choice. 30 is a common default; check your organisation's retention policy for production.",
+      "examples": [
+        "30"
+      ]
+    }
+  }
+}

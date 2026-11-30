@@ -1,0 +1,140 @@
+{
+  "type": "object",
+  "required": [
+    "trail_bucket_name"
+  ],
+  "x-cloudforge-groups": [
+    "General",
+    "Backup",
+    "Guardrails",
+    "Audit",
+    "Operations"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "AWS Region the provider deploys into. Every resource in this template is created there.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the Region code shown at the top right of the AWS console, for example eu-west-2 for London. CLI: aws ec2 describe-regions --query \"Regions[].RegionName\" --output text",
+      "examples": [
+        "eu-west-2"
+      ]
+    },
+    "dr_region": {
+      "type": "string",
+      "title": "DR region",
+      "description": "Second AWS Region that keeps a copy of every backup. Pick a different Region from the home Region.",
+      "x-cloudforge-group": "Backup",
+      "x-cloudforge-order": 3,
+      "format": "region",
+      "x-cloudforge-help": "Use the Region code, for example eu-west-1. CLI: aws ec2 describe-regions --query \"Regions[].RegionName\" --output text",
+      "examples": [
+        "eu-west-1"
+      ]
+    },
+    "allowed_regions": {
+      "type": "array",
+      "title": "Allowed regions",
+      "description": "Regions member accounts may use. Global services such as IAM, CloudFront and Route 53 always work.",
+      "x-cloudforge-group": "Guardrails",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "Region codes, comma separated. Include the DR region.",
+      "examples": [
+        "eu-west-2, eu-west-1"
+      ]
+    },
+    "trail_bucket_name": {
+      "type": "string",
+      "title": "Globally unique trail bucket name",
+      "description": "Name of the S3 bucket that stores the organisation CloudTrail.",
+      "x-cloudforge-group": "Audit",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Use 3-63 lowercase letters, digits, dots or hyphens. Adding your account ID or a random suffix makes a clash unlikely. Check: aws s3api head-bucket --bucket <name> (a 404 means it is free).",
+      "examples": [
+        "org-trail-123456789012"
+      ],
+      "x-cloudforge-why-required": "S3 bucket names are shared by every AWS account in the world, so CloudForge cannot pick one that is guaranteed to be free."
+    },
+    "backup_tag_value": {
+      "type": "string",
+      "title": "Backup tag value",
+      "description": "Resources tagged backup=<this value> in member accounts are backed up daily.",
+      "x-cloudforge-group": "Backup",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "Tell application teams to add the tag backup=daily to anything that needs backing up.",
+      "examples": [
+        "daily"
+      ]
+    },
+    "backup_retention_days": {
+      "type": "number",
+      "title": "Backup retention days",
+      "description": "Days daily backups are kept in each member account.",
+      "x-cloudforge-group": "Backup",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "35 gives five weeks of daily restore points.",
+      "examples": [
+        "35"
+      ]
+    },
+    "copy_retention_days": {
+      "type": "number",
+      "title": "Copy retention days",
+      "description": "Days the central and DR copies are kept. They are protected by vault lock for at least 7 days.",
+      "x-cloudforge-group": "Backup",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "At least as long as the member account copy. 90 is common.",
+      "examples": [
+        "90"
+      ]
+    },
+    "required_tags": {
+      "type": "array",
+      "title": "Standard tag keys",
+      "description": "Tag keys whose spelling the tag policy standardises across the organisation.",
+      "x-cloudforge-group": "Guardrails",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Your tagging standard, comma separated.",
+      "examples": [
+        "owner, cost-centre, environment"
+      ]
+    },
+    "security_email": {
+      "type": "string",
+      "title": "Security email",
+      "description": "Email told about root sign-ins and organisation changes. Leave blank to notify nobody.",
+      "x-cloudforge-group": "Audit",
+      "x-cloudforge-order": 10,
+      "x-cloudforge-help": "Confirm the subscription email AWS sends after the first apply.",
+      "examples": [
+        "security@example.com"
+      ]
+    },
+    "trail_log_retention_days": {
+      "type": "number",
+      "title": "Trail log retention days",
+      "description": "Days CloudTrail events stay searchable in CloudWatch Logs. The S3 copy is kept for seven years.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 11,
+      "x-cloudforge-help": "Your choice. 30 is a common default; check your organisation's retention policy for production.",
+      "examples": [
+        "30"
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "format": "cloudforge.template",
+  "schemaVersion": "1.0.0",
+  "id": "cloudforge.aws.vpc-lattice-services",
+  "name": "AWS VPC Lattice Service Network",
+  "version": "1.0.0",
+  "summary": "A VPC Lattice service network with IAM auth, Lambda services with canary routing, consumer VPCs, access logs and RAM sharing.",
+  "description": "README.md",
+  "templateType": "architecture",
+  "providers": [
+    "aws"
+  ],
+  "categories": [
+    "networking",
+    "serverless",
+    "security"
+  ],
+  "difficulty": "advanced",
+  "environments": [
+    "development",
+    "testing",
+    "production"
+  ],
+  "purposes": [
+    "learning",
+    "production-baseline"
+  ],
+  "scope": "platform",
+  "certifications": [
+    "ans-c01",
+    "dva-c02"
+  ],
+  "tags": [
+    "vpc-lattice",
+    "service-network",
+    "canary",
+    "lambda",
+    "zero-trust"
+  ],
+  "lifecycle": "stable",
+  "publisher": {
+    "name": "CloudForge",
+    "url": "https://github.com/fXrazor/cloudforge-templates"
+  },
+  "license": "MIT",
+  "source": {
+    "repository": "https://github.com/fXrazor/cloudforge-templates",
+    "path": "templates/aws/vpc-lattice-services",
+    "references": [
+      {
+        "title": "Amazon VPC Lattice",
+        "url": "https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html",
+        "relationship": "documentation"
+      },
+      {
+        "title": "Lattice auth policies",
+        "url": "https://docs.aws.amazon.com/vpc-lattice/latest/ug/auth-policies.html",
+        "relationship": "documentation"
+      }
+    ],
+    "attribution": "HCL authored for CloudForge."
+  },
+  "compatibility": {
+    "engines": {
+      "terraform": ">= 1.10.0",
+      "opentofu": ">= 1.10.0"
+    },
+    "providers": {
+      "registry.terraform.io/hashicorp/aws": "~> 6.0",
+      "registry.terraform.io/hashicorp/archive": "~> 2.0"
+    },
+    "testedWith": []
+  },
+  "capabilities": {
+    "create": true,
+    "merge": true,
+    "offline": true
+  },
+  "contents": {
+    "mergeHints": {
+      "replaceable": [],
+      "requires": []
+    },
+    "optionalComponents": []
+  },
+  "dependencies": [],
+  "learning": null,
+  "x-estimatedCost": "VPC Lattice per service-hour (about $0.60 a day per service) and per GB and request; Lambda per request; logs by ingestion.",
+  "assets": {
+    "parameters": "parameters.schema.json",
+    "layout": "layout.json",
+    "readme": "README.md",
+    "license": "LICENSE"
+  }
+}

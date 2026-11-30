@@ -1,0 +1,126 @@
+{
+  "type": "object",
+  "required": [],
+  "x-cloudforge-groups": [
+    "General",
+    "Network",
+    "Services",
+    "Access",
+    "Operations"
+  ],
+  "properties": {
+    "prefix": {
+      "type": "string",
+      "title": "Naming prefix",
+      "description": "Short word added to the start of every resource name so this architecture's resources are easy to find and do not clash with others.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 1,
+      "format": "naming-prefix",
+      "x-cloudforge-help": "Your choice. Use lowercase letters, digits and hyphens, start with a letter, and keep it short (24 characters at most). A project or environment name works well.",
+      "examples": [
+        "shop-dev"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "AWS Region the provider deploys into. Every resource in this template is created there.",
+      "x-cloudforge-group": "General",
+      "x-cloudforge-order": 2,
+      "format": "region",
+      "x-cloudforge-help": "Use the Region code shown at the top right of the AWS console, for example eu-west-2 for London. CLI: aws ec2 describe-regions --query \"Regions[].RegionName\" --output text",
+      "examples": [
+        "eu-west-2"
+      ]
+    },
+    "services_cidr": {
+      "type": "string",
+      "title": "Services VPC range",
+      "description": "Private IPv4 range of the VPC the Lambda services run in. It has no route to the consumers; Lattice is the only way in.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 3,
+      "format": "cidr",
+      "x-cloudforge-help": "A /24 that does not overlap the consumer VPCs.",
+      "examples": [
+        "10.110.240.0/24"
+      ]
+    },
+    "consumer_vpcs": {
+      "type": "object",
+      "title": "Consumer VPCs",
+      "description": "VPCs whose workloads call the services. Each is associated with the service network.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 4,
+      "x-cloudforge-help": "One entry per network: a short lowercase name and an address range that does not overlap any other network here, on-premises or peered. A /20 or larger each.",
+      "examples": [
+        "web = 10.110.0.0/20"
+      ]
+    },
+    "services": {
+      "type": "array",
+      "title": "Services",
+      "description": "Services to publish. Each gets a Lambda function (replace the sample code), stable and canary aliases and an HTTPS listener.",
+      "x-cloudforge-group": "Services",
+      "x-cloudforge-order": 5,
+      "x-cloudforge-help": "Short lowercase names, comma separated.",
+      "examples": [
+        "orders, inventory"
+      ]
+    },
+    "canary_percent": {
+      "type": "number",
+      "title": "Canary traffic (%)",
+      "description": "Share of each service's traffic sent to the canary alias. Callers can also force the canary with the header x-canary: true.",
+      "x-cloudforge-group": "Services",
+      "x-cloudforge-order": 6,
+      "x-cloudforge-help": "0 to send everything to stable. Point the canary alias at a new version, raise this to 10, watch the errors alarm, then promote.",
+      "examples": [
+        "0"
+      ]
+    },
+    "allowed_account_ids": {
+      "type": "array",
+      "title": "Other accounts allowed to call",
+      "description": "AWS account IDs whose IAM roles may call the services. This account is always allowed.",
+      "x-cloudforge-group": "Access",
+      "x-cloudforge-order": 7,
+      "x-cloudforge-help": "12-digit IDs, comma separated. In each account run aws sts get-caller-identity --query Account --output text.",
+      "examples": [
+        "111111111111"
+      ]
+    },
+    "share_principals": {
+      "type": "array",
+      "title": "Share with",
+      "description": "Organisation, OUs or accounts the service network is shared with, so they can associate their own VPCs.",
+      "x-cloudforge-group": "Access",
+      "x-cloudforge-order": 8,
+      "x-cloudforge-help": "Use your organisation ARN (arn:aws:organizations::<management-account>:organization/o-xxxx), an OU ARN, or 12-digit account IDs. Find them with aws organizations describe-organization. Leave empty to share with nobody yet.",
+      "examples": [
+        "arn:aws:organizations::111111111111:organization/o-abc123"
+      ]
+    },
+    "create_test_client": {
+      "type": "boolean",
+      "title": "Create a test client",
+      "description": "Creates a tiny instance (and Session Manager endpoints) in the first consumer VPC for calling the services.",
+      "x-cloudforge-group": "Network",
+      "x-cloudforge-order": 9,
+      "x-cloudforge-help": "Turn On to try it out, connect with aws ssm start-session, and run curl with --aws-sigv4. Off by default because it adds cost or changes routing. Turn it On when you need it; you can also change it later in terraform.tfvars.",
+      "examples": [
+        "false"
+      ]
+    },
+    "log_retention_days": {
+      "type": "number",
+      "title": "Log retention days",
+      "description": "How many days logs are kept before they are deleted. Longer retention costs more storage.",
+      "x-cloudforge-group": "Operations",
+      "x-cloudforge-order": 10,
+      "x-cloudforge-help": "Your choice. 30 is a common default; check your organisation's retention policy for production.",
+      "examples": [
+        "30"
+      ]
+    }
+  }
+}
