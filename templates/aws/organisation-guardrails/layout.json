@@ -302,51 +302,65 @@
       },
       "visualParent": null
     },
-    "aws_sns_topic.security": {
+    "aws_kms_key.alerts": {
       "position": {
         "x": 540,
         "y": 1200
       },
       "visualParent": null
     },
-    "aws_sns_topic_policy.security": {
+    "aws_kms_alias.alerts": {
       "position": {
         "x": 0,
         "y": 1320
       },
       "visualParent": null
     },
-    "aws_sns_topic_subscription.security_email": {
+    "aws_sns_topic.security": {
       "position": {
         "x": 180,
         "y": 1320
       },
       "visualParent": null
     },
-    "aws_cloudwatch_event_rule.root_sign_in": {
+    "aws_sns_topic_policy.security": {
       "position": {
         "x": 360,
         "y": 1320
       },
       "visualParent": null
     },
-    "aws_cloudwatch_event_target.root_sign_in": {
+    "aws_sns_topic_subscription.security_email": {
       "position": {
         "x": 540,
         "y": 1320
       },
       "visualParent": null
     },
-    "aws_cloudwatch_event_rule.organisation_changes": {
+    "aws_cloudwatch_event_rule.root_sign_in": {
       "position": {
         "x": 0,
         "y": 1440
       },
       "visualParent": null
     },
-    "aws_cloudwatch_event_target.organisation_changes": {
+    "aws_cloudwatch_event_target.root_sign_in": {
       "position": {
         "x": 180,
+        "y": 1440
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_event_rule.organisation_changes": {
+      "position": {
+        "x": 360,
+        "y": 1440
+      },
+      "visualParent": null
+    },
+    "aws_cloudwatch_event_target.organisation_changes": {
+      "position": {
+        "x": 540,
         "y": 1440
       },
       "visualParent": null
