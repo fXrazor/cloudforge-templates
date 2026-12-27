@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "cloudforge.azure.container-apps-private",
   "name": "Azure Container Apps in a Private Network",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "An internal Container Apps environment in your own VNet, pulling from a private registry and reading secrets from a private Key Vault.",
   "description": "README.md",
   "templateType": "architecture",
@@ -83,7 +83,72 @@
     "optionalComponents": []
   },
   "dependencies": [],
-  "learning": null,
+  "learning": {
+    "scenario": "An internal API must run in a container, and nothing of it may be reachable from the internet.",
+    "plain": {
+      "like": "A staff canteen. It works like a restaurant, but it has no street door and only people inside the building can eat there.",
+      "steps": [
+        "You put your packed application (a container image) in a private storeroom.",
+        "The app fetches it through an inside door, using a badge instead of a password.",
+        "It gets its passwords from the safe in the same way.",
+        "Someone on your private network calls the API. The private phone book gives its inside address.",
+        "At least two copies answer, and more start when it gets busier."
+      ]
+    },
+    "objectives": [
+      "Run a container without public access",
+      "Reach other services through private endpoints",
+      "Use an identity instead of passwords"
+    ],
+    "readiness": "needs-configuration",
+    "prerequisites": [
+      "A way into the private network, such as a VPN or a machine inside it, to call the API"
+    ],
+    "permissions": [
+      "Owner, or Contributor plus User Access Administrator, on the subscription"
+    ],
+    "decisions": [
+      {
+        "title": "Private doors for the registry and the vault",
+        "detail": "Neither can be reached from the internet, so a leaked password alone is not enough."
+      },
+      {
+        "title": "At least two copies",
+        "detail": "One can fail or be updated while the other answers."
+      }
+    ],
+    "security": [
+      "Keep public access to the registry and the vault switched off."
+    ],
+    "afterDeploy": [
+      "Put your own image in the registry and set image to it. Until then an example page runs.",
+      "Check: call the API from inside the network. From the internet it must not answer."
+    ],
+    "notes": {
+      "azurerm_virtual_network.main": "The private network for the app and its inside doors.",
+      "azurerm_subnet.apps": "Only for the container apps.",
+      "azurerm_subnet.endpoints": "Holds the inside doors of the registry and the vault.",
+      "azurerm_container_app_environment.main": "The home of the app. It has only a private address.",
+      "azurerm_container_app.api": "Your API. It starts with an example image.",
+      "azurerm_container_registry.main": "Premium, because private endpoints need that tier.",
+      "azurerm_private_endpoint.registry": "The inside door to the storeroom.",
+      "azurerm_private_endpoint.vault": "The inside door to the safe.",
+      "azurerm_private_dns_zone.registry": "Finds the storeroom's inside door.",
+      "azurerm_private_dns_zone.vault": "Finds the safe's inside door.",
+      "azurerm_private_dns_zone.environment": "Finds the API itself.",
+      "azurerm_user_assigned_identity.app": "The app's badge.",
+      "azurerm_role_assignment.pull": "Lets the app fetch its image.",
+      "azurerm_role_assignment.secrets": "Lets the app read secrets and nothing more.",
+      "azurerm_key_vault.main": "Keeps the app's passwords and keys.",
+      "azurerm_log_analytics_workspace.main": "Logs of the app and of visits to the vault."
+    },
+    "costNote": {
+      "text": "The Premium registry is the largest fixed cost. The app is charged while copies run, and two always run. Logs are charged by the amount stored.",
+      "estimatedAt": "2026-12-27",
+      "pricingUrl": "https://azure.microsoft.com/en-gb/pricing/calculator/"
+    },
+    "cleanup": "Run a destroy plan from the Deploy view, read it, then apply it. Keep the state until everything is gone. The names of deleted vaults stay taken until their retention period is over."
+  },
   "x-estimatedCost": "Container Apps consumption, Premium ACR (needed for private endpoints), Key Vault and Log Analytics. Roughly $2 a day before app usage.",
   "assets": {
     "parameters": "parameters.schema.json",

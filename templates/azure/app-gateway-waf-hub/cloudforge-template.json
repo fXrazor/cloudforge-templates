@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "cloudforge.azure.app-gateway-waf-hub",
   "name": "Azure WAF Ingress Hub for Private Web Apps",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "One zone-redundant Application Gateway WAF in a hub network publishing private App Service apps in peered spokes over HTTPS.",
   "description": "README.md",
   "templateType": "architecture",
@@ -89,7 +89,91 @@
     "optionalComponents": []
   },
   "dependencies": [],
-  "learning": null,
+  "learning": {
+    "scenario": "Two websites, app and api, must be online behind one guarded front door.",
+    "plain": {
+      "like": "An office building. Visitors can only use the main entrance, where a guard checks everyone. The offices have no street doors of their own.",
+      "steps": [
+        "A visitor types your address, for example app.yourdomain.com.",
+        "Their browser reaches the gateway. Plain HTTP is switched to HTTPS.",
+        "The firewall checks the request and blocks it if it looks like an attack.",
+        "The gateway reads the name and picks the matching website.",
+        "The request travels over private networks to that website's inside door.",
+        "The website answers, and the reply goes back the same way."
+      ]
+    },
+    "objectives": [
+      "Put several websites behind one entrance",
+      "Keep web apps closed to the internet",
+      "Tell needed blocks from checks and warnings"
+    ],
+    "readiness": "needs-configuration",
+    "prerequisites": [
+      "A domain name you own"
+    ],
+    "permissions": [
+      "Owner, or Contributor plus User Access Administrator, on the subscription"
+    ],
+    "decisions": [
+      {
+        "title": "One shared entrance",
+        "detail": "The gateway, the firewall and the certificate are looked after once, in the hub. Each site has its own area, called a spoke."
+      },
+      {
+        "title": "One block, a copy per site",
+        "detail": "Most blocks for the sites are written once and made for each entry in the setting sites. Take api out of that setting and every api copy goes."
+      }
+    ],
+    "security": [
+      "Restrict the network rules of the Key Vault after the first deployment.",
+      "The rules of the security group on the endpoints subnet have no effect on private endpoints until private_endpoint_network_policies is switched on for that subnet. The apps are closed to the internet either way."
+    ],
+    "afterDeploy": [
+      "At your domain provider, point the name of each site at the address in the output gateway_public_ip.",
+      "Replace the built-in certificate with a real one, under the same name in the Key Vault. Until then browsers show a warning.",
+      "Put your own code in the web apps. They start empty.",
+      "Fill in an alert email address, or nobody gets the warnings.",
+      "Check: open each site over HTTPS, and look for unhealthy backends on the gateway."
+    ],
+    "notes": {
+      "azurerm_resource_group.hub": "For everything the sites share.",
+      "azurerm_resource_group.site": "One per site, so each can be managed on its own.",
+      "azurerm_application_gateway.ingress": "The front door. It is the only part the internet can reach.",
+      "azurerm_web_application_firewall_policy.ingress": "Blocks known attacks, bad bots and anyone who sends too many requests.",
+      "azurerm_public_ip.gateway": "The one address the internet can see.",
+      "azurerm_virtual_network.hub": "The shared area in the middle.",
+      "azurerm_virtual_network.site": "The site's own area.",
+      "azurerm_subnet.gateway": "Only for the gateway.",
+      "azurerm_subnet.integration": "Traffic that leaves the web app comes from here.",
+      "azurerm_subnet.endpoints": "Holds the inside door of the web app.",
+      "azurerm_virtual_network_peering.hub_to_site": "One direction of the bridge.",
+      "azurerm_virtual_network_peering.site_to_hub": "The other direction.",
+      "azurerm_service_plan.site": "Runs one website on three machines.",
+      "azurerm_linux_web_app.site": "Holds your code and is closed to the internet.",
+      "azurerm_private_endpoint.site": "The only way in to the web app.",
+      "azurerm_private_dns_zone.web": "Tells the gateway where each inside door is.",
+      "azurerm_key_vault.certs": "Keeps the HTTPS certificate.",
+      "azurerm_key_vault_certificate.wildcard": "One certificate for all sites. It is self-signed, so browsers warn about it until you replace it.",
+      "azurerm_user_assigned_identity.gateway": "The gateway's badge.",
+      "azurerm_role_assignment.gateway_secrets": "Lets the gateway open the safe without a password.",
+      "azurerm_role_assignment.deployer_certificates": "Lets you put the certificate in the safe while deploying.",
+      "azurerm_network_security_group.gateway": "Lets in web traffic and Azure's own checks.",
+      "azurerm_network_security_group.endpoints": "Meant to let only the gateway reach the inside doors. It has no effect there until private_endpoint_network_policies is switched on for the subnet.",
+      "azurerm_resource_group_policy_assignment.sites_https": "Reports web apps that allow plain HTTP. Yours already force HTTPS, so you can remove it.",
+      "azurerm_resource_group_policy_assignment.sites_private": "Reports web apps that are open to the internet. Yours are already closed, so you can remove it.",
+      "azurerm_resource_group_policy_assignment.waf_required": "Reports a gateway without a firewall. Yours has one, so you can remove it.",
+      "azurerm_monitor_action_group.ingress": "Who gets the alert emails. The three alerts use it, so remove all four together.",
+      "azurerm_monitor_metric_alert.unhealthy_backends": "Warns you when a website stops answering.",
+      "azurerm_monitor_metric_alert.failed_requests": "Warns you when many visitors get an error.",
+      "azurerm_monitor_activity_log_alert.waf_policy_changed": "Warns you when somebody changes the firewall rules."
+    },
+    "costNote": {
+      "text": "The gateway with its firewall and one App Service plan per site are charged by the hour, also without visitors. Logs are charged by the amount stored. Publishing one site instead of two saves the most.",
+      "estimatedAt": "2026-12-27",
+      "pricingUrl": "https://azure.microsoft.com/en-gb/pricing/calculator/"
+    },
+    "cleanup": "Run a destroy plan from the Deploy view, read it, then apply it. Keep the state until everything is gone. The names of deleted vaults stay taken until their retention period is over."
+  },
   "x-estimatedCost": "Application Gateway WAF_v2 (about $10 a day plus capacity units), two P0v3 plans per site set (about $6 a day each) and logs.",
   "assets": {
     "parameters": "parameters.schema.json",

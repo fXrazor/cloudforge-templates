@@ -102,12 +102,25 @@
     "dependencies": { "type": "array", "items": { "type": "object", "required": ["kind", "source"], "properties": { "kind": { "enum": ["module"] }, "source": { "type": "string" }, "version": { "type": "string" } } } },
     "learning": {
       "type": ["object", "null"],
+      "description": "What the template teaches. Shown in the library and on the canvas; read by the AI Studio. Never executed.",
       "properties": {
-        "objectives": { "type": "array", "items": { "type": "string" } },
         "scenario": { "type": "string" },
-        "exercises": { "type": "array", "items": { "type": "object", "required": ["id", "title"], "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "detail": { "type": "string" } } } },
+        "plain": { "type": "object", "description": "The template in everyday words, for a reader who does not know the cloud.", "properties": { "like": { "type": "string", "description": "One comparison from daily life." }, "steps": { "type": "array", "maxItems": 12, "items": { "type": "string" }, "description": "What happens, in order." } } },
+        "objectives": { "type": "array", "items": { "type": "string" } },
+        "readiness": { "enum": ["deployable", "needs-configuration", "needs-elevated-permissions", "design-only"] },
+        "prerequisites": { "type": "array", "items": { "type": "string" } },
+        "permissions": { "type": "array", "items": { "type": "string" } },
+        "estimate": { "type": "object", "required": ["deployMinutes", "costExposure", "estimatedAt"], "description": "An estimate, not a measurement or a quote.", "properties": { "deployMinutes": { "type": "integer", "minimum": 0 }, "costExposure": { "enum": ["minimal", "low", "moderate", "high"] }, "estimatedAt": { "type": "string", "format": "date" } } },
         "costNote": { "type": "object", "required": ["text", "estimatedAt"], "properties": { "text": { "type": "string" }, "estimatedAt": { "type": "string", "format": "date" }, "pricingUrl": { "$ref": "#/$defs/httpsUrl" } } },
-        "cleanup": { "type": "string" }
+        "decisions": { "type": "array", "items": { "type": "object", "required": ["title", "detail"], "properties": { "title": { "type": "string" }, "detail": { "type": "string" } } } },
+        "security": { "type": "array", "items": { "type": "string" } },
+        "afterDeploy": { "type": "array", "items": { "type": "string" }, "description": "What is left to do once it is deployed, and how to see that it works, in order." },
+        "exercises": { "type": "array", "items": { "type": "object", "required": ["id", "title"], "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "detail": { "type": "string" }, "expected": { "type": "string", "description": "The outcome to compare with, shown only when the learner asks." } } } },
+        "quiz": { "type": "array", "items": { "type": "object", "required": ["id", "question", "options", "answer", "why"], "properties": { "id": { "type": "string" }, "question": { "type": "string" }, "options": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string" } }, "answer": { "type": "integer", "minimum": 0, "description": "Index of the right option, from 0." }, "why": { "type": "string" } } } },
+        "cleanup": { "type": "string" },
+        "notes": { "type": "object", "description": "Terraform address to the note shown on that element.", "additionalProperties": { "type": "string" } },
+        "certifications": { "type": "array", "items": { "type": "object", "required": ["exam", "skills"], "properties": { "exam": { "$ref": "#/$defs/kebab" }, "skills": { "type": "array", "items": { "type": "string" } } } } },
+        "links": { "type": "array", "items": { "type": "object", "required": ["title", "url", "checkedAt"], "properties": { "title": { "type": "string" }, "url": { "$ref": "#/$defs/httpsUrl" }, "checkedAt": { "type": "string", "format": "date" } } } }
       }
     },
     "assets": {

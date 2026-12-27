@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "cloudforge.azure.hub-spoke-private-dns",
   "name": "Azure Hub and Spoke with Private DNS Resolver",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "A hub network with Private DNS Resolver, Private Link zones, optional firewall and Bastion, governed spokes and platform logging.",
   "description": "README.md",
   "templateType": "architecture",
@@ -88,7 +88,80 @@
     "optionalComponents": []
   },
   "dependencies": [],
-  "learning": null,
+  "learning": {
+    "scenario": "Several teams need their own network, but share one phone book, one set of rules and one place for logs.",
+    "plain": {
+      "like": "A shopping centre. The centre runs the information desk, the security and the shared corridors. Each shop runs its own space.",
+      "steps": [
+        "The hub in the middle holds what everybody shares. Each team gets a network of its own, a spoke, with a bridge to the hub.",
+        "An application in a spoke looks up the name of a service. It asks the resolver in the hub.",
+        "For a service in Azure, the private phone book gives the inside address.",
+        "For a name of your own office, the resolver asks the servers in your office.",
+        "House rules check every spoke, and changes to routes and bridges give a warning.",
+        "The firewall and Bastion are off. Switch them on when you need them."
+      ]
+    },
+    "objectives": [
+      "Explain what belongs in a hub",
+      "Follow how a private name is looked up",
+      "Tell shared blocks from blocks per team"
+    ],
+    "readiness": "deployable",
+    "prerequisites": [
+      "To look up office names: a VPN or ExpressRoute connection to your office"
+    ],
+    "permissions": [
+      "Owner, or Contributor plus Resource Policy Contributor and Monitoring Contributor, on the subscription"
+    ],
+    "decisions": [
+      {
+        "title": "One phone book for everyone",
+        "detail": "Every spoke asks the resolver in the hub, so a private name is set up once."
+      },
+      {
+        "title": "One block, a copy per spoke",
+        "detail": "Blocks for the teams are written once and made for each entry in the setting spokes. Add a team there and it gets everything."
+      }
+    ],
+    "security": [
+      "The house rules only report until enforce_policy is on. Read the compliance page first."
+    ],
+    "afterDeploy": [
+      "At your office, forward questions about Azure names to the address in the output dns_resolver_inbound_ip.",
+      "Fill in an alert email address, or nobody gets the warnings.",
+      "Check: both bridges of every spoke show Connected."
+    ],
+    "notes": {
+      "azurerm_resource_group.hub": "For everything the teams share.",
+      "azurerm_resource_group.spoke": "One per team.",
+      "azurerm_virtual_network.hub": "The shared network in the middle.",
+      "azurerm_virtual_network.spoke": "A team's own network.",
+      "azurerm_private_dns_resolver.hub": "Answers name questions for all spokes and for your office.",
+      "azurerm_private_dns_resolver_inbound_endpoint.hub": "The address that spokes and your office ask.",
+      "azurerm_private_dns_resolver_outbound_endpoint.hub": "From here questions go to your office.",
+      "azurerm_private_dns_resolver_forwarding_rule.onprem": "None are made until you fill in your office's DNS servers and domains.",
+      "azurerm_private_dns_zone.private_link": "One phone book for each kind of Azure service.",
+      "azurerm_virtual_network_dns_servers.spoke": "Makes the spoke ask the hub.",
+      "azurerm_firewall.hub": "Off until you set enable_firewall. It has a high fixed price.",
+      "azurerm_firewall_policy.hub": "The rule book is made already, also while the firewall is off.",
+      "azurerm_bastion_host.hub": "Off until you set enable_bastion.",
+      "azurerm_route_table.spoke": "Only made with the firewall, to send traffic through it.",
+      "azurerm_virtual_network_peering.hub_to_spoke": "One direction of the bridge.",
+      "azurerm_virtual_network_peering.spoke_to_hub": "The other direction.",
+      "azurerm_resource_group_policy_assignment.allowed_locations": "Reports anything made outside the allowed regions.",
+      "azurerm_resource_group_policy_assignment.no_public_ip_nics": "Reports machines with a public address.",
+      "azurerm_resource_group_policy_assignment.subnets_need_nsg": "Reports subnets without a guest list.",
+      "azurerm_monitor_action_group.platform": "Who gets the alert emails.",
+      "azurerm_monitor_activity_log_alert.route_changes": "Warns you when somebody changes a route.",
+      "azurerm_monitor_activity_log_alert.peering_changes": "Warns you when somebody changes a bridge."
+    },
+    "costNote": {
+      "text": "With the firewall and Bastion off, the two resolver endpoints and the logs cost the most. The firewall has a high fixed price, and Bastion is charged by the hour.",
+      "estimatedAt": "2026-12-27",
+      "pricingUrl": "https://azure.microsoft.com/en-gb/pricing/calculator/"
+    },
+    "cleanup": "Run a destroy plan from the Deploy view, read it, then apply it. Keep the state until everything is gone."
+  },
   "x-estimatedCost": "DNS Resolver endpoints (about $0.50 a day each) and Log Analytics; Azure Firewall (about $30 a day) and Bastion only when turned on.",
   "assets": {
     "parameters": "parameters.schema.json",

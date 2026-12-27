@@ -46,6 +46,12 @@ rules are written down so they are easy to review.
     "Values you need" section repeats the required ones.
 16. **Terraform 1.10 or later.** Set `required_version = ">= 1.10.0"` so templates can use ephemeral
     resources and write-only arguments for secrets.
+17. **A template explains itself to somebody who does not know the cloud.** In `learning`, `plain.like`
+    is one comparison from daily life, `plain.steps` is what happens in order, and `notes` says for
+    each important block why it is there. Everyday words, short sentences. What a type of block is
+    in general comes from CloudForge's dictionary
+    (`extensions/cloudforge/src/learning/plainWords` in cloudforge-code); a type that is missing
+    there needs one line in it.
 
 ## Adding a template
 
