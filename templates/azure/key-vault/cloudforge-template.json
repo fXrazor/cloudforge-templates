@@ -3,7 +3,7 @@
   "schemaVersion": "1.0.0",
   "id": "cloudforge.azure.key-vault",
   "name": "Azure Key Vault with Audit Logs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "A locked-down Key Vault using Azure RBAC, purge protection and audit logs to Log Analytics.",
   "description": "README.md",
   "templateType": "component",
@@ -79,7 +79,56 @@
     "optionalComponents": []
   },
   "dependencies": [],
-  "learning": null,
+  "learning": {
+    "scenario": "Passwords and keys need one safe place, and you must be able to see who opened it.",
+    "plain": {
+      "like": "A safe with a visitors' book. Only people with the right badge can open it, and every visit is written down.",
+      "steps": [
+        "Terraform makes the safe and gives you, the person who deploys it, the right to manage it.",
+        "You add the addresses that may reach the safe. All others are refused.",
+        "You or your application asks for a secret, and the safe checks the badge.",
+        "The visit is written in the log.",
+        "If somebody deletes a secret or the whole safe, you can get it back during the days it is kept."
+      ]
+    },
+    "objectives": [
+      "Keep secrets out of code",
+      "Give access with roles",
+      "See who used a secret"
+    ],
+    "readiness": "needs-elevated-permissions",
+    "prerequisites": [],
+    "permissions": [
+      "Owner, or Contributor plus User Access Administrator, on the subscription"
+    ],
+    "decisions": [
+      {
+        "title": "Roles, not access policies",
+        "detail": "Access to the safe is given in the same way as access to everything else in Azure."
+      }
+    ],
+    "security": [
+      "Give each application its own badge, and only the right to read secrets.",
+      "Add only the addresses you need to allowed_ip_ranges."
+    ],
+    "afterDeploy": [
+      "Add your own address to allowed_ip_ranges if you want to open the vault from your computer.",
+      "Check: store a test secret, read it back, and find both visits in the log workspace."
+    ],
+    "notes": {
+      "azurerm_resource_group.main": "Holds the vault and its logs together.",
+      "azurerm_key_vault.main": "The safe. Traffic from the internet is refused unless you allow an address.",
+      "azurerm_role_assignment.deployer": "Makes whoever deploys this the manager of the vault. Without it you cannot add secrets yourself.",
+      "azurerm_log_analytics_workspace.main": "Where you look up who opened the vault.",
+      "azurerm_monitor_diagnostic_setting.vault": "Writes every visit to the log."
+    },
+    "costNote": {
+      "text": "The vault is charged by the number of requests and the logs by the amount stored. For light use that is little.",
+      "estimatedAt": "2026-12-27",
+      "pricingUrl": "https://azure.microsoft.com/en-gb/pricing/calculator/"
+    },
+    "cleanup": "Run a destroy plan from the Deploy view, read it, then apply it. Keep the state until everything is gone. The names of deleted vaults stay taken until their retention period is over."
+  },
   "x-estimatedCost": "Key Vault operations and Log Analytics ingestion. Pennies a day for light use.",
   "assets": {
     "parameters": "parameters.schema.json",
