@@ -516,6 +516,9 @@ resource "azurerm_subnet" "endpoints" {
   resource_group_name  = azurerm_resource_group.site[each.key].name
   virtual_network_name = azurerm_virtual_network.site[each.key].name
   address_prefixes     = [cidrsubnet(each.value, 2, 1)]
+
+  # Without this, Azure ignores the NSG rules below for private endpoints.
+  private_endpoint_network_policies = "NetworkSecurityGroupEnabled"
 }
 
 resource "azurerm_network_security_group" "endpoints" {
